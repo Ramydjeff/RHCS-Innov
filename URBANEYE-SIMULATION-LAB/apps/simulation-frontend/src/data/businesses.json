@@ -1,0 +1,58 @@
+[
+  {
+    "id": "BIZ-001",
+    "name": "Tour Tertiaire & Banques — Business City",
+    "buildingId": "BUILD-0006",
+    "sector": "Finance & Services B2B",
+    "employees": 640,
+    "hourlyFlow": [45, 210, 380, 190, 140, 260, 310, 85],
+    "parkingOccupancyPct": 86,
+    "wasteKgPerDay": 245,
+    "recyclingRatePct": 18,
+    "transitAccess": ["tram", "bus", "taxi", "bike"],
+    "esgScore": 61,
+    "dataOrigin": "mock"
+  },
+  {
+    "id": "BIZ-002",
+    "name": "Pôle Technologique & IT Hub",
+    "buildingId": "BUILD-0007",
+    "sector": "Tech & Ingénierie",
+    "employees": 480,
+    "hourlyFlow": [30, 175, 295, 130, 110, 195, 230, 60],
+    "parkingOccupancyPct": 72,
+    "wasteKgPerDay": 160,
+    "recyclingRatePct": 34,
+    "transitAccess": ["metro", "tram", "bus", "bike"],
+    "esgScore": 74,
+    "dataOrigin": "mock"
+  },
+  {
+    "id": "BIZ-003",
+    "name": "Campus Numérique RHCS & Startups",
+    "buildingId": "BUILD-0014",
+    "sector": "R&D / Incubateur",
+    "employees": 310,
+    "hourlyFlow": [20, 120, 185, 95, 90, 140, 165, 45],
+    "parkingOccupancyPct": 58,
+    "wasteKgPerDay": 95,
+    "recyclingRatePct": 46,
+    "transitAccess": ["tram", "bus", "bike"],
+    "esgScore": 82,
+    "dataOrigin": "mock"
+  },
+  {
+    "id": "BIZ-004",
+    "name": "Galerie Commerciale & Bureaux Est",
+    "buildingId": "BUILD-0011",
+    "sector": "Retail & Corporate",
+    "employees": 420,
+    "hourlyFlow": [40, 110, 240, 310, 350, 390, 320, 140],
+    "parkingOccupancyPct": 91,
+    "wasteKgPerDay": 390,
+    "recyclingRatePct": 14,
+    "transitAccess": ["tram", "bus", "taxi"],
+    "esgScore": 54,
+    "dataOrigin": "mock"
+  }
+]

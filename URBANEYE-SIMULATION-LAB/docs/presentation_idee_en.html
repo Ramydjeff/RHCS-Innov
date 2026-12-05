@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madina Twin — Project Presentation &amp; 10 Jury Q&amp;As (EN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --alice: #ECF4F7;
+      --charcoal: #393F4B;
+      --charcoal-dark: #1f242d;
+      --burgundy: #910029;
+      --border: rgba(57, 63, 75, 0.16);
+      --ok: #15803d;
+      --warn: #b45309;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: #e1eaee;
+      color: var(--charcoal);
+      line-height: 1.65;
+    }
+
+    header {
+      background: var(--alice);
+      border-bottom: 2px solid var(--burgundy);
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 { margin: 0; font-size: 20px; color: var(--charcoal-dark); }
+    header p { margin: 2px 0 0; font-size: 13px; color: #5b6474; }
+
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button, a.btn-link {
+      font-family: inherit;
+      background: var(--burgundy);
+      color: var(--alice);
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    a.btn-link {
+      background: #fff;
+      color: var(--charcoal-dark);
+      border: 1px solid var(--border);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .intro-card {
+      background: var(--alice);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 26px rgba(20, 26, 36, 0.08);
+    }
+    .intro-card h2 { margin: 0 0 8px; font-size: 19px; color: var(--burgundy); }
+
+    .qa-list { display: grid; gap: 12px; }
+
+    details.qa {
+      background: var(--alice);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--burgundy);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 4px 14px rgba(20, 26, 36, 0.05);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--charcoal-dark);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+
+    .q-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      background: var(--charcoal);
+      color: var(--alice);
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .qa-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 14px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+    .pill-real { background: rgba(21, 128, 61, 0.14); color: var(--ok); }
+    .pill-hyp { background: rgba(180, 83, 9, 0.14); color: var(--warn); }
+
+    @media print {
+      header button, header a { display: none; }
+      body { background: #fff; }
+      details.qa { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Madina Twin — Concept Presentation &amp; 10 Jury Q&amp;As</h1>
+      <p>Transparent, evidence-grounded answers covering problem, tech, economics, law, cloud costs, and live vs simulated scope</p>
+    </div>
+    <div class="header-actions">
+      <a class="btn-link" href="presentation_idee.html">النسخة العربية (AR)</a>
+      <button type="button" onclick="window.print()">Print / PDF</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-card">
+      <h2>Executive Summary</h2>
+      <p>
+        <strong>Madina Twin</strong> is an interactive 3D digital twin for <strong>Bab Ezzouar</strong> combining everyday street photos (smartphones + dashcams), privacy-preserving computer vision (Law 18-07), 60 FPS urban mobility simulation, and an Impact Score optimizer. It lets municipalities and Business City enterprises test urban interventions and measure benefits <em>before</em> committing capital.
+      </p>
+    </section>
+
+    <section class="qa-list">
+      <details class="qa" open>
+        <summary>
+          <span>1. What concrete problem does Madina Twin solve in Bab Ezzouar?</span>
+          <span class="q-num">Q 01</span>
+        </summary>
+        <div class="qa-body">
+          Municipalities make costly infrastructure choices using outdated spreadsheets or flat 2D satellite imagery. Proof point: Bab Ezzouar's 2008 census states <strong>96,597</strong> residents, while GeoNames estimates <strong>275,630</strong>. Meanwhile, potholes, damaged sidewalks (blocking wheelchair access), badly placed waste bins outside the Library and Daira, and dark streets go untracked and unprioritized.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>2. How does the solution work without expensive street hardware?</span>
+          <span class="q-num">Q 02</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-real">Working Live</span>
+          We run one complete knowledge flow starting from smartphone/dashcam photos and citizen reports → automatic edge blurring (Law 18-07) → computer vision detection → 3D projection at 60 FPS → priority optimization → a live WebGL split-screen slider comparing <strong>Reality vs Optimized</strong> under the same camera with quantified KPIs.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>3. Will this make a lot of money, and how is pricing justified?</span>
+          <span class="q-num">Q 03</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-hyp">Assumptions to validate</span>
+          We avoid exaggerated "huge margins at any price" claims. Our pricing stays strictly below the cost of poor municipal decisions and aligns with B2B value: <strong>25,000 / 60,000 / 150,000 DZD/month</strong> for Business City corporates (compared against European SME ESG tools at €890–€1,590/year), and <strong>0.6 M DZD</strong> pilot → <strong>1.2 M DZD/year</strong> per commune for B2G. Final rates will be validated through paid pilots.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>4. Why pursue Business City (B2B) alongside Municipalities (B2G)?</span>
+          <span class="q-num">Q 04</span>
+        </summary>
+        <div class="qa-body">
+          Algeria's <strong>1,541 communes across 69 wilayas</strong> (Law 26-06) provide large-scale impact, but municipal procurement takes 4–9 months. Targeting Bab Ezzouar's <strong>Business City (B2B)</strong> signs much faster, generating monthly cash flow from Year 1 to fund team runway while B2G pilots mature.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>5. Is selling to communes (B2G) compliant with public procurement law?</span>
+          <span class="q-num">Q 05</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-hyp">Legal review flagged</span>
+          Public procurement falls under <strong>Law 23-12</strong> (2023) and <strong>Presidential Decree 15-247</strong>, where Madina Twin qualifies as a digital/advisory service contract ("prestation de services"). Because we have not audited the exact tender thresholds in implementing decrees, this item is explicitly marked <strong>"to be verified by legal counsel"</strong> before signing the 0.6 M DZD pilot.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>6. How is citizen privacy protected during street image capture?</span>
+          <span class="q-num">Q 06</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-real">Built into design</span>
+          Aligned with Algerian <strong>Law 18-07</strong> on personal data protection, faces and license plates are blurred before storage (<code>anonymized: true</code>), and raw video streams are never retained in the browser prototype.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>7. Does a similar platform already exist in Algeria?</span>
+          <span class="q-num">Q 07</span>
+        </summary>
+        <div class="qa-body">
+          During initial desk research we found no comparable integrated platform combining computer vision, a 3D urban twin, A* mobility simulation, and before/after Impact Scoring. However, we deliberately avoid claiming "first in Algeria" without an exhaustive nationwide audit.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>8. Are the 3-year financial projections guaranteed or reliable?</span>
+          <span class="q-num">Q 08</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-hyp">Starting hypothesis</span>
+          No — they represent an explicit baseline model to test via customer discovery rather than a guaranteed forecast. In the base case, revenue grows <strong>2.9 → 14.3 → 39.5 M DZD</strong> against costs of <strong>7.4 → 16.9 → 32.5 M DZD</strong>, reaching profitability in <strong>Year 3 (+6.9 M DZD)</strong> after ~<strong>7.2 M DZD (~$52,000 USD)</strong> cumulative funding. Showing these assumptions openly is stronger and more credible than hiding them.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>9. How much do Cloud hosting and AI Vision APIs actually cost?</span>
+          <span class="q-num">Q 09</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-real">Verified pricing</span>
+          Very little, because primary CV detection runs locally via open-source YOLO/OpenCV ($0/image). Optional Vision LLM edge-case calls (e.g., GPT-4o mini at $0.15/1M input tokens or Gemini Flash-Lite at $0.25/1M) cost just a few dollars/month (~$2–$5). A 4 vCPU / 8 GB VPS (€45–€70/mo) costs ~6,750–10,500 DZD/mo officially (~12.5k–19.4k DZD at the ~277 DZD/EUR parallel rate) — under 6% of total costs compared to payroll (referencing SNMG = 24,000 DZD). By Year 3, B2G workloads move to DZD-billed local Algerian hosting.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>10. What is genuinely real today vs simulated in the prototype?</span>
+          <span class="q-num">Q 10</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-real">Real &amp; Working</span> The 60 FPS 3D twin of Bab Ezzouar, A* traffic graph with 182 multimodal agents, 3D building-height population estimation, priority optimizer, Impact Score calculator, and WebGL split-screen slider all run live offline.<br />
+          <span class="pill pill-hyp">Simulated / Mock</span> IoT sensor telemetry (<code>simulated</code>), the 4 Business City corporate cards (<code>mock</code>), and commercial revenue curves pending post-Ideathon customer contracts.
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

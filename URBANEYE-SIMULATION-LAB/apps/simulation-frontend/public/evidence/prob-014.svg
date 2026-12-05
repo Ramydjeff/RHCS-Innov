@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#1e242d"/>
+  
+        <rect x="0" y="210" width="640" height="150" fill="#272c36"/>
+        <rect x="0" y="130" width="640" height="86" fill="#94a3b8"/>
+        <polygon points="180,155 295,148 310,208 165,212" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+        <polygon points="315,152 460,162 448,210 308,205" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+        <path d="M235 160 L290 198 M350 155 L395 204" stroke="#0f172a" stroke-width="4"/>
+        <rect x="155" y="136" width="320" height="84" rx="6" fill="#910029" fill-opacity="0.18" stroke="#fb7185" stroke-width="3" stroke-dasharray="8 5"/>
+      
+  <rect x="0" y="0" width="640" height="38" fill="rgba(15,20,27,0.88)"/>
+  <text x="14" y="24" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">PROB-014 · PHOTO-BEZ-14 · BAB EZZOUAR (1623)</text>
+  <text x="626" y="24" text-anchor="end" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">AI 97% · LOI 18-07</text>
+  <rect x="0" y="322" width="640" height="38" fill="rgba(15,20,27,0.9)"/>
+  <text x="14" y="346" fill="#7dd3fc" font-family="monospace" font-size="12">36.72088° N, 3.18616° E · Station Tramway Nord-Ouest</text>
+</svg>

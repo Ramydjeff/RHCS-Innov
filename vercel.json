@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "cd URBANEYE-SIMULATION-LAB/apps/simulation-frontend && npm ci",
+  "buildCommand": "cd URBANEYE-SIMULATION-LAB/apps/simulation-frontend && npm run build",
+  "outputDirectory": "URBANEYE-SIMULATION-LAB/apps/simulation-frontend/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

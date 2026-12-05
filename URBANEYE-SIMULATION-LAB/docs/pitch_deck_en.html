@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madina Twin — Official Pitch Deck (10 Slides)</title>
+  <link rel="icon" type="image/svg+xml" href="madina-twin-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --alice: #ECF4F7;
+      --charcoal: #393F4B;
+      --charcoal-dark: #232832;
+      --burgundy: #910029;
+      --burgundy-soft: rgba(145, 0, 41, 0.1);
+      --border: rgba(57, 63, 75, 0.16);
+      --ok: #15803d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: #dfe9ee;
+      color: var(--charcoal);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(236, 244, 247, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--charcoal-dark);
+    }
+
+    .brand-badge {
+      background: var(--burgundy);
+      color: var(--alice);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, a.btn-link {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--charcoal-dark);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    button:hover:not(:disabled), a.btn-link:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+    }
+
+    button.primary {
+      background: var(--burgundy);
+      color: var(--alice);
+      border-color: var(--burgundy);
+    }
+
+    button.primary:hover { filter: brightness(1.08); color: var(--alice); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .counter {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 6px;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: rgba(57, 63, 75, 0.12);
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--burgundy);
+      transition: width 0.25s ease;
+      width: 10%;
+    }
+
+    .deck-viewport {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1040px;
+      min-height: 590px;
+      background: var(--alice);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 18px 42px rgba(24, 29, 38, 0.14);
+      padding: 36px 42px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.active { display: flex; }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--burgundy), var(--charcoal));
+    }
+
+    .slide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--burgundy);
+      background: var(--burgundy-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .slide-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #5e6778;
+    }
+
+    h1, h2 { margin: 0 0 12px; color: var(--charcoal-dark); line-height: 1.25; }
+    h1 { font-size: 36px; font-weight: 800; }
+    h2 { font-size: 25px; font-weight: 800; }
+
+    .subtitle {
+      font-size: 17px;
+      color: #464f5e;
+      line-height: 1.6;
+      margin: 0 0 20px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .card.accent {
+      border-color: rgba(145, 0, 41, 0.35);
+      background: rgba(145, 0, 41, 0.05);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--burgundy); }
+    .card p, .card li { margin: 0; font-size: 14px; line-height: 1.55; color: var(--charcoal); }
+
+    ul.clean { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+
+    .stat-big {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--burgundy);
+      font-family: "JetBrains Mono", monospace;
+      margin-bottom: 6px;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .flow-step {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--burgundy);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+      text-align: center;
+    }
+    .flow-step strong { display: block; color: var(--burgundy); margin-bottom: 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+    th { background: var(--charcoal); color: var(--alice); font-weight: 700; }
+
+    .tag-real {
+      background: rgba(21, 128, 61, 0.14);
+      color: var(--ok);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .tag-hyp {
+      background: rgba(180, 83, 9, 0.14);
+      color: #92400e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .note-box {
+      background: rgba(57, 63, 75, 0.08);
+      border-left: 4px solid var(--burgundy);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+
+    .slide-foot {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #5b6474;
+    }
+
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: rgba(57, 63, 75, 0.24); cursor: pointer;
+    }
+    .dot.active { background: var(--burgundy); width: 22px; border-radius: 99px; }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .flow-steps { grid-template-columns: 1fr; }
+      .slide { padding: 24px 20px; min-height: auto; }
+      h1 { font-size: 28px; }
+      h2 { font-size: 22px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar, .progress-bar, .dots { display: none !important; }
+      .deck-viewport { display: block; padding: 0; }
+      .slide {
+        display: flex !important;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        margin: 0 auto 12mm;
+        page-break-after: always;
+        break-after: page;
+        min-height: 175mm;
+        max-width: 100%;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <img src="madina-twin-logo.svg" alt="Madina Twin" style="width:32px;height:32px;border-radius:8px;display:block;" />
+      <span class="brand-badge">MADINA TWIN</span>
+      <span>Official Pitch Deck — Bab Ezzouar Pilot (10 Slides)</span>
+    </div>
+    <div class="controls">
+      <a class="btn-link" href="pitch_deck.html">النسخة العربية (AR)</a>
+      <button type="button" id="btnPrev">← Previous</button>
+      <span class="counter" id="slideCounter">1 / 10</span>
+      <button type="button" id="btnNext">Next →</button>
+      <button type="button" class="primary" onclick="window.print()">Print / Export PDF</button>
+    </div>
+  </header>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="deck-viewport" id="deckViewport">
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-slide="1">
+      <div>
+        <div class="slide-head">
+          <span class="kicker">IDEATHON OMC 2026 · Smart City</span>
+          <span class="slide-num">01 / 10</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+          <img src="madina-twin-logo.svg" alt="Madina Twin" style="width:52px;height:52px;border-radius:12px;display:block;" />
+          <h1 style="margin:0;">Madina Twin</h1>
+        </div>
+        <p style="margin:0 0 12px;font-size:17px;font-weight:700;color:var(--burgundy);">
+          “Why go to Tokyo when we can build it here? The future doesn't need a visa.”
+        </p>
+        <p class="subtitle">
+          A digital twin of Bab Ezzouar, built by AI and citizens, showing the real-world impact of every urban decision <strong>before spending public money</strong>.
+        </p>
+        <div class="grid-3">
+          <div class="card accent">
+            <h3>Pilot District</h3>
+            <p><strong>Bab Ezzouar</strong> &amp; Business City, Algiers — an interactive 600 × 600 m 3D urban block running 100% offline.</p>
+          </div>
+          <div class="card">
+            <h3>Core Innovation</h3>
+            <p>Side-by-side live comparison between <strong>Reality</strong> and <strong>Optimized</strong> under one shared 3D camera, backed by a transparent Impact Score.</p>
+          </div>
+          <div class="card">
+            <h3>Team (4 Members)</h3>
+            <p>Lead (3D / AI / CV / Business), Hamza (Dev &amp; Pitch), Oussama (CV / Dev / Marketing), and Chakib (Data collection, annotation &amp; QA).</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Navigate with arrow keys or click · Browser PDF export ready</span>
+        <span>Madina Twin · Bab Ezzouar Pilot</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-slide="2">
+      <div>
+        <div class="slide-head">
+          <span class="kicker">Field Problem</span>
+          <span class="slide-num">02 / 10</span>
+        </div>
+        <h2>Blind Urban Planning, Stale Data, and Unheard Citizens</h2>
+        <div class="grid-2">
+          <div class="card accent">
+            <h3>The Bab Ezzouar Data Gap</h3>
+            <div class="stat-big">96,597 vs 275,630</div>
+            <p>
+              The 2008 census records <strong>96,597</strong> residents in Bab Ezzouar, while GeoNames lists <strong>275,630</strong>. Planning roads, waste, or transit on outdated tables or flat 2D satellite images misjudges actual urban pressure.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Observed Local Friction</h3>
+            <ul class="clean">
+              <li>Road potholes slowing vehicles and raising fuel waste.</li>
+              <li>Broken sidewalks blocking elderly residents and wheelchair users.</li>
+              <li>Misplaced waste bins right in front of the Library and Daira entrances.</li>
+              <li>Missing green buffers and broken streetlighting, with zero simulation before spending budgets.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>National Addressable Footprint:</strong> Algeria comprises <strong>1,541 communes</strong> across <strong>69 wilayas</strong> since Law 26-06 (April 4, 2026) — making a standardized before/after decision tool widely scalable.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Problem &amp; Market Context</span>
+        <span>02 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-slide="3">
+      <div>
+        <div class="slide-head">
+          <span class="kicker">Our Solution</span>
+          <span class="slide-num">03 / 10</span>
+        </div>
+        <h2>One Complete Knowledge Flow — From Smartphones to Municipal Decisions</h2>
+        <p class="subtitle">Instead of waiting for costly street hardware rollouts, we start with ordinary phones, dashcams, and citizen photos.</p>
+        <div class="flow-steps">
+          <div class="flow-step"><strong>1. Capture</strong>Street photos &amp; citizen reports offline</div>
+          <div class="flow-step"><strong>2. Privacy</strong>Auto-blur faces &amp; plates (Law 18-07)</div>
+          <div class="flow-step"><strong>3. CV AI</strong>Detect potholes, sidewalks &amp; bins</div>
+          <div class="flow-step"><strong>4. 3D Twin</strong>GPU-instanced scene at 60 FPS</div>
+          <div class="flow-step"><strong>5. Optimize</strong>Cost/impact ranking &amp; bin relocation</div>
+          <div class="flow-step"><strong>6. Decide</strong>Reality vs Optimized + Impact Score</div>
+        </div>
+        <div class="grid-2" style="margin-top: 16px;">
+          <div class="card">
+            <h3>What Changes for Decision-Makers?</h3>
+            <p>Real-time split-screen inspection under the exact same camera angle, paired with live A* multimodal traffic simulation (182 agents) when testing closures or bike lanes.</p>
+          </div>
+          <div class="card">
+            <h3>Grounded Positioning</h3>
+            <p>We found no comparable all-in-one local tool during initial research, yet we explicitly avoid claiming "first in Algeria" without an exhaustive market audit.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>End-to-End Architecture</span>
+        <span>03 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-slide="4">
+      <div>
+        <div class="slide-head">
+          <span class="kicker">AI &amp; Data Ethics</span>
+          <span class="slide-num">04 / 10</span>
+        </div>
+        <h2>Privacy-First Computer Vision (Law 18-07) + 3D Height Correction</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Computer Vision &amp; Privacy Compliance</h3>
+            <ul class="clean">
+              <li>Primary detection runs locally via open-source YOLO/OpenCV ($0 API fee per image).</li>
+              <li><strong>Law 18-07 Alignment:</strong> Faces and license plates are blurred prior to storage (<code>anonymized: true</code>).</li>
+              <li>Optional cloud VLM calls only for edge cases cost under $0.001 per image.</li>
+            </ul>
+          </div>
+          <div class="card accent">
+            <h3>AI District Estimation (<code>EstimationEngine</code>)</h3>
+            <p>
+              To fix 2D satellite underestimation on tall Bab Ezzouar apartment and office towers, our model estimates volume as:
+              <br /><strong>Building Footprint × Estimated Floors (Height / 3.4 m)</strong>
+            </p>
+            <div class="note-box">
+              Every modeled output carries explicit uncertainty bounds (min–max) and transparent tags: <strong>ESTIMATED</strong> vs <strong>SIMULATED</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Scientific Honesty &amp; Compliance</span>
+        <span>04 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-slide="5">
+      <div>
+        <div class="slide-head">
+          <span class="kicker">3D Twin &amp; Optimizer</span>
+          <span class="slide-num">05 / 10</span>
+        </div>
+        <h2>Split-Screen Reality ↔ Optimized + Priority Engine + Impact Score</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Priority Formula</h3>
+            <p>
+              <strong>Priority = (Severity × Affected Citizens × Accessibility Weight) / Cost</strong><br />
+              Immediately surfaces high-impact, affordable repairs first.
+            </p>
+          </div>
+          <div class="card accent">
+            <h3>2. Before / After Slider</h3>
+            <p>
+              Drag the WebGL split divider to inspect smooth asphalt, PMR curb ramps, green buffers, and waste bins relocated away from public building entrances.
+            </p>
+          </div>
+          <div class="card">
+            <h3>3. What-If Mobility</h3>
+            <p>
+              Closing a road or adding bike lanes triggers instant A* rerouting across 182 vehicles and pedestrians, updating travel time and estimated CO₂.
+            </p>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>Impact Score:</strong> Quantifies Reality vs Optimized across Overall Score (/100), Estimated Travel Time (s), Cleanliness Index, Estimated CO₂ (kg), Beneficiaries/day, and Estimated Cost (M DZD).
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Before You Spend Public Money</span>
+        <span>05 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-slide="6">
+      <div>
+        <div class="slide-head">
+          <span class="kicker">Community Loop</span>
+          <span class="slide-num">06 / 10</span>
+        </div>
+        <h2>Closing the Feedback Loop With Citizens (FR | AR | EN)</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>4-Stage Citizen Report Workflow</h3>
+            <ul class="clean">
+              <li><span class="tag-real">1. Detected</span> Citizen snaps a photo → auto-blurred → GPS + AI issue type.</li>
+              <li><span class="tag-hyp">2. Planned</span> Issue enters the municipal priority queue with visible cost/impact.</li>
+              <li><span class="tag-real">3. Repaired</span> Municipal crew resolves the issue and updates status.</li>
+              <li><span class="tag-real">4. Confirmed by Neighbors</span> Nearby residents verify completion in the app.</li>
+            </ul>
+          </div>
+          <div class="card accent">
+            <h3>Sustainable Civic Trust</h3>
+            <p>
+              Residents stop feeling ignored: duplicate complaints drop and field validation scales without hiring massive inspection teams — supported natively in Arabic (RTL), French, and English.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Participatory Urban Governance</span>
+        <span>06 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-slide="7">
+      <div>
+        <div class="slide-head">
+          <span class="kicker">Dual Business Model (B2B + B2G)</span>
+          <span class="slide-num">07 / 10</span>
+        </div>
+        <h2>B2B Cash-Flow Engine (Business City) + Scalable B2G Municipal Contracts</h2>
+        <div class="grid-2">
+          <div class="card accent">
+            <h3>Track 1: B2B — Business City Corporate Hubs</h3>
+            <ul class="clean">
+              <li><strong>Essential: 25,000 DA/mo</strong> — Building hourly flow &amp; parking pressure.</li>
+              <li><strong>Pro: 60,000 DA/mo</strong> — Waste/recycling tracking &amp; employee mobility.</li>
+              <li><strong>Enterprise ESG: 150,000 DA/mo</strong> — Multi-site ESG reports &amp; API.</li>
+              <li><em>Verified Benchmark:</em> European SME ESG software averages <strong>€890/yr</strong> (≤50 staff) to <strong>€1,590/yr</strong> (51–1,000 staff). B2B closes faster than public tenders.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Track 2: B2G — 1,541 Communes / 69 Wilayas</h3>
+            <ul class="clean">
+              <li><strong>Paid Pilot:</strong> <strong>0.6 M DZD</strong> (3 months, 1 street/district).</li>
+              <li><strong>Annual Subscription:</strong> <strong>1.2 M DZD/year/commune</strong>.</li>
+              <li>Value rule: priced below the cost of a single misallocated road or waste decision.</li>
+              <li><span class="tag-hyp">Legal Notice:</span> Public contracts fall under <strong>Decree 15-247</strong> &amp; <strong>Law 23-12</strong> (exact tender thresholds to be verified by legal counsel).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>B2B Funds Runway · B2G Scales Impact</span>
+        <span>07 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide" data-slide="8">
+      <div>
+        <div class="slide-head">
+          <span class="kicker">3-Year Financial Outlook</span>
+          <span class="slide-num">08 / 10</span>
+        </div>
+        <h2>Base Scenario: Break-Even in Year 3 — Honest Starting Assumptions</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Metric (Million DZD)</th>
+              <th>Year 1</th>
+              <th>Year 2</th>
+              <th>Year 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>End-of-Year Customers</td>
+              <td>8 Companies + 1 Commune</td>
+              <td>25 Companies + 4 Communes</td>
+              <td>60 Companies + 12 Communes</td>
+            </tr>
+            <tr>
+              <td><strong>Revenue (M DZD)</strong></td>
+              <td><strong>2.9</strong></td>
+              <td><strong>14.3</strong></td>
+              <td><strong>39.5</strong></td>
+            </tr>
+            <tr>
+              <td>Estimated Costs (M DZD)</td>
+              <td>7.4</td>
+              <td>16.9</td>
+              <td>32.5</td>
+            </tr>
+            <tr>
+              <td><strong>Net Result (M DZD)</strong></td>
+              <td style="color:#910029;font-weight:700">−4.5</td>
+              <td style="color:#910029;font-weight:700">−2.7</td>
+              <td style="color:#15803d;font-weight:700">+6.9</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="card">
+            <h3>Funding Need &amp; FX Reality</h3>
+            <p>Cumulative funding required before Year 3 profitability: <strong>~7.2 M DZD</strong> (~<strong>$52,000 USD</strong> at the official Bank of Algeria rate: 137.5 DZD/USD, 150 DZD/EUR; parallel market ~277 DZD/EUR).</p>
+          </div>
+          <div class="card">
+            <h3>Cost Structure Reality</h3>
+            <p>Cloud &amp; AI API infrastructure accounts for <strong>&lt; 6%</strong> of total cost thanks to local YOLO inference + VPS; team salaries (referencing SNMG = 24,000 DZD since Jan 2026) drive 80%+ of expenses.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span><span class="tag-hyp">Assumptions to validate via paid pilots</span></span>
+        <span>08 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide" data-slide="9">
+      <div>
+        <div class="slide-head">
+          <span class="kicker">Transparency &amp; Roadmap</span>
+          <span class="slide-num">09 / 10</span>
+        </div>
+        <h2>What Is Live Today vs Simulated + Execution Roadmap</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Working Live Today <span class="tag-real">REAL</span></h3>
+            <ul class="clean">
+              <li>60 FPS GPU-instanced 3D twin of Bab Ezzouar (cars, buses, bikes, pedestrians).</li>
+              <li>Deterministic A* routing engine across 182 agents with parking &amp; traffic lights.</li>
+              <li>3D Estimation, Priority Optimizer, Impact Score &amp; WebGL split-screen slider.</li>
+            </ul>
+            <div class="note-box">
+              <strong>Simulated / Mock Data:</strong> IoT sensor readings (<code>simulated</code>), 4 Business City enterprise cards (<code>mock</code>), and 3-year projections pending signed contracts.
+            </div>
+          </div>
+          <div class="card accent">
+            <h3>Execution Plan (Day 1 → Month 12)</h3>
+            <ul class="clean">
+              <li><strong>Weeks 1–2:</strong> 15 discovery interviews in Business City &amp; Bab Ezzouar APC to validate willingness to pay + 1-street real photo annotation pilot.</li>
+              <li><strong>Months 1–4:</strong> Legal threshold review (Law 23-12 / Decree 15-247) &amp; launch first paid pilot.</li>
+              <li><strong>Months 5–12:</strong> Reach 8 B2B + 1 B2G clients and migrate B2G data to sovereign Algerian DZD hosting.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Credible, Auditable, Executable</span>
+        <span>09 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide" data-slide="10">
+      <div>
+        <div class="slide-head">
+          <span class="kicker">Live Demo &amp; Closing</span>
+          <span class="slide-num">10 / 10</span>
+        </div>
+        <h1>See Tomorrow's City Before Spending Today's Budget</h1>
+        <p style="margin:0 0 12px;font-size:17px;font-weight:700;color:var(--burgundy);">
+          “Why go to Tokyo when we can build it here? The future doesn't need a visa.”
+        </p>
+        <p class="subtitle">
+          <strong>Madina Twin</strong> turns everyday street photos and citizen feedback into measurable 3D municipal decisions, backed by a fast B2B + B2G revenue path.
+        </p>
+        <div class="grid-3">
+          <div class="card accent">
+            <h3>1. 3-Minute Live Demo</h3>
+            <p>Click <strong>"3-min Demo"</strong> inside the app: Bab Ezzouar reality → CV detections → 3D estimation → Split-screen compare → Impact Score → Business City.</p>
+          </div>
+          <div class="card">
+            <h3>2. Offline Reliability</h3>
+            <p>Built 100% offline-first so the prototype runs smoothly on a standard laptop with zero external dependencies.</p>
+          </div>
+          <div class="card">
+            <h3>3. Thank You</h3>
+            <p>We welcome the jury's questions on engineering, cloud/AI costs, legal compliance, and market validation.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Madina Twin Team · Bab Ezzouar · IDEATHON OMC 2026</span>
+        <span>10 / 10</span>
+      </div>
+    </section>
+  </main>
+
+  <footer style="display:flex;justify-content:center;padding:0 16px 18px;">
+    <div class="dots" id="dots"></div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("slideCounter");
+    const progressFill = document.getElementById("progressFill");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const dotsWrap = document.getElementById("dots");
+    let current = 0;
+
+    slides.forEach((_, idx) => {
+      const d = document.createElement("span");
+      d.className = "dot" + (idx === 0 ? " active" : "");
+      d.title = "Slide " + (idx + 1);
+      d.addEventListener("click", () => goTo(idx));
+      dotsWrap.appendChild(d);
+    });
+
+    function goTo(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      Array.from(dotsWrap.children).forEach((d, i) =>
+        d.classList.toggle("active", i === current)
+      );
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === slides.length - 1;
+    }
+
+    btnPrev.addEventListener("click", () => goTo(current - 1));
+    btnNext.addEventListener("click", () => goTo(current + 1));
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " ") {
+        e.preventDefault();
+        goTo(current + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        goTo(current - 1);
+      }
+    });
+
+    document.getElementById("deckViewport").addEventListener("click", (e) => {
+      if (e.target.closest("button, a, .dot, table")) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      if (e.clientX > rect.left + rect.width / 2) goTo(current + 1);
+      else goTo(current - 1);
+    });
+
+    goTo(0);
+  </script>
+</body>
+</html>

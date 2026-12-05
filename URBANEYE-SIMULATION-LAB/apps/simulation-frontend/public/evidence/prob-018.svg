@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#1e242d"/>
+  
+        <rect x="0" y="235" width="640" height="125" fill="#272c36"/>
+        <rect x="0" y="140" width="640" height="98" fill="#cbd5e1"/>
+        <rect x="40" y="40" width="560" height="100" fill="#e2dfd7"/>
+        <rect x="220" y="128" width="76" height="84" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+        <rect x="310" y="122" width="76" height="90" rx="6" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+        <circle cx="245" cy="216" r="14" fill="#14532d"/>
+        <circle cx="348" cy="214" r="18" fill="#78350f"/>
+        <circle cx="388" cy="218" r="13" fill="#1e293b"/>
+        <rect x="204" y="112" width="206" height="114" rx="6" fill="#910029" fill-opacity="0.18" stroke="#fb7185" stroke-width="3" stroke-dasharray="8 5"/>
+      
+  <rect x="0" y="0" width="640" height="38" fill="rgba(15,20,27,0.88)"/>
+  <text x="14" y="24" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">PROB-018 · PHOTO-BEZ-18 · BAB EZZOUAR (1623)</text>
+  <text x="626" y="24" text-anchor="end" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">AI 96% · LOI 18-07</text>
+  <rect x="0" y="322" width="640" height="38" fill="rgba(15,20,27,0.9)"/>
+  <text x="14" y="346" fill="#7dd3fc" font-family="monospace" font-size="12">36.72041° N, 3.18968° E · Avenue du 8 Mai 1945 (BIN-0013)</text>
+</svg>

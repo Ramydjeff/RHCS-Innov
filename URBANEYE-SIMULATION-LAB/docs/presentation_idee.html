@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madina Twin — عرض الفكرة و 10 أسئلة وأجوبة للجنة التحكيم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --alice: #ECF4F7;
+      --charcoal: #393F4B;
+      --charcoal-dark: #1f242d;
+      --burgundy: #910029;
+      --border: rgba(57, 63, 75, 0.16);
+      --ok: #15803d;
+      --warn: #b45309;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, sans-serif;
+      background: #e1eaee;
+      color: var(--charcoal);
+      line-height: 1.7;
+    }
+
+    header {
+      background: var(--alice);
+      border-bottom: 2px solid var(--burgundy);
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 21px;
+      color: var(--charcoal-dark);
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #5b6474;
+    }
+
+    button, a.btn-link {
+      font-family: inherit;
+      background: var(--burgundy);
+      color: var(--alice);
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    a.btn-link {
+      background: #fff;
+      color: var(--charcoal-dark);
+      border: 1px solid var(--border);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .intro-card {
+      background: var(--alice);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 26px rgba(20, 26, 36, 0.08);
+    }
+
+    .intro-card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--burgundy);
+    }
+
+    .qa-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    details.qa {
+      background: var(--alice);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--burgundy);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 4px 14px rgba(20, 26, 36, 0.05);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--charcoal-dark);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .q-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      background: var(--charcoal);
+      color: var(--alice);
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .qa-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 14.5px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+    .pill-real { background: rgba(21, 128, 61, 0.14); color: var(--ok); }
+    .pill-hyp { background: rgba(180, 83, 9, 0.14); color: var(--warn); }
+
+    @media print {
+      header button { display: none; }
+      body { background: #fff; }
+      details.qa { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Madina Twin — عرض الفكرة و 10 أسئلة وأجوبة للجنة التحكيم</h1>
+      <p>إجابات صريحة، واقعية، ومدعومة بالأرقام حول المشكلة، الحل، العوائد، القانون، والتكاليف</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn-link" href="presentation_idee_en.html">English (EN)</a>
+      <button type="button" onclick="window.print()">طباعة / PDF</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-card">
+      <h2>ملخص تنفيذي للفكرة (بالعربية)</h2>
+      <p>
+        <strong>Madina Twin</strong> هو توأم رقمي تفاعلي لبلدية <strong>باب الزوار</strong> يجمع بين الصور الميدانية (هواتف + داش كام)، الرؤية الحاسوبية المحترمة للخصوصية (القانون 18-07)، المحاكاة ثلاثية الأبعاد بـ 60 إطار/ثانية، ومحرك تحسين الأولويات. الهدف: تمكين البلدية والشركات من اختبار كل قرار (إصلاح طريق، نقل حاويات، شريط أخضر، مسار دراجات) وقياس أثره قبل إنفاق أي مبلغ.
+      </p>
+    </section>
+
+    <section class="qa-list">
+      <details class="qa" open>
+        <summary>
+          <span>1. ما هي المشكلة الحقيقية التي تحلها المنصة في باب الزوار؟</span>
+          <span class="q-num">س 01</span>
+        </summary>
+        <div class="qa-body">
+          تُتخذ القرارات الحضرية غالباً دون معطيات محيّنة أو اختبار مسبق للأثر. الدليل الرقمي: يسجل إحصاء 2008 لبلدية باب الزوار <strong>96,597</strong> نسمة بينما تقدّر GeoNames العدد بـ <strong>275,630</strong> نسمة. هذا التفاوت الكبير يجعل الاعتماد على جداول قديمة أو صور أقمار صناعية ثنائية الأبعاد سبباً في قرارات مكلفة لا تواكب الواقع (حفر، أرصفة غير مؤهلة، حاويات أمام المكتبة والدائرة، وغياب مشاركة المواطن).
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>2. كيف يعمل الحل عملياً دون تعقيد تقني أو مجسات غالية؟</span>
+          <span class="q-num">س 02</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-real">يعمل حالياً</span>
+          نعتمد على دورة معرفة متكاملة: صور من هواتف الفريق والمواطنين ← طمس آلي للوجوه ولوحات السيارات (القانون 18-07) ← كشف الحفر والأرصفة والنفايات بالرؤية الحاسوبية ← إسقاط في التوأم ثلاثي الأبعاد ← ترتيب الأولويات وإظهار المقارنة المباشرة <strong>الواقع ↔ المُحسّن</strong> عبر منزلق شاشة منقسمة ومؤشر الأثر.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>3. هل يربح المشروع أموالاً كثيرة وبأي تسعيرة؟</span>
+          <span class="q-num">س 03</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-hyp">فرضيات للتحقق</span>
+          لا نَعِد بأرباح خيالية ولا نقول «بأي ثمن». قاعدة التسعير واضحة: <strong>التعريفة أقل من كلفة قرار حضري واحد سيئ</strong>. في <strong>B2B (Business City)</strong> — الذي يوقّع أسرع — الأسعار المقترحة هي <strong>25,000 / 60,000 / 150,000 دج/شهر</strong> (مقارنة بأسعار ESG الأوروبية 890–1,590 يورو/سنة). وفي <strong>B2G (البلديات)</strong>: مشروع تجريبي بـ <strong>0.6 مليون دج</strong> ثم <strong>1.2 مليون دج/سنة</strong>. كل هذه الأسعار فرضيات سيتم اختبارها بعقد تجريبي مدفوع.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>4. لماذا استهداف Business City (B2B) مع البلديات (B2G)؟</span>
+          <span class="q-num">س 04</span>
+        </summary>
+        <div class="qa-body">
+          البيع للقطاع العام (B2G) عبر <strong>1,541 بلدية في 69 ولاية</strong> (القانون 26-06) يمنح انتشاراً واسعاً ولكنه يأخذ وقتاً إدارياً أطول (4 إلى 9 أشهر). لذلك يشتغل القطاع الخاص <strong>B2B في حي الأعمال باب الزوار</strong> كمحرك سيولة سريع يغطي المصاريف التشغيلية منذ السنة الأولى بينما نهيئ عقود البلديات.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>5. هل التعاقد مع البلديات (B2G) متوافق مع قانون الصفقات العمومية؟</span>
+          <span class="q-num">س 05</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-hyp">يحتاج تدقيقاً قانونياً</span>
+          الصفقات العمومية في الجزائر تخضع حالياً لأحكام <strong>القانون 23-12 (2023)</strong> و<strong>المرسوم 15-247</strong>، وتُصنّف خدمتنا كـ «أداء خدمات رقمية/استشارية». بما أننا لم نراجع نصّياً جميع العتبات المالية للاستشارة أو سند الطلب في النصوص التطبيقية، وضعنا علامة <strong>«للمراجعة مع مختص قانوني»</strong> قبل إمضاء أول عقد تجريبي بـ 0.6 مليون دج.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>6. كيف تحمون خصوصية المواطنين عند التصوير في الشارع؟</span>
+          <span class="q-num">س 06</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-real">مُدمج في النموذج</span>
+          وفقاً لمبادئ <strong>القانون 18-07</strong> لحماية الأشخاص الطبيعيين في مجال معالجة المعطيات ذات الطابع الشخصي، يتم طمس الوجوه ولوحات الترقيم محلياً قبل حفظ أي صورة أو إرسالها (`anonymized: true`)، ولا تُعرض أو تُخزَّن فيديوهات خام في المتصفح.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>7. هل يوجد منافس أو مشروع مماثل حالياً في الجزائر؟</span>
+          <span class="q-num">س 07</span>
+        </summary>
+        <div class="qa-body">
+          بحسب بحثنا الأولي، لم نعثر على منصة محلية تجمع في آنٍ واحد بين الرؤية الحاسوبية، التوأم ثلاثي الأبعاد، محاكاة الحركة A*، والمقارنة المباشرة الواقع/المُحسّن مع مؤشر الأثر. ومع ذلك، نتجنب تماماً عبارة «الأول في الجزائر» لأن البحث لم يشمل كل المخابر والشركات الناشئة الخاصة.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>8. هل التوقعات المالية على 3 سنوات موثوقة ومضمونة؟</span>
+          <span class="q-num">س 08</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-hyp">نموذج أولي للاختبار</span>
+          لا، هي ليست وعداً مضموناً بل نموذج مالي انطلاقي شفاف للتحقق الميداني. في السيناريو الأساسي: إيرادات <strong>2.9 ← 14.3 ← 39.5 م دج</strong>، وتكاليف <strong>7.4 ← 16.9 ← 32.5 م دج</strong>، والربحية تصل في <strong>السنة 3 (+6.9 م دج)</strong> بعد احتياج تمويلي تراكمي نحو <strong>7.2 م دج (~52,000 دولار بالسعر الرسمي 137.5 دج)</strong>. عرض هذه الفرضيات للجنة أصدق وأقوى من إخفائها.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>9. كم تكلف الخوادم (Cloud) وواجهات الذكاء الاصطناعي فعلياً؟</span>
+          <span class="q-num">س 09</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-real">تكاليف مُتحقَّق منها</span>
+          تكاليف التقنية منخفضة جداً لأن نماذج الكشف (YOLO / OpenCV) تعمل محلياً (0 دولار لكل صورة). في حال استعمال API رؤية مثل GPT-4o mini ($0.15/مليون توكن) أو Gemini Flash-Lite ($0.25/مليون توكن) للحالات المعقدة فقط، لا تتجاوز الكلفة بضعة دولارات شهرياً. وخادم VPS 4 vCPU / 8 Go (مثل Hetzner/Lightsail) يكلف قرابة 45–70 يورو/شهر (6,750–10,500 دج رسمي، أو ~19,000 دج بالموازي 277 دج/يورو). التكلفة الأكبر هي <strong>الرواتب</strong> (بمرجعية SNMG = 24,000 دج)، وفي السنة 3 ننتقل لاستضافة جزائرية بالدينار لتفادي تقلب العملة.
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary>
+          <span>10. ما هو حقيقي ويعمل الآن في النموذج، وما هو مُحاكى فقط؟</span>
+          <span class="q-num">س 10</span>
+        </summary>
+        <div class="qa-body">
+          <span class="pill pill-real">حقيقي</span> يعمل أمامكم دون إنترنت: التوأم ثلاثي الأبعاد لباب الزوار (60 FPS)، شبكة الطرق وتوجيه A* لـ 182 عنصراً، محرك التقدير 3D، محرك التحسين، مؤشر الأثر مع نطاقات عدم اليقين، ومنزلق المقارنة الواقع ↔ المُحسّن.<br />
+          <span class="pill pill-hyp">مُحاكى / تجريبي</span> قراءات حساسات IoT، لوحات الشركات الأربع في Business City، وتقديرات الزوار وسيناريوهات المبيعات إلى حين ربطها بالميدان بعد المسابقة.
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

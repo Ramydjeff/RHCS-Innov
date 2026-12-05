@@ -1,0 +1,52 @@
+[
+  {
+    "id": "SENS-CAM-01",
+    "type": "camera",
+    "name": "Caméra Carrefour Central (Vision IA)",
+    "position": [-10, 0, -11],
+    "valueLabel": "28 véh/min · 4 détections",
+    "status": "operational",
+    "fovDeg": 90,
+    "dataOrigin": "simulated"
+  },
+  {
+    "id": "SENS-TRAF-02",
+    "type": "traffic_counter",
+    "name": "Boucle Trafic Boulevard Est",
+    "position": [42, 0, 0],
+    "valueLabel": "1 140 véh/h (est.)",
+    "status": "warning",
+    "fovDeg": 60,
+    "dataOrigin": "simulated"
+  },
+  {
+    "id": "SENS-BIN-03",
+    "type": "bin_fill",
+    "name": "Capteur Ultrasons Conteneur Daïra",
+    "position": [16, 0, -11.5],
+    "valueLabel": "94% plein · Alerte collecte",
+    "status": "critical",
+    "fovDeg": 45,
+    "dataOrigin": "simulated"
+  },
+  {
+    "id": "SENS-AIR-04",
+    "type": "air_quality",
+    "name": "Station Qualité Air PM2.5 / NO₂",
+    "position": [-28, 0, 12],
+    "valueLabel": "AQI 68 · PM2.5 21 µg/m³",
+    "status": "operational",
+    "fovDeg": 120,
+    "dataOrigin": "simulated"
+  },
+  {
+    "id": "SENS-NOISE-05",
+    "type": "noise",
+    "name": "Capteur Acoustique Carrefour Pôle Est",
+    "position": [85, 0, -12],
+    "valueLabel": "71 dB(A) · Pic circulation",
+    "status": "warning",
+    "fovDeg": 90,
+    "dataOrigin": "simulated"
+  }
+]

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madina Twin — Programme des 4 Membres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1217;
+      --paper: #ffffff;
+      --ink: #161b22;
+      --muted: #64748b;
+      --burgundy: #910029;
+      --line: rgba(22, 27, 34, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #f8fafc;
+      font-family: "Outfit", system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 18, 23, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      font-family: "Outfit", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { color: #ffffff; }
+    .tab-btn.active { background: var(--burgundy); color: #ffffff; }
+
+    .actions { display: flex; gap: 8px; }
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      font-family: "Outfit", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--burgundy); border-color: var(--burgundy); }
+
+    .container {
+      max-width: 780px;
+      margin: 28px auto 48px;
+      padding: 0 18px;
+    }
+
+    .sheet {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 30px 32px;
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .sheet.active { display: flex; }
+    body.show-all .sheet { display: flex; margin-bottom: 24px; }
+    body.show-all .pager { display: none; }
+
+    .head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .head h1 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .role {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(22, 27, 34, 0.07);
+      color: var(--ink);
+    }
+
+    .role.leader {
+      background: rgba(145, 0, 41, 0.11);
+      color: var(--burgundy);
+    }
+
+    .rule {
+      font-size: 12.5px;
+      color: var(--burgundy);
+      background: rgba(145, 0, 41, 0.06);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    .tasks {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      align-items: start;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fafbfc;
+    }
+
+    .num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(145, 0, 41, 0.1);
+      color: var(--burgundy);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .task strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .task span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .pager span {
+      font-size: 13px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    @media print {
+      body { background: #ffffff; color: #000000; }
+      .topbar, .pager { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .sheet { display: flex !important; box-shadow: none; border: 1px solid #cbd5e1; page-break-after: always; margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 128 128" width="24" height="24" fill="none" aria-hidden="true">
+        <rect width="128" height="128" rx="28" fill="#180D10"/>
+        <line x1="62" y1="40" x2="34" y2="88" stroke="#7F1027" stroke-width="17" stroke-linecap="round"/>
+        <line x1="62" y1="32" x2="34" y2="80" stroke="#E11D48" stroke-width="17" stroke-linecap="round"/>
+        <line x1="63" y1="31" x2="97" y2="93" stroke="#180D10" stroke-width="21" stroke-linecap="round"/>
+        <line x1="64" y1="39" x2="97" y2="100" stroke="#7F1027" stroke-width="17" stroke-linecap="round"/>
+        <line x1="64" y1="31" x2="97" y2="92" stroke="#F43F5E" stroke-width="17" stroke-linecap="round"/>
+        <circle cx="60" cy="80" r="11" stroke="#F43F5E" stroke-width="5.5"/>
+        <circle cx="60" cy="80" r="3.2" fill="#F43F5E"/>
+      </svg>
+      <span>Madina Twin</span>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" onclick="goPage(1)">1 · Ramy</button>
+      <button type="button" class="tab-btn" onclick="goPage(2)">2 · Hamza</button>
+      <button type="button" class="tab-btn" onclick="goPage(3)">3 · Chakib</button>
+      <button type="button" class="tab-btn" onclick="goPage(4)">4 · Oussama</button>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn" onclick="toggleAll(this)">4 Pages</button>
+      <button type="button" class="btn primary" onclick="window.print()">PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PAGE 1 : RAMY -->
+    <section class="sheet active" data-page="1">
+      <div class="head">
+        <h1>Ramy</h1>
+        <span class="role leader">Leader · CV · IA &amp; Edge AI · Tech · Business Model · Vision</span>
+      </div>
+
+      <div class="rule">
+        Règle d'équipe : chaque membre réalise ses tâches principales. Pour intervenir sur la page d'un autre membre, poser d'abord la question à Ramy.
+      </div>
+
+      <ul class="tasks">
+        <li class="task">
+          <span class="num">01</span>
+          <div>
+            <strong>Computer Vision</strong>
+            <span>Intégrer la détection des problèmes urbains (voirie, déchets, écoles, accessibilité) et l'anonymisation.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">02</span>
+          <div>
+            <strong>IA &amp; Edge AI</strong>
+            <span>Intégrer le traitement embarqué (Edge AI), le scoring de priorité et la vérification IA.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">03</span>
+          <div>
+            <strong>Architecture Tech</strong>
+            <span>Relier la plateforme 3D, les APIs et assurer la cohérence technique du prototype.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">04</span>
+          <div>
+            <strong>Business Model</strong>
+            <span>Définir clients (B2G/B2B), revenus &amp; tarifs, structure des coûts, ROI et stratégie de lancement.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">05</span>
+          <div>
+            <strong>Vision 3–5 ans</strong>
+            <span>Définir l'évolution du projet (pilote communal, extension multi-wilayas, plateforme nationale).</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">06</span>
+          <div>
+            <strong>Coordination &amp; Validation</strong>
+            <span>Répondre aux questions des membres et valider toute entraide entre pages.</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- PAGE 2 : HAMZA -->
+    <section class="sheet" data-page="2">
+      <div class="head">
+        <h1>Hamza</h1>
+        <span class="role">Pitch Deck · Vision &amp; Idées · IA</span>
+      </div>
+
+      <ul class="tasks">
+        <li class="task">
+          <span class="num">01</span>
+          <div>
+            <strong>Structure du Pitch Deck (10 slides)</strong>
+            <span>Organiser le déroulé complet du deck pour convaincre le jury étape par étape.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">02</span>
+          <div>
+            <strong>Rédaction &amp; Messages clés</strong>
+            <span>Synthétiser les éléments de l'équipe en titres forts et phrases courtes par slide.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">03</span>
+          <div>
+            <strong>Design &amp; Identité visuelle</strong>
+            <span>Mettre en page les slides avec schémas, graphiques clairs et charte Madina Twin.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">04</span>
+          <div>
+            <strong>Intégration des preuves &amp; chiffres</strong>
+            <span>Placer les vraies photos/sources (Chakib), les chiffres Business Model (Ramy) et les flux (Oussama).</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">05</span>
+          <div>
+            <strong>Finalisation du support</strong>
+            <span>Vérifier l'alignement du Pitch Deck avec le script oral et la démo avant le passage jury.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">06</span>
+          <div>
+            <strong>Sa propre vision &amp; ses idées</strong>
+            <span>Apporter sa vision personnelle du projet et proposer des idées fortes pour le positionnement.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">07</span>
+          <div>
+            <strong>Rôle de l'IA dans le Pitch</strong>
+            <span>Expliquer simplement comment l'IA et la Computer Vision apportent de la valeur sur les slides.</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="rule">
+        Pour travailler sur les tâches d'un autre membre : questionner d'abord Ramy (Leader).
+      </div>
+    </section>
+
+    <!-- PAGE 3 : CHAKIB -->
+    <section class="sheet" data-page="3">
+      <div class="head">
+        <h1>Chakib</h1>
+        <span class="role">Données Réelles · Photos · Solutions · Vision &amp; IA</span>
+      </div>
+
+      <ul class="tasks">
+        <li class="task">
+          <span class="num">01</span>
+          <div>
+            <strong>Photos des problèmes</strong>
+            <span>Collecter de vraies photos terrain (routes dégradées, déchets, passages écoles, trottoirs, éclairage).</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">02</span>
+          <div>
+            <strong>Vraies données &amp; ressources</strong>
+            <span>Rassembler les chiffres réels avec leurs sources officielles et références vérifiables.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">03</span>
+          <div>
+            <strong>Problèmes → Solutions</strong>
+            <span>Associer chaque problème constaté sur le terrain à sa solution concrète.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">04</span>
+          <div>
+            <strong>Avantages de la solution</strong>
+            <span>Lister les points forts techniques, économiques, citoyens et décisionnels.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">05</span>
+          <div>
+            <strong>Problèmes &amp; Limites du projet</strong>
+            <span>Identifier les obstacles potentiels (données, adoption, confidentialité) et leurs solutions.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">06</span>
+          <div>
+            <strong>Sa propre vision &amp; ses idées</strong>
+            <span>Proposer ses propres idées d'amélioration et d'avenir à partir des réalités observées sur le terrain.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">07</span>
+          <div>
+            <strong>Lien Données ↔ IA</strong>
+            <span>Préparer des données propres et cas concrets utiles pour alimenter et tester les modèles IA.</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="rule">
+        Pour travailler sur les tâches d'un autre membre : questionner d'abord Ramy (Leader).
+      </div>
+    </section>
+
+    <!-- PAGE 4 : OUSSAMA -->
+    <section class="sheet" data-page="4">
+      <div class="head">
+        <h1>Oussama</h1>
+        <span class="role">App Mobile ↔ Gouv · Présentation · Vision &amp; IA</span>
+      </div>
+
+      <ul class="tasks">
+        <li class="task">
+          <span class="num">01</span>
+          <div>
+            <strong>Conception App Mobile Citoyenne</strong>
+            <span>Définir le parcours simple du citoyen (signalement photo/vocal/GPS et suivi).</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">02</span>
+          <div>
+            <strong>Conception Plateforme Gouv / APC</strong>
+            <span>Définir les vues et rôles des agents municipaux pour traiter et prioriser les interventions.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">03</span>
+          <div>
+            <strong>Lien App Mobile ↔ Plateforme Gouv</strong>
+            <span>Décrire le flux complet : du signalement citoyen jusqu'au retour après réparation.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">04</span>
+          <div>
+            <strong>Présentation Orale &amp; Démo</strong>
+            <span>Structurer le discours de soutenance (enchaînement des rôles et démo live).</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">05</span>
+          <div>
+            <strong>Questions Jury (Q&amp;A)</strong>
+            <span>Lister les questions probables du jury et préparer la répartition des réponses.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">06</span>
+          <div>
+            <strong>Sa propre vision &amp; ses idées</strong>
+            <span>Apporter ses idées sur l'expérience utilisateur (citoyen &amp; municipalité) et l'évolution future.</span>
+          </div>
+        </li>
+        <li class="task">
+          <span class="num">07</span>
+          <div>
+            <strong>IA dans l'App &amp; la Démo</strong>
+            <span>Intégrer le filtrage/tri IA dans le parcours App ↔ Gouv et savoir le démontrer clairement.</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="rule">
+        Pour travailler sur les tâches d'un autre membre : questionner d'abord Ramy (Leader).
+      </div>
+    </section>
+
+    <div class="pager">
+      <button type="button" class="btn" onclick="goPage(current - 1)">← Précédent</button>
+      <span id="pager-info">Page 1 / 4 · Ramy</span>
+      <button type="button" class="btn primary" onclick="goPage(current + 1)">Suivant →</button>
+    </div>
+  </main>
+
+  <script>
+    const NAMES = ["Ramy", "Hamza", "Chakib", "Oussama"];
+    let current = 1;
+
+    function goPage(n) {
+      current = Math.max(1, Math.min(4, n));
+      document.body.classList.remove("show-all");
+      document.querySelectorAll(".sheet").forEach((s) => {
+        s.classList.toggle("active", Number(s.dataset.page) === current);
+      });
+      document.querySelectorAll(".tab-btn").forEach((b, i) => {
+        b.classList.toggle("active", i + 1 === current);
+      });
+      document.getElementById("pager-info").textContent = `Page ${current} / 4 · ${NAMES[current - 1]}`;
+    }
+
+    function toggleAll(btn) {
+      const on = document.body.classList.toggle("show-all");
+      btn.textContent = on ? "1 Page" : "4 Pages";
+    }
+  </script>
+</body>
+</html>

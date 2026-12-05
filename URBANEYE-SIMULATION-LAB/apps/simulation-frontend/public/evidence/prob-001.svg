@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#1e242d"/>
+  
+        <rect x="0" y="165" width="640" height="195" fill="#272c36"/>
+        <rect x="0" y="145" width="640" height="22" fill="#64748b"/>
+        <line x1="0" y1="255" x2="640" y2="255" stroke="#e2e8f0" stroke-width="4" stroke-dasharray="32 20" opacity="0.65"/>
+        <ellipse cx="320" cy="252" rx="115" ry="42" fill="#451a1a" stroke="#991b1b" stroke-width="4"/>
+        <ellipse cx="320" cy="256" rx="82" ry="26" fill="#0f172a"/>
+        <polygon points="465,245 480,192 495,245" fill="#f97316"/>
+        <rect x="461" y="242" width="38" height="7" rx="2" fill="#ea580c"/>
+        <rect x="190" y="198" width="260" height="106" rx="6" fill="#910029" fill-opacity="0.18" stroke="#fb7185" stroke-width="3" stroke-dasharray="8 5"/>
+      
+  <rect x="0" y="0" width="640" height="38" fill="rgba(15,20,27,0.88)"/>
+  <text x="14" y="24" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">PROB-001 · PHOTO-BEZ-01 · BAB EZZOUAR (1623)</text>
+  <text x="626" y="24" text-anchor="end" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">AI 97% · LOI 18-07</text>
+  <rect x="0" y="322" width="640" height="38" fill="rgba(15,20,27,0.9)"/>
+  <text x="14" y="346" fill="#7dd3fc" font-family="monospace" font-size="12">36.72052° N, 3.18968° E · Avenue du 8 Mai 1945 (ROAD-001)</text>
+</svg>

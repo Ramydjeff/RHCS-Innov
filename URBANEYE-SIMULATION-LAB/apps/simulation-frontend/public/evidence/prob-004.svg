@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#1e242d"/>
+  
+        <rect x="0" y="220" width="640" height="140" fill="#272c36"/>
+        <rect x="0" y="135" width="640" height="88" fill="#cbd5e1"/>
+        <rect x="140" y="160" width="360" height="46" fill="#a8a29e" stroke="#78716c" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle cx="540" cy="68" r="28" fill="#f59e0b" opacity="0.75"/>
+        <rect x="130" y="150" width="380" height="64" rx="6" fill="#f59e0b" fill-opacity="0.16" stroke="#fbbf24" stroke-width="3" stroke-dasharray="8 5"/>
+      
+  <rect x="0" y="0" width="640" height="38" fill="rgba(15,20,27,0.88)"/>
+  <text x="14" y="24" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">PROB-004 · PHOTO-BEZ-04 · BAB EZZOUAR (1623)</text>
+  <text x="626" y="24" text-anchor="end" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">AI 95% · LOI 18-07</text>
+  <rect x="0" y="322" width="640" height="38" fill="rgba(15,20,27,0.9)"/>
+  <text x="14" y="346" fill="#7dd3fc" font-family="monospace" font-size="12">36.71957° N, 3.18946° E · Rue Centrale Cité 8 Mai</text>
+</svg>

@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madina Twin — Architecture &amp; Compréhension du Concept</title>
+  <link rel="icon" type="image/svg+xml" href="madina-twin-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F0F3F6;
+      --ink: #111827;
+      --ink-muted: #4B5563;
+      --charcoal: #374151;
+      --burgundy: #910029;
+      --burgundy-tint: rgba(145, 0, 41, 0.06);
+      --ok: #15803d;
+      --ok-tint: rgba(21, 128, 61, 0.09);
+      --warn: #b45309;
+      --warn-tint: rgba(180, 83, 9, 0.10);
+      --line: rgba(17, 24, 39, 0.10);
+      --line-strong: rgba(17, 24, 39, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      color: var(--ink);
+      background-color: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+    /* Top header */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .brand-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--burgundy);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+
+    .btn:hover {
+      border-color: var(--ink);
+      background: var(--surface-alt);
+    }
+
+    .btn.primary {
+      background: var(--burgundy);
+      color: var(--surface);
+      border-color: var(--burgundy);
+    }
+
+    .btn.primary:hover { filter: brightness(1.08); }
+
+    /* Shell with clean sticky outline rail */
+    .shell {
+      max-width: 1280px;
+      margin: 28px auto 72px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .rail {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 12px;
+      display: grid;
+      gap: 2px;
+    }
+
+    .rail-head {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding: 2px 10px 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 6px;
+    }
+
+    .rail a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--charcoal);
+      padding: 8px 10px;
+      border-radius: 6px;
+      display: block;
+      transition: background 120ms ease, color 120ms ease;
+    }
+
+    .rail a:hover {
+      background: var(--surface-alt);
+      color: var(--burgundy);
+    }
+
+    .content {
+      display: grid;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    /* Editorial Hero */
+    .spec-hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 34px 36px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .spec-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--burgundy);
+    }
+
+    .spec-coords {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .spec-hero h1 {
+      margin: 0;
+      font-size: clamp(27px, 3vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+      color: var(--ink);
+      max-width: 880px;
+    }
+
+    .hero-slogan {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--burgundy);
+      letter-spacing: -0.01em;
+    }
+
+    .spec-hero p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--charcoal);
+      max-width: 840px;
+    }
+
+    .thesis-strip {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    /* Section Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px 32px;
+    }
+
+    .panel-head {
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .panel-sub {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      margin: 0 0 20px;
+      line-height: 1.6;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+    .cell {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 20px;
+      background: #FAFBFD;
+    }
+
+    .cell.accent {
+      border-color: var(--line-strong);
+      background: var(--surface);
+    }
+
+    .cell-icon-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+      color: var(--burgundy);
+    }
+
+    .cell h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .cell p, .cell li {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--charcoal);
+    }
+
+    .cell p + p, .cell h3 + p { margin-top: 6px; }
+
+    .cell ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 5px;
+    }
+
+    /* Pipeline horizontal stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .step-node {
+      padding: 15px 12px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .step-node:last-child { border-right: 0; }
+    .step-node .step-k {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+    .step-node strong { font-size: 14px; color: var(--ink); line-height: 1.3; }
+    .step-node span:last-child { font-size: 13px; color: var(--ink-muted); line-height: 1.45; }
+
+    /* Mobile Wireframe Specimen */
+    .phone-frame {
+      background: #161B22;
+      color: #F3F6F8;
+      border: 1px solid #2D3643;
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #94A3B8;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .telemetry-card {
+      background: #212832;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 8px;
+      padding: 13px 15px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .telemetry-card.verified {
+      border-color: rgba(21, 128, 61, 0.5);
+      background: rgba(21, 128, 61, 0.14);
+    }
+
+    .telemetry-card.dispatch {
+      border-color: rgba(145, 0, 41, 0.65);
+      background: rgba(145, 0, 41, 0.22);
+    }
+
+    .telemetry-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .telemetry-sub {
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    /* 3D Lab Viewport Card */
+    .lab-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .lab-toolbar {
+      padding: 14px 18px;
+      background: #FAFBFD;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .lab-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lab-code {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--burgundy);
+    }
+
+    .lab-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .segmented button.active.is-with {
+      background: var(--burgundy);
+    }
+
+    .viewport-wrap {
+      position: relative;
+      cursor: grab;
+      user-select: none;
+      background: #DDE6EC;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .split-seam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--burgundy);
+      pointer-events: none;
+    }
+
+    .seam-tag-left, .seam-tag-right {
+      position: absolute;
+      top: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .seam-tag-left {
+      right: 10px;
+      background: rgba(17, 24, 39, 0.88);
+      color: #F3F6F8;
+    }
+
+    .seam-tag-right {
+      left: 10px;
+      background: var(--burgundy);
+      color: #F3F6F8;
+    }
+
+    .orbit-hud {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      background: rgba(17, 24, 39, 0.80);
+      color: #F3F6F8;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .lab-footer {
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      background: var(--surface);
+    }
+
+    .compare-note {
+      font-size: 14.5px;
+      line-height: 1.55;
+      padding: 11px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      color: var(--charcoal);
+    }
+    .compare-note.before { background: #FFFBEB; border-color: rgba(180, 83, 9, 0.22); }
+    .compare-note.after { background: #F0FDF4; border-color: rgba(21, 128, 61, 0.22); }
+
+    /* Clean Editorial Data Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 12px 15px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--line-strong);
+    }
+    tr:nth-child(even) td { background: #FAFBFD; }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .badge-real { background: var(--ok-tint); color: var(--ok); }
+    .badge-sim { background: var(--warn-tint); color: var(--warn); }
+
+    code {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 13px;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      .rail { display: none; }
+      .stepper, .grid-3, .grid-2, .lab-footer { grid-template-columns: 1fr; }
+      .step-node { border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+
+    @media print {
+      .masthead .top-actions, .rail { display: none !important; }
+      .shell { grid-template-columns: 1fr; margin: 0; padding: 0; }
+      body { background: #fff; }
+      .panel, .lab-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand-group">
+      <img src="madina-twin-logo.svg" alt="Logo Madina Twin" class="brand-logo" />
+      <div>
+        <div class="brand-title">Madina Twin — Présentation du concept</div>
+        <div class="brand-meta">Pilote Bab Ezzouar (Alger) · Ideathon OMC 2026</div>
+      </div>
+    </div>
+    <nav class="top-actions" aria-label="Documents liés">
+      <a class="nav-link" href="pitch_deck.html">Pitch (AR)</a>
+      <a class="nav-link" href="pitch_deck_en.html">Pitch (EN)</a>
+      <a class="nav-link" href="business_model.html">Business Model</a>
+      <a class="nav-link" href="presentation_idee.html">Q&amp;A Jury</a>
+      <button type="button" class="btn primary" onclick="window.print()">Exporter PDF</button>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Navigation sections">
+      <div class="rail-head">Sommaire</div>
+      <a href="#sec-core">Cœur intelligent</a>
+      <a href="#sec-problem">Problème terrain</a>
+      <a href="#sec-flow">Chaîne complète</a>
+      <a href="#sec-mobile">App mobile citoyenne</a>
+      <a href="#sec-3d">5 scènes 3D interactives</a>
+      <a href="#sec-cases">6 cas à Bab Ezzouar</a>
+      <a href="#sec-bins-ai">Placement IA des poubelles</a>
+      <a href="#sec-actors">Modèle &amp; acteurs</a>
+      <a href="#sec-truth">Réel vs simulé</a>
+      <a href="#sec-rhcsaas">Architecture RHCSaaS</a>
+      <a href="#sec-b2b-sectors">Secteurs B2B &amp; B2G</a>
+      <a href="#sec-laws">Lois &amp; difficultés</a>
+      <a href="#sec-qa-rhcsaas">Q&amp;A RHCSaaS</a>
+    </aside>
+
+    <main class="content">
+      <!-- HERO -->
+      <section class="spec-hero">
+        <div class="spec-kicker-row">
+          <span>Jumeau numérique urbain 3D</span>
+          <span class="spec-coords">Zone pilote : Bab Ezzouar (600 × 600 m)</span>
+        </div>
+        <h1>Voir et mesurer l'impact d'une décision urbaine avant de dépenser le budget public.</h1>
+        <p class="hero-slogan">“Why go to Tokyo when we can build it here? The future doesn't need a visa.”</p>
+        <p>
+          Les municipalités comme <strong>Bab Ezzouar</strong> et les entreprises de <strong>Business City</strong> décident souvent sur des cartes 2D statiques et des recensements datés. <strong>Madina Twin</strong> transforme de simples photos géolocalisées en un <strong>jumeau numérique 3D</strong> pour prioriser les travaux et simuler les résultats avant intervention.
+        </p>
+        <div class="thesis-strip">
+          <strong>Principe directeur :</strong> Des données réelles validées (citoyens + experts) alimentent un moteur d'IA et de vision par ordinateur conforme à la <strong>Loi 18-07</strong>, restitué dans une scène 3D comparative (<strong>Sans l'idée / Avec Madina Twin</strong>) permettant aux décideurs de trancher en quelques minutes.
+        </div>
+      </section>
+
+      <!-- 01. COEUR SMART -->
+      <section class="panel" id="sec-core">
+        <div class="panel-head">
+          <h2>Le cœur intelligent repose sur 3 piliers</h2>
+        </div>
+        <div class="grid-3">
+          <div class="cell accent">
+            <div class="cell-icon-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <h3>1. Vraies données validées</h3>
+            </div>
+            <p>
+              Les données proviennent soit des <strong>citoyens</strong>, soit des <strong>experts terrain</strong>, et ne rejoignent la base qu'<strong>après contrôle par un vérificateur</strong> : filtrage anti-doublon/anomalie par l'IA et validation par un agent habilité de la mairie.
+            </p>
+          </div>
+          <div class="cell accent">
+            <div class="cell-icon-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+              <h3>2. IA &amp; Computer Vision</h3>
+            </div>
+            <p>
+              Le cerveau central gère la détection de terrain de manière avancée, fiable et conforme : floutage automatique des visages/plaques (<strong>Loi 18-07</strong>), estimation 3D de densité par hauteur et classement optimal impact/coût.
+            </p>
+          </div>
+          <div class="cell accent">
+            <div class="cell-icon-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <h3>3. Visualisation 3D décisionnelle</h3>
+            </div>
+            <p>
+              La scène 3D interactive (slider Avant/Après sous caméra unique, routage A* et Impact Score) permet aux responsables d'isoler, tester et régler le problème en un temps très court et de manière rationnelle.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. PROBLEME -->
+      <section class="panel" id="sec-problem">
+        <div class="panel-head">
+          <h2>Pourquoi le système actuel échoue sur le terrain</h2>
+        </div>
+        <div class="grid-3">
+          <div class="cell">
+            <div class="cell-icon-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <h3>Données démographiques datées</h3>
+            </div>
+            <p>
+              À Bab Ezzouar, l'écart entre <strong>96 597 hab.</strong> (recensement 2008) et <strong>275 630</strong> (GeoNames) illustre l'ampleur des biais. De plus, l'imagerie satellite plate 2D sous-estime les tours multi-étages.
+            </p>
+          </div>
+          <div class="cell">
+            <div class="cell-icon-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <h3>Dépenses publiques sans test</h3>
+            </div>
+            <p>
+              Avec <strong>1 541 communes</strong> réparties sur <strong>69 wilayas</strong> (Loi 26-06), engager des travaux sans simuler les déviations routières ou l'accès piéton provoque congestions et surcoûts.
+            </p>
+          </div>
+          <div class="cell">
+            <div class="cell-icon-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <h3>Rupture de confiance citoyenne</h3>
+            </div>
+            <p>
+              Les habitants subissent nids-de-poule, candélabres éteints et trottoirs dégradés sans visibilité ni preuve de résolution par les services techniques.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. CHAINE COMPLETE -->
+      <section class="panel" id="sec-flow">
+        <div class="panel-head">
+          <h2>Chaîne de traitement complète (de la rue au budget)</h2>
+        </div>
+        <div class="stepper">
+          <div class="step-node"><span class="step-k">1. Capture</span><strong>Capture mobile</strong><span>Smartphones, dashcams et app citoyenne</span></div>
+          <div class="step-node"><span class="step-k">2. Anonymat</span><strong>GPS &amp; Floutage</strong><span>Coordonnées exactes + Loi 18-07</span></div>
+          <div class="step-node"><span class="step-k">3. Contrôle</span><strong>Vérification IA</strong><span>Filtrage YOLOv8 + validation agent mairie</span></div>
+          <div class="step-node"><span class="step-k">4. Jumeau</span><strong>Ancrage 3D</strong><span>Projection directe sur le jumeau 60 FPS</span></div>
+          <div class="step-node"><span class="step-k">5. Densité</span><strong>Volume 3D</strong><span>Population estimée par étages + incertitude</span></div>
+          <div class="step-node"><span class="step-k">6. Priorité</span><strong>Optimiseur</strong><span>Score priorité/coût + relocalisation bacs</span></div>
+          <div class="step-node"><span class="step-k">7. Décision</span><strong>Impact Score</strong><span>Bilan chiffré Avant / Après avant engagement</span></div>
+        </div>
+      </section>
+
+      <!-- 04. APP MOBILE CITOYENNE -->
+      <section class="panel" id="sec-mobile">
+        <div class="panel-head">
+          <h2>Application mobile citoyenne &amp; avantage GPS 3D</h2>
+        </div>
+        <p class="panel-sub">Parcours terrain conçu pour prendre moins de 15 secondes par signalement tout en renforçant la précision métrique de la carte 3D :</p>
+
+        <div class="grid-2" style="align-items: start;">
+          <div style="display:grid; gap:12px;">
+            <div class="cell">
+              <h3>1. Ouverture mobile, photo &amp; message vocal</h3>
+              <p>L'habitant ouvre Madina Twin devant une école sans passage piéton, des dos-d'âne anarchiques ou une route cassée, prend une photo et peut enregistrer un <strong>message vocal</strong> (Darija / FR / AR).</p>
+            </div>
+            <div class="cell">
+              <h3>2. Position GPS exacte + Floutage Loi 18-07</h3>
+              <p>Les coordonnées GPS précises de la rue sont extraites automatiquement tandis que les visages et plaques sont masqués localement avant envoi.</p>
+            </div>
+            <div class="cell">
+              <h3>3. Vérification automatique par l'IA (Photo + Vocal)</h3>
+              <p>Le module IA vérifie la cohérence entre la photo et le contenu du vocal, filtre le bruit/spam, supprime les doublons et confirme la priorité.</p>
+            </div>
+            <div class="cell accent">
+              <h3>4. Envoi vers le Jumeau 3D de la Mairie (APC)</h3>
+              <p>Le marqueur apparaît dans le tableau de bord municipal avec priorité et coût estimé ; le citoyen suit le statut jusqu'à confirmation par les voisins.</p>
+            </div>
+          </div>
+
+          <div class="phone-frame" aria-label="Simulation flux mobile citoyen">
+            <div class="phone-status">
+              <span>Madina Twin Mobile</span>
+              <span>GPS actif · Loi 18-07</span>
+            </div>
+            <div class="telemetry-card">
+              <div class="telemetry-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span>Photo + Vocal Citoyen (6 s · Darija / FR)</span>
+              </div>
+              <div class="telemetry-sub">36.72194° N, 3.18421° E · Visages et plaques floutés</div>
+            </div>
+            <div style="display:flex;justify-content:center;color:#64748B;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </div>
+            <div class="telemetry-card verified">
+              <div class="telemetry-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Validation IA Photo + Vocal · Confiance 94 %</span>
+              </div>
+              <div class="telemetry-sub">Catégorie : passage piéton manquant devant école · Validé</div>
+            </div>
+            <div style="display:flex;justify-content:center;color:#64748B;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </div>
+            <div class="telemetry-card dispatch">
+              <div class="telemetry-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fda4af" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                <span>Transmission APC Bab Ezzouar</span>
+              </div>
+              <div class="telemetry-sub">Priorité #1 dans le jumeau 3D · Coût estimé : 450 000 DA</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="thesis-strip" style="margin-top:18px; background: var(--burgundy-tint); border-color: rgba(145, 0, 41, 0.20);">
+          <strong>Avantage décisif des positions GPS exactes :</strong> Chaque signalement validé cale les routes, trottoirs, bacs et candélabres sur des coordonnées géographiques réelles. La carte 3D cesse d'être une simple maquette approximative : elle devient progressivement <strong>réellement fidèle au terrain, fiable et structurellement solide dans le temps</strong>.
+        </div>
+      </section>
+
+      <!-- 05. 5 SCENES 3D INDEPENDANTES -->
+      <section class="panel" id="sec-3d">
+        <div class="panel-head">
+          <h2>5 scènes 3D interactives : Sans l'idée vs Avec Madina Twin</h2>
+        </div>
+        <p class="panel-sub">
+          Chaque vignette ci-dessous exécute sa propre scène 3D orientable à la souris. Comparez l'état initial (<strong>Sans l'idée</strong>) et la décision optimisée (<strong>Avec Madina Twin</strong>) via les boutons ou le curseur.
+        </p>
+        <div id="examples3dGrid" style="display:grid; gap:20px;"></div>
+      </section>
+
+      <!-- 06. 6 CAS TERRAIN -->
+      <section class="panel" id="sec-cases">
+        <div class="panel-head">
+          <h2>Synthèse opérationnelle sur données Bab Ezzouar</h2>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">Problème terrain</th>
+              <th style="width:36%;">Traitement IA &amp; 3D</th>
+              <th style="width:36%;">Résultat concret produit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Passage piéton absent devant école</strong><br /><code>GPS ZONE-ECOLE</code> · Sortie élèves</td>
+              <td>L'IA détecte l'absence de marquage et la vitesse élevée via photos GPS citoyennes/experts près de l'établissement scolaire.</td>
+              <td><span class="badge badge-real">Sécurité élèves</span> Passage zébré haute visibilité + zone 30 + ralentisseur normé ciblé devant l'école.</td>
+            </tr>
+            <tr>
+              <td><strong>Dos-d'âne (« doudane ») anarchiques partout</strong><br /><code>AUDIT-RALENTISSEURS</code> · Pose aléatoire</td>
+              <td>Cartographie GPS + CV de tous les ralentisseurs non normés posés sans étude tous les quelques mètres.</td>
+              <td><span class="badge badge-real">Fluidité + Norme</span> Suppression des dos-d'âne inutiles, conservation uniquement aux points critiques peints et conformes.</td>
+            </tr>
+            <tr>
+              <td><strong>Routes cassées &amp; nids-de-poule</strong><br /><code>PROB-001</code> · <code>ROAD-004</code> (5,5 × 4,2 m)</td>
+              <td><code>DET-001</code> (91 %, gravité 0,90) + GPS précis : priorisation des tronçons les plus critiques (450 000 DA).</td>
+              <td><span class="badge badge-real">Voirie fiable</span> Réfection ciblée de l'enrobé, suppression des freinages brutaux et gain mesuré sur l'Impact Score.</td>
+            </tr>
+            <tr>
+              <td><strong>Bacs devant Bibliothèque &amp; Daïra</strong><br /><code>PROB-003</code> · Entrée publique</td>
+              <td><code>DET-003</code> (89 %, anonymisé Loi 18-07). Coût estimé 180 000 DA ; déplacement calculé à +24 m.</td>
+              <td><span class="badge badge-real">Impact / Coût #1</span> Parvis dégagé en vue Optimisée, arc 3D de relocalisation + abri tri sélectif.</td>
+            </tr>
+            <tr>
+              <td><strong>Trottoirs cassés (Piétons &amp; PMR)</strong><br /><code>PROB-002</code> · Annexe Universitaire</td>
+              <td><code>DET-002</code> (87 %), pondération accessibilité maximale (<code>1,50</code>), coût estimé 620 000 DA.</td>
+              <td><span class="badge badge-real">Priorité PMR</span> Dalle continue chanfreinée : les piétons ne sont plus forcés de marcher sur la chaussée.</td>
+            </tr>
+            <tr>
+              <td><strong>Tour Business City (B2B)</strong><br /><code>BIZ-001</code> · 640 employés <span class="badge badge-sim">Simulé</span></td>
+              <td>Croisement tour 3D <code>BUILD-0006</code> avec parking (86 %), déchets (245 kg/j, 18 % tri) et accès Tram.</td>
+              <td><span class="badge badge-real">Revenu rapide</span> Plan mobilité/tri + reporting ESG B2B (60 000 – 150 000 DA/mois).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 06b. PLACEMENT INTELLIGENT DES POUBELLES PAR L'IA -->
+      <section class="panel" id="sec-bins-ai">
+        <div class="panel-head">
+          <h2>Placement optimal des poubelles calculé par l'IA</h2>
+        </div>
+        <p class="panel-sub">
+          Au lieu de poser les bacs au hasard devant les portes ou en grappes inutiles, le moteur spatial calcule et estime les meilleurs emplacements et le nombre de bacs nécessaires selon 4 paramètres réels :
+        </p>
+        <div class="grid-2">
+          <div class="cell accent">
+            <h3>1. Population estimée en 3D par bâtiment</h3>
+            <p>
+              À partir de l'empreinte au sol et du nombre d'étages de chaque immeuble dans le jumeau 3D, l'IA estime le nombre d'habitants et le volume quotidien de déchets produits par îlot afin de dimensionner la capacité exacte.
+            </p>
+          </div>
+          <div class="cell accent">
+            <h3>2. Distance équilibrée entre les bacs</h3>
+            <p>
+              L'algorithme optimise l'espacement entre chaque point de collecte : pas de regroupements redondants dans une même rue, ni de zones blanches obligeant les habitants à marcher trop loin.
+            </p>
+          </div>
+          <div class="cell">
+            <h3>3. Distance aux bâtiments &amp; entrées sensibles</h3>
+            <p>
+              Exclusion automatique des zones devant les entrées d'écoles, bibliothèques, administrations (Daïra) et commerces alimentaires, tout en gardant un rayon d'accès piéton confortable pour les résidents.
+            </p>
+          </div>
+          <div class="cell">
+            <h3>4. Accès collecte &amp; contraintes voirie</h3>
+            <p>
+              Vérification en 3D que le point choisi est accessible au camion-benne sans bloquer la circulation, ni empiéter sur les passages piétons ou les cheminements PMR.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. ACTEURS & MODELE ECONOMIQUE -->
+      <section class="panel" id="sec-actors">
+        <div class="panel-head">
+          <h2>Qui utilise et qui finance le système ?</h2>
+        </div>
+        <div class="grid-3">
+          <div class="cell accent">
+            <h3>1. Entreprises — Business City (B2B)</h3>
+            <p>Suivi des flux employés, saturation parkings, gestion déchets/tri et bilan <strong>ESG / CO2</strong>.</p>
+            <ul>
+              <li><strong>Grille :</strong> 25k / 60k / 150k DA/mois (signature rapide dès l'An 1).</li>
+            </ul>
+          </div>
+          <div class="cell">
+            <h3>2. Communes &amp; Wilayas (B2G)</h3>
+            <p>Priorisation budgétaire, validation de scénarios 3D et baisse des réclamations.</p>
+            <ul>
+              <li><strong>Offre :</strong> Pilote 0,6 M DA puis 1,2 M DA/an (Loi 23-12 &amp; Décret 15-247, seuils à vérifier).</li>
+            </ul>
+          </div>
+          <div class="cell">
+            <h3>3. Citoyens (B2C gratuit)</h3>
+            <p>Remontée photo géolocalisée et suivi transparent en 4 états : <em>Détecté → Planifié → Réparé → Confirmé</em>.</p>
+            <ul>
+              <li><strong>Valeur :</strong> mise à jour continue et solide de la carte 3D.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. REEL VS SIMULE -->
+      <section class="panel" id="sec-truth">
+        <div class="panel-head">
+          <h2>Transparence : Réel aujourd'hui vs Simulé / Hypothèses</h2>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Sous-système</th>
+              <th>Statut</th>
+              <th>Portée exacte</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Jumeau 3D Three.js (60 FPS) &amp; Slider Comparatif</strong></td>
+              <td><span class="badge badge-real">Réel &amp; exécutable</span></td>
+              <td>Fonctionne hors ligne dans le navigateur sous caméra unique (plans de découpe WebGL).</td>
+            </tr>
+            <tr>
+              <td><strong>Simulateur trafic A* (182 agents multimodaux)</strong></td>
+              <td><span class="badge badge-real">Réel &amp; exécutable</span></td>
+              <td>Recalcul dynamique d'itinéraires sur fermeture de voie ou espace cyclable.</td>
+            </tr>
+            <tr>
+              <td><strong>Moteurs Estimation 3D, Optimiseur &amp; Impact Score</strong></td>
+              <td><span class="badge badge-real">Réel (testé Vitest)</span></td>
+              <td>Formules déterministes avec intervalles d'incertitude min–max affichés en permanence.</td>
+            </tr>
+            <tr>
+              <td><strong>Détections CV, Capteurs IoT &amp; Business City</strong></td>
+              <td><span class="badge badge-sim">Simulé (JSON)</span></td>
+              <td>Jeux JSON locaux réalistes prêts à être alimentés par des captures terrain YOLOv8.</td>
+            </tr>
+            <tr>
+              <td><strong>Grille tarifaire &amp; prévisions 3 ans (+6,9 M DA An 3)</strong></td>
+              <td><span class="badge badge-sim">Hypothèses à valider</span></td>
+              <td>Modèle financier de départ à confronter aux entretiens clients et revue juridique B2G.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 09. ARCHITECTURE RHCSaaS -->
+      <section class="panel" id="sec-rhcsaas">
+        <div class="panel-head">
+          <h2>Vision d'extension : Architecture complète RHCSaaS (horizon 1 à 3 ans)</h2>
+        </div>
+        <p class="panel-sub">
+          À moyen terme (<strong>1 à 3 ans</strong>), Madina Twin évolue d'une plateforme logicielle pure (<strong>SaaS</strong>, déployée dès aujourd'hui sans matériel coûteux) vers une infrastructure urbaine complète <strong>RHCSaaS = RaaS + HaaS + CaaS + SaaS</strong>.
+        </p>
+        <div class="grid-2" style="margin-bottom: 16px;">
+          <div class="cell">
+            <h3>RaaS — Robotics as a Service</h3>
+            <p>Drones d'inspection et robots terrestres pour automatiser la collecte sur les zones difficiles ou chantiers.</p>
+          </div>
+          <div class="cell">
+            <h3>HaaS — Hardware as a Service</h3>
+            <p>Caméras fixes/embarquées, capteurs environnementaux IoT et radars de flux déployés sur les axes clés.</p>
+          </div>
+          <div class="cell">
+            <h3>CaaS — Compute as a Service (Edge AI &amp; GPU)</h3>
+            <p>Traitement Edge AI local, serveurs GPU et calcul 3D haute cadence pour anonymiser et analyser en temps réel.</p>
+          </div>
+          <div class="cell accent">
+            <h3>SaaS — Software as a Service (Point d'entrée immédiat)</h3>
+            <p>La plateforme décisionnelle 3D, le routage et l'Impact Score — déjà fonctionnels aujourd'hui avec de simples smartphones et véhicules.</p>
+          </div>
+        </div>
+        <div class="thesis-strip">
+          <strong>Exemple concret de bout en bout :</strong> Un nid-de-poule est photographié sur le terrain, détecté automatiquement par l'IA, placé avec ses coordonnées exactes sur le jumeau 3D, priorisé selon son rapport impact/coût, puis réparé et vérifié.
+        </div>
+      </section>
+
+      <!-- 10. CLIENTS B2B / B2G & BUDGET -->
+      <section class="panel" id="sec-b2b-sectors">
+        <div class="panel-head">
+          <h2>Secteurs cibles B2B, B2G et budget d'infrastructure</h2>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40%;">Client / Secteur (B2B)</th>
+              <th style="width:60%;">Usage proposé</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cosider, travaux publics, génie civil</strong></td>
+              <td>Suivi visuel et volumétrique de chantiers, contrôle d'avancement et sécurité d'accès.</td>
+            </tr>
+            <tr>
+              <td><strong>Entreprises de nettoyage &amp; propreté</strong></td>
+              <td>Cartographie des bacs saturés, suivi des points noirs et décharges sauvages.</td>
+            </tr>
+            <tr>
+              <td><strong>SEAAL, Sonelgaz</strong></td>
+              <td>Détection et géolocalisation d'anomalies de surface, fuites visibles et travaux sur réseaux.</td>
+            </tr>
+            <tr>
+              <td><strong>Opérateurs &amp; flottes de transport</strong></td>
+              <td>État des routes en continu, audit des ralentisseurs (« doudanes ») et zones de congestion.</td>
+            </tr>
+            <tr>
+              <td><strong>Mobilis, Djezzy, banques, hôtels, aéroport</strong></td>
+              <td>Gestion multi-sites, flux d'accès, occupation parkings et reporting environnemental.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-2" style="margin-top: 16px;">
+          <div class="cell">
+            <h3>Marché public (B2G)</h3>
+            <p><strong>APC et wilayas</strong> avec un modèle progressif : <strong>pilote payant</strong> sur un périmètre ciblé, suivi d'un <strong>abonnement annuel</strong>.</p>
+          </div>
+          <div class="cell accent">
+            <h3>Budget d'extension matérielle</h3>
+            <p>Pour le déploiement complet <strong>RHCSaaS</strong> (drones, capteurs, edge GPU) sur l'horizon 1 à 3 ans, le besoin d'investissement est estimé à environ <strong>20 M DZD</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. LOIS & DIFFICULTES -->
+      <section class="panel" id="sec-laws">
+        <div class="panel-head">
+          <h2>Cadre réglementaire algérien, risques et parades</h2>
+        </div>
+        <div class="grid-2" style="margin-bottom: 18px;">
+          <div class="cell">
+            <h3>Réglementation Drones</h3>
+            <p>
+              Les drones relèvent du <strong>ministère de la Défense nationale</strong>, et une <strong>certification de conformité du Centre national</strong> est requise avant tout import, usage ou vente.
+            </p>
+            <p style="margin-top:8px;font-size:14px;">
+              Sources :
+              <a href="https://www.algerie360.com/drone-algerie-valise-autorisation-voyageurs/" target="_blank" rel="noopener noreferrer" style="color:var(--burgundy);font-weight:600;">Algérie 360</a> ·
+              <a href="https://observalgerie.com/2025/11/06/societe/algerie-voici-les-regles-pour-limportation-et-lutilisation-de-drones/" target="_blank" rel="noopener noreferrer" style="color:var(--burgundy);font-weight:600;">Observ'Algérie</a>
+            </p>
+          </div>
+          <div class="cell">
+            <h3>Protection des données (Loi 18-07 &amp; Loi 25-11)</h3>
+            <p>
+              Tout traitement exige une <strong>déclaration préalable à l'ANPDP</strong>, et la <strong>loi 25-11</strong> impose la désignation d'un <strong>délégué à la protection des données (DPO)</strong>, en complément du floutage local.
+            </p>
+            <p style="margin-top:8px;font-size:14px;">
+              Sources :
+              <a href="https://cms.law/en/int/expert-guides/cms-expert-guide-to-data-protection-and-cyber-security-laws/algeria2" target="_blank" rel="noopener noreferrer" style="color:var(--burgundy);font-weight:600;">CMS (Loi 18-07)</a> ·
+              <a href="https://www.algerie360.com/loi-sur-la-protection-des-donnees-lalgerie-aligne-sa-legislation-sur-les-standards-internationaux/" target="_blank" rel="noopener noreferrer" style="color:var(--burgundy);font-weight:600;">Algérie 360 (Loi 25-11)</a>
+            </p>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45%;">Difficulté identifiée</th>
+              <th style="width:55%;">Parade opérationnelle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Drones près des aéroports et bases</strong></td>
+              <td>Exclure strictement ces zones par géofencing et s'appuyer sur la capture terrestre.</td>
+            </tr>
+            <tr>
+              <td><strong>3D complexe (ex. Casbah)</strong></td>
+              <td>Relevé au sol ciblé dans une phase ultérieure (priorité aux zones pilotes structurées).</td>
+            </tr>
+            <tr>
+              <td><strong>Villes nouvelles en mutation rapide</strong></td>
+              <td>Jumeau numérique versionné avec mises à jour continues par les signalements terrain.</td>
+            </tr>
+            <tr>
+              <td><strong>Lois, financement et délais (1 à 3 ans)</strong></td>
+              <td>Déploiement logiciel d'abord (<strong>S</strong>), puis ajout progressif du matériel agréé.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 12. Q&A RHCSaaS & CONCLUSION -->
+      <section class="panel" id="sec-qa-rhcsaas">
+        <div class="panel-head">
+          <h2>Questions clés (Q&amp;A RHCSaaS) &amp; Cap final</h2>
+        </div>
+        <div class="grid-2">
+          <div class="cell">
+            <h3>Pourquoi pas tout déployer maintenant ?</h3>
+            <p>En raison des agréments (drones/ANPDP), du budget (~20 M DZD pour l'équipement complet) et des délais de déploiement sur 1 à 3 ans. On commence immédiatement par le <strong>S (SaaS)</strong>.</p>
+          </div>
+          <div class="cell">
+            <h3>Quelle différence avec un SaaS classique ?</h3>
+            <p>RHCSaaS relie directement le terrain physique (capteurs, véhicules, citoyens, puis robots/drones) à la simulation 3D et à la décision budgétaire.</p>
+          </div>
+          <div class="cell">
+            <h3>Qui paie en premier ?</h3>
+            <p>Les entreprises privées et grands sites (<strong>B2B</strong>) pour financer la croissance rapidement, tout en menant les pilotes publics (<strong>B2G</strong>) en parallèle.</p>
+          </div>
+          <div class="cell">
+            <h3>Peut-on fonctionner sans drones au départ ?</h3>
+            <p>Oui : la capture s'appuie dès le jour 1 sur des smartphones citoyens, agents terrain et caméras embarquées sur véhicules.</p>
+          </div>
+        </div>
+        <div class="thesis-strip" style="margin-top: 18px; background: var(--burgundy-tint); border-color: rgba(145, 0, 41, 0.22);">
+          <strong>Résultat :</strong> une gestion urbaine et territoriale de haute technologie, ancrée dans la réalité algérienne.
+          <span style="display:block;margin-top:6px;font-weight:700;color:var(--burgundy);">“Why go to Tokyo when we can build it here? The future doesn't need a visa.”</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // High-quality offline 3D architectural renderer (convex polyhedra, Lambertian lighting, perspective decals, entity-sorted)
+    const SUN = (() => {
+      const x = 0.52, y = 0.78, z = 0.36;
+      const len = Math.hypot(x, y, z);
+      return { x: x / len, y: y / len, z: z / len };
+    })();
+
+    function shadeHex(hex, factor) {
+      const clean = hex.replace("#", "");
+      if (clean.length !== 6) return hex;
+      const r = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(0, 2), 16) * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(2, 4), 16) * factor)));
+      const b = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(4, 6), 16) * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function sub3(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+    function cross3(a, b) {
+      return [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+      ];
+    }
+    function norm3(v) {
+      const l = Math.hypot(v[0], v[1], v[2]) || 1;
+      return [v[0] / l, v[1] / l, v[2] / l];
+    }
+    function lerp3(a, b, t) {
+      return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+    }
+    function quadLerp3(p0, p1, p2, p3, u, v) {
+      return lerp3(lerp3(p0, p1, u), lerp3(p3, p2, u), v);
+    }
+
+    function shadeFace(hex, n, ambient = 0.60, diffuse = 0.48) {
+      const dot = Math.max(0, n[0] * SUN.x + n[1] * SUN.y + n[2] * SUN.z);
+      return shadeHex(hex, ambient + diffuse * dot);
+    }
+
+    function project3D(x, y, z, w, h, cam) {
+      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      const px = x, py = y - 1.5, pz = z;
+      const rx = px * cy + pz * sy;
+      const rz0 = -px * sy + pz * cy;
+      const ry = py * cp - rz0 * sp;
+      const rz = py * sp + rz0 * cp;
+      const depth = cam.dist - rz;
+      if (depth < 2.2) return null;
+      const fov = Math.min(w, h) * 1.52;
+      return { x: w * 0.5 + (rx / depth) * fov, y: h * 0.59 - (ry / depth) * fov, z: depth };
+    }
+
+    function drawFlatPoly(ctx, pts3d, w, h, cam, fill, stroke, lineW) {
+      const p2 = [];
+      for (const p of pts3d) {
+        const pr = project3D(p[0], p[1], p[2], w, h, cam);
+        if (!pr) return;
+        p2.push(pr);
+      }
+      ctx.beginPath();
+      ctx.moveTo(p2[0].x, p2[0].y);
+      for (let i = 1; i < p2.length; i++) ctx.lineTo(p2[i].x, p2[i].y);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineW || 1; ctx.stroke(); }
+    }
+
+    function drawFlatLine(ctx, a, b, w, h, cam, stroke, lineW) {
+      const pa = project3D(a[0], a[1], a[2], w, h, cam);
+      const pb = project3D(b[0], b[1], b[2], w, h, cam);
+      if (!pa || !pb) return;
+      ctx.beginPath();
+      ctx.moveTo(pa.x, pa.y);
+      ctx.lineTo(pb.x, pb.y);
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineW || 1;
+      ctx.stroke();
+    }
+
+    function makePolySolid(v, faceDefs, baseHex, opts) {
+      const o = opts || {};
+      let cx = 0, cy = 0, cz = 0;
+      for (const pt of v) { cx += pt[0]; cy += pt[1]; cz += pt[2]; }
+      const inv = 1 / (v.length || 1);
+      const faces = faceDefs.map((fd) => {
+        const idx = fd.idx;
+        const n = norm3(cross3(sub3(v[idx[1]], v[idx[0]]), sub3(v[idx[2]], v[idx[0]])));
+        let col = fd.col;
+        if (!col) {
+          col = shadeFace(baseHex || "#94a3b8", n, o.ambient ?? 0.60, o.diffuse ?? 0.48);
+        } else if (fd.shade) {
+          col = shadeFace(col, n, o.ambient ?? 0.60, o.diffuse ?? 0.48);
+        }
+        return {
+          idx,
+          col,
+          n,
+          kind: fd.kind || "",
+          decals: fd.decals || null,
+          capDecals3D: fd.capDecals3D || null,
+          windowsGrid: fd.windowsGrid || null,
+          flipV: !!fd.flipV,
+          noStroke: fd.noStroke || o.noStroke || false,
+        };
+      });
+      return {
+        center: [cx * inv, cy * inv, cz * inv],
+        v,
+        faces,
+        strokeCol: o.strokeCol || "rgba(18, 23, 32, 0.16)",
+        strokeW: o.strokeW || 0.7,
+      };
+    }
+
+    function makeBoxSolid(x, y, z, sx, sy, sz, baseHexOrObj, opts) {
+      const hx = sx / 2, hz = sz / 2;
+      const v = [
+        [x - hx, y, z - hz], [x + hx, y, z - hz], [x + hx, y, z + hz], [x - hx, y, z + hz],
+        [x - hx, y + sy, z - hz], [x + hx, y + sy, z - hz], [x + hx, y + sy, z + hz], [x - hx, y + sy, z + hz],
+      ];
+      const isStr = typeof baseHexOrObj === "string";
+      const base = isStr ? baseHexOrObj : (baseHexOrObj.front || "#94a3b8");
+      const o = opts || {};
+      const faceDefs = [
+        { idx: [7, 6, 5, 4], col: isStr ? null : baseHexOrObj.top, kind: "top" },
+        { idx: [3, 2, 6, 7], col: isStr ? null : (baseHexOrObj.front || baseHexOrObj.sideA), kind: "front" },
+        { idx: [1, 0, 4, 5], col: isStr ? null : baseHexOrObj.sideA, kind: "back" },
+        { idx: [2, 1, 5, 6], col: isStr ? null : baseHexOrObj.sideB, kind: "right" },
+        { idx: [0, 3, 7, 4], col: isStr ? null : baseHexOrObj.sideB, kind: "left" },
+      ];
+      if (o.windowsGrid) {
+        for (const f of faceDefs) {
+          if (f.kind === "front" || f.kind === "back" || f.kind === "right" || f.kind === "left") {
+            f.windowsGrid = {
+              rows: o.windowsGrid.rows,
+              cols: (f.kind === "front" || f.kind === "back") ? o.windowsGrid.colsX : o.windowsGrid.colsZ,
+              tint: f.kind === "front" ? "rgba(186, 230, 253, 0.85)" : "rgba(125, 211, 252, 0.58)",
+              skipBottomCenter: !!(o.windowsGrid.skipPorticoBay && f.kind === "front"),
+            };
+          }
+        }
+      }
+      if (o.decalsByKind) {
+        for (const f of faceDefs) {
+          if (o.decalsByKind[f.kind]) f.decals = o.decalsByKind[f.kind];
+        }
+      }
+      return makePolySolid(v, faceDefs, base, o);
+    }
+
+    // Extrudes a convex 2D (x, y) CCW polygon along Z with optional tilt & taper
+    function makeExtrudedXY(cx, cy, cz, ptsXY, hzBottom, hzTop, baseHex, opts) {
+      const o = opts || {};
+      const dir = o.dir === -1 ? -1 : 1;
+      const pitch = o.pitchRad || 0;
+      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+
+      let pts = ptsXY.map(([lx, ly]) => [lx * dir, ly]);
+      if (dir === -1) pts.reverse();
+
+      let minY = Infinity, maxY = -Infinity;
+      for (const p of pts) {
+        if (p[1] < minY) minY = p[1];
+        if (p[1] > maxY) maxY = p[1];
+      }
+      const spanY = Math.max(0.001, maxY - minY);
+
+      const n = pts.length;
+      const v = [];
+      // 0..n-1: +Z (front/near side), n..2n-1: -Z (back/far side)
+      for (let side = 0; side < 2; side++) {
+        const sgn = side === 0 ? 1 : -1;
+        for (let i = 0; i < n; i++) {
+          const [lx, ly] = pts[i];
+          const ty = (ly - minY) / spanY;
+          const hz = hzBottom + (hzTop - hzBottom) * ty;
+          const rx = lx * cosP - ly * sinP;
+          const ry = lx * sinP + ly * cosP;
+          v.push([cx + rx, cy + ry, cz + hz * sgn]);
+        }
+      }
+
+      const faceDefs = [];
+      const toCap3D = (pts2d, sgn) => pts2d.map(([lx, ly]) => {
+        const dx = lx * dir;
+        const ty = (ly - minY) / spanY;
+        const hz = hzBottom + (hzTop - hzBottom) * ty;
+        const rx = dx * cosP - ly * sinP;
+        const ry = dx * sinP + ly * cosP;
+        return [cx + rx, cy + ry, cz + hz * sgn];
+      });
+      const makeCapDecals3D = (sgn) => {
+        if (!o.capDecals) return null;
+        return o.capDecals.map((cd) => ({
+          pts3: toCap3D(cd.ptsXY, sgn),
+          col: cd.col,
+          stroke: cd.stroke,
+          lineW: cd.lineW,
+        }));
+      };
+
+      // +Z cap (indices 0..n-1 are CCW when viewed from +Z)
+      const frontIdx = [];
+      for (let i = 0; i < n; i++) frontIdx.push(i);
+      faceDefs.push({
+        idx: frontIdx,
+        kind: "capFront",
+        col: o.capFrontCol || null,
+        shade: !!o.capFrontCol,
+        capDecals3D: makeCapDecals3D(1),
+      });
+
+      // -Z cap (reversed order so CCW when viewed from -Z)
+      const backIdx = [];
+      for (let i = n - 1; i >= 0; i--) backIdx.push(n + i);
+      faceDefs.push({
+        idx: backIdx,
+        kind: "capBack",
+        col: o.capBackCol || null,
+        shade: !!o.capBackCol,
+        capDecals3D: makeCapDecals3D(-1),
+      });
+
+      // Perimeter quads
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        const origEdge = dir === 1 ? i : (n - 1 - j);
+        const edgeSpec = o.edges && o.edges[origEdge];
+        faceDefs.push({
+          idx: [i, n + i, n + j, j],
+          kind: "edge_" + origEdge,
+          col: edgeSpec && edgeSpec.col ? edgeSpec.col : null,
+          shade: edgeSpec ? edgeSpec.shade !== false : false,
+          decals: edgeSpec ? edgeSpec.decals : null,
+          flipV: dir === -1,
+          noStroke: edgeSpec ? edgeSpec.noStroke : false,
+        });
+      }
+
+      return makePolySolid(v, faceDefs, baseHex, o);
+    }
+
+    function drawCastShadow(ctx, sh, w, h, cam) {
+      if (!sh || sh.sy < 0.15) return;
+      const dx = (SUN.x / SUN.y) * sh.sy * 0.62;
+      const dz = (SUN.z / SUN.y) * sh.sy * 0.62;
+      const hx = sh.sx / 2, hz = sh.sz / 2;
+      const sy = sh.yBase ?? 0.036;
+      const pts = [
+        [sh.x - hx, sy, sh.z + hz],
+        [sh.x + hx, sy, sh.z + hz],
+        [sh.x + hx + dx, sy, sh.z + hz + dz],
+        [sh.x + hx + dx, sy, sh.z - hz + dz],
+        [sh.x - hx + dx, sy, sh.z - hz + dz],
+        [sh.x - hx, sy, sh.z - hz],
+      ];
+      drawFlatPoly(ctx, pts, w, h, cam, "rgba(15, 23, 42, 0.14)");
+    }
+
+    function drawSolid(ctx, s, w, h, cam) {
+      const v2 = s.v.map((pt) => project3D(pt[0], pt[1], pt[2], w, h, cam));
+      if (v2.some((p) => !p)) return;
+      for (const f of s.faces) {
+        const p0 = v2[f.idx[0]], p1 = v2[f.idx[1]], p2 = v2[f.idx[2]];
+        const cross = (p1.x - p0.x) * (p2.y - p0.y) - (p1.y - p0.y) * (p2.x - p0.x);
+        if (cross >= 0) continue;
+
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        for (let i = 1; i < f.idx.length; i++) {
+          const pk = v2[f.idx[i]];
+          ctx.lineTo(pk.x, pk.y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = f.col;
+        ctx.fill();
+        if (!f.noStroke) {
+          ctx.strokeStyle = s.strokeCol || "rgba(18, 23, 32, 0.16)";
+          ctx.lineWidth = s.strokeW || 0.7;
+          ctx.stroke();
+        }
+
+        // Individual window panes on building facades (3D-interpolated)
+        if (f.windowsGrid && f.idx.length === 4) {
+          const { rows, cols, tint, skipBottomCenter } = f.windowsGrid;
+          const q0 = s.v[f.idx[0]], q1 = s.v[f.idx[1]], q2 = s.v[f.idx[2]], q3 = s.v[f.idx[3]];
+          const padX = 0.08, padY = 0.10;
+          const cellW = (1 - padX * 2) / cols;
+          const cellH = (1 - padY * 2) / rows;
+          for (let r = 0; r < rows; r++) {
+            const vA = padY + r * cellH + cellH * 0.18;
+            const vB = padY + (r + 1) * cellH - cellH * 0.18;
+            for (let c = 0; c < cols; c++) {
+              if (skipBottomCenter && r === 0 && Math.abs(c - (cols - 1) / 2) < 0.8) continue;
+              const uA = padX + c * cellW + cellW * 0.14;
+              const uB = padX + (c + 1) * cellW - cellW * 0.14;
+              const wp = [
+                quadLerp3(q0, q1, q2, q3, uA, vA),
+                quadLerp3(q0, q1, q2, q3, uB, vA),
+                quadLerp3(q0, q1, q2, q3, uB, vB),
+                quadLerp3(q0, q1, q2, q3, uA, vB),
+              ];
+              drawFlatPoly(ctx, wp, w, h, cam, tint, "rgba(15, 23, 42, 0.25)", 0.6);
+            }
+          }
+        }
+
+        // Perspective-correct surface decals (windshields, headlights, taillights, doors, signs)
+        if (f.decals && f.idx.length === 4) {
+          const q0 = s.v[f.idx[0]], q1 = s.v[f.idx[1]], q2 = s.v[f.idx[2]], q3 = s.v[f.idx[3]];
+          const mapV = (vv) => (f.flipV ? 1 - vv : vv);
+          for (const d of f.decals) {
+            if (d.ptsUV) {
+              const poly3 = d.ptsUV.map(([u, vv]) => quadLerp3(q0, q1, q2, q3, u, mapV(vv)));
+              drawFlatPoly(ctx, poly3, w, h, cam, d.col, d.stroke, d.lineW || 0.6);
+            } else {
+              const vA = mapV(d.v0), vB = mapV(d.v1);
+              const wp = [
+                quadLerp3(q0, q1, q2, q3, d.u0, vA),
+                quadLerp3(q0, q1, q2, q3, d.u1, vA),
+                quadLerp3(q0, q1, q2, q3, d.u1, vB),
+                quadLerp3(q0, q1, q2, q3, d.u0, vB),
+              ];
+              drawFlatPoly(ctx, wp, w, h, cam, d.col, d.stroke, d.lineW || 0.6);
+            }
+          }
+        }
+        if (f.capDecals3D) {
+          for (const cd of f.capDecals3D) {
+            drawFlatPoly(ctx, cd.pts3, w, h, cam, cd.col, cd.stroke, cd.lineW || 0.6);
+          }
+        }
+      }
+    }
+
+    // --- Architectural & Vehicle 3D Prefabs (Entity-based to prevent clipping) ---
+
+    function addEntity(entities, sortPos, drawFn, shadow, depthBias) {
+      entities.push({ sortPos, drawFn, shadow: shadow || null, depthBias: depthBias || 0 });
+    }
+
+    function addSolidEntity(entities, solid, shadow, depthBias) {
+      addEntity(entities, solid.center, (ctx, w, h, cam) => drawSolid(ctx, solid, w, h, cam), shadow, depthBias);
+    }
+
+    function addBuilding3D(entities, x, z, sx, sy, sz, mainHex, trimHex, floors, opts) {
+      const o = opts || {};
+      const colsX = o.hasPortico ? 5 : Math.max(2, Math.round(sx / 1.55));
+      const colsZ = Math.max(2, Math.round(sz / 1.55));
+      const plinth = makeBoxSolid(x, 0.03, z, sx + 0.36, 0.24, sz + 0.36, "#94a3b8");
+      const tower = makeBoxSolid(x, 0.27, z, sx, sy, sz, mainHex, {
+        windowsGrid: { rows: floors, colsX, colsZ, skipPorticoBay: !!o.hasPortico },
+      });
+      const parapet = makeBoxSolid(x, 0.27 + sy, z, sx - 0.16, 0.20, sz - 0.16, trimHex);
+      const penthouse = makeBoxSolid(x - sx * 0.18, 0.47 + sy, z - sz * 0.14, sx * 0.28, 0.42, sz * 0.30, "#64748b");
+      const parts = [plinth, tower, parapet, penthouse];
+
+      if (o.hasPortico) {
+        const doorZ = z + sz / 2;
+        parts.push(makeBoxSolid(x, 0.04, doorZ + 0.35, 3.0, 0.16, 0.9, "#cbd5e1"));
+        parts.push(makeBoxSolid(x - 1.15, 0.20, doorZ + 0.52, 0.24, 1.55, 0.24, trimHex));
+        parts.push(makeBoxSolid(x + 1.15, 0.20, doorZ + 0.52, 0.24, 1.55, 0.24, trimHex));
+        parts.push(makeBoxSolid(x, 0.20, doorZ + 0.04, 1.65, 1.45, 0.12, "#1e293b"));
+        parts.push(makeBoxSolid(x, 1.75, doorZ + 0.45, 3.2, 0.22, 1.15, trimHex));
+      }
+
+      addEntity(
+        entities,
+        [x, 0.27 + sy * 0.5, z],
+        (ctx, w, h, cam) => { parts.forEach((p) => drawSolid(ctx, p, w, h, cam)); },
+        { x, z, sx: sx + 0.3, sy: sy + 0.5, sz: sz + 0.3 }
+      );
+    }
+
+    function makeOctWheel(cx, cy, cz, radius, halfW) {
+      const pts = [];
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        pts.push([Math.cos(a) * radius, Math.sin(a) * radius]);
+      }
+      const tire = makeExtrudedXY(cx, cy, cz, pts, halfW, halfW, "#18181b", {
+        noStroke: true,
+        ambient: 0.48,
+        diffuse: 0.42,
+      });
+      const rimPts = [];
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        rimPts.push([Math.cos(a) * radius * 0.56, Math.sin(a) * radius * 0.56]);
+      }
+      const rim = makeExtrudedXY(cx, cy, cz, rimPts, halfW + 0.012, halfW + 0.012, "#cbd5e1", {
+        noStroke: true,
+      });
+      return { cx, cy, cz, tire, rim };
+    }
+
+    function getBumpLift(x, bumps) {
+      let maxLift = 0;
+      for (const b of bumps) {
+        const dx = Math.abs(x - b.x);
+        const halfW = b.sx * 0.52;
+        if (dx < halfW) {
+          const t = 1 - dx / halfW;
+          const lift = b.sy * Math.min(1, t * 1.6);
+          if (lift > maxLift) maxLift = lift;
+        }
+      }
+      return maxLift;
+    }
+
+    // Realistic 3D sedan with sloped hood, tapered greenhouse, wheel arches, headlights/taillights & pitch over bumps
+    function addCar3D(entities, x, baseY, z, bodyHex, facingDir, opts) {
+      const o = opts || {};
+      const dir = facingDir >= 0 ? 1 : -1;
+      const bumps = o.bumps || [];
+      const frontLift = getBumpLift(x + 0.72 * dir, bumps);
+      const rearLift = getBumpLift(x - 0.72 * dir, bumps);
+      const lift = (frontLift + rearLift) * 0.5 + (o.extraY || 0);
+      const cy = baseY + lift;
+      const pitchWorld = Math.atan2(frontLift - rearLift, 1.44);
+      const pitchRad = dir === 1 ? pitchWorld : -pitchWorld;
+
+      const cosP = Math.cos(pitchWorld), sinP = Math.sin(pitchWorld);
+      const wheelSpecs = [
+        [0.72 * dir, 0.23, 0.54],
+        [0.72 * dir, 0.23, -0.54],
+        [-0.72 * dir, 0.23, 0.54],
+        [-0.72 * dir, 0.23, -0.54],
+      ];
+      const wheels = wheelSpecs.map(([wx, wy, wz]) => {
+        const rx = wx * cosP - (wy - 0.23) * sinP;
+        const ry = wx * sinP + (wy - 0.23) * cosP + 0.23;
+        return makeOctWheel(x + rx, cy + ry, z + wz, 0.23, 0.08);
+      });
+
+      // Lower chassis profile (sleek sedan beltline)
+      const bodyPts = [
+        [-1.16, 0.16],
+        [1.16, 0.16],
+        [1.19, 0.39],
+        [0.60, 0.50],
+        [-0.78, 0.50],
+        [-1.15, 0.44],
+      ];
+      const tailCol = o.braking ? "#ff2d20" : "#dc2626";
+      const bodyEdges = {
+        0: { col: "#1e293b" }, // undercarriage
+        1: { // Front bumper + headlights + grille
+          decals: [
+            { u0: 0.08, v0: 0.38, u1: 0.28, v1: 0.80, col: "#fef08a", stroke: "#ca8a04" },
+            { u0: 0.72, v0: 0.38, u1: 0.92, v1: 0.80, col: "#fef08a", stroke: "#ca8a04" },
+            { u0: 0.34, v0: 0.26, u1: 0.66, v1: 0.72, col: "#1e293b" },
+            { u0: 0.41, v0: 0.10, u1: 0.59, v1: 0.24, col: "#f8fafc" },
+          ],
+        },
+        5: { // Rear bumper + red brake/taillights + plate
+          decals: [
+            { u0: 0.08, v0: 0.22, u1: 0.28, v1: 0.58, col: tailCol, stroke: "#7f1d1d" },
+            { u0: 0.72, v0: 0.22, u1: 0.92, v1: 0.58, col: tailCol, stroke: "#7f1d1d" },
+            { u0: 0.38, v0: 0.26, u1: 0.62, v1: 0.48, col: "#f8fafc" },
+            { u0: 0.16, v0: 0.72, u1: 0.84, v1: 0.94, col: "#1e293b" },
+          ],
+        },
+      };
+      // Dark wheel-well arches & rocker trim strictly between the wheels (-0.43..+0.43)
+      const chassis = makeExtrudedXY(x, cy, z, bodyPts, 0.56, 0.54, bodyHex, {
+        dir,
+        pitchRad,
+        edges: bodyEdges,
+        capDecals: [
+          { ptsXY: [[-0.43, 0.17], [0.43, 0.17], [0.43, 0.22], [-0.43, 0.22]], col: "#1e293b" },
+          { ptsXY: [[0.47, 0.16], [0.97, 0.16], [0.90, 0.40], [0.54, 0.40]], col: "#0f172a" },
+          { ptsXY: [[-0.97, 0.16], [-0.47, 0.16], [-0.54, 0.40], [-0.90, 0.40]], col: "#0f172a" },
+        ],
+      });
+
+      // Upper tapered greenhouse cabin (airier, taller glasshouse)
+      const cabinPts = [
+        [-0.75, 0.49],
+        [0.58, 0.49],
+        [0.21, 0.94],
+        [-0.43, 0.94],
+      ];
+      const cabin = makeExtrudedXY(x, cy, z, cabinPts, 0.52, 0.41, bodyHex, {
+        dir,
+        pitchRad,
+        edges: {
+          1: { // Front sloped windshield
+            decals: [
+              { u0: 0.08, v0: 0.09, u1: 0.92, v1: 0.90, col: "#1e293b", stroke: "#0f172a" },
+              { ptsUV: [[0.15, 0.20], [0.36, 0.20], [0.52, 0.82], [0.30, 0.82]], col: "rgba(186, 230, 253, 0.35)" },
+            ],
+          },
+          3: { // Rear sloped window
+            decals: [
+              { u0: 0.10, v0: 0.10, u1: 0.90, v1: 0.88, col: "#1e293b", stroke: "#0f172a" },
+            ],
+          },
+        },
+        capDecals: [
+          { ptsXY: [[-0.04, 0.54], [0.44, 0.54], [0.18, 0.88], [-0.04, 0.88]], col: "#1e293b", stroke: "#0f172a" },
+          { ptsXY: [[-0.62, 0.54], [-0.11, 0.54], [-0.11, 0.88], [-0.40, 0.88]], col: "#334155", stroke: "#0f172a" },
+        ],
+      });
+
+      const mirrorF = makeBoxSolid(x + 0.34 * dir, cy + 0.51, z + 0.57, 0.11, 0.08, 0.10, bodyHex, { noStroke: true });
+      const mirrorB = makeBoxSolid(x + 0.34 * dir, cy + 0.51, z - 0.57, 0.11, 0.08, 0.10, bodyHex, { noStroke: true });
+
+      addEntity(
+        entities,
+        [x, cy + 0.45, z],
+        (ctx, w, h, cam) => {
+          const cPr = project3D(x, cy + 0.45, z, w, h, cam);
+          const centerZ = cPr ? cPr.z : 999;
+          const wWithZ = wheels.map((wh) => {
+            const p = project3D(wh.cx, wh.cy, wh.cz, w, h, cam);
+            return { wh, z: p ? p.z : 999 };
+          });
+          wWithZ.sort((a, b) => b.z - a.z);
+          const farW = wWithZ.filter((it) => it.z > centerZ);
+          const nearW = wWithZ.filter((it) => it.z <= centerZ);
+
+          const mfPr = project3D(x + 0.36 * dir, cy + 0.56, z + 0.59, w, h, cam);
+          const mbPr = project3D(x + 0.36 * dir, cy + 0.56, z - 0.59, w, h, cam);
+          const farMirror = (mfPr && mbPr && mfPr.z > mbPr.z) ? mirrorF : mirrorB;
+          const nearMirror = farMirror === mirrorF ? mirrorB : mirrorF;
+
+          farW.forEach((it) => { drawSolid(ctx, it.wh.tire, w, h, cam); drawSolid(ctx, it.wh.rim, w, h, cam); });
+          drawSolid(ctx, farMirror, w, h, cam);
+          drawSolid(ctx, chassis, w, h, cam);
+          drawSolid(ctx, cabin, w, h, cam);
+          drawSolid(ctx, nearMirror, w, h, cam);
+          nearW.forEach((it) => { drawSolid(ctx, it.wh.tire, w, h, cam); drawSolid(ctx, it.wh.rim, w, h, cam); });
+        },
+        { x, z, sx: 2.35, sy: 0.92, sz: 1.24, yBase: baseY + 0.015 }
+      );
+    }
+
+    // Realistic Etusa-style transit bus (chamfered front roof, passenger windows, LED banner, 4 octagonal wheels)
+    function addBus3D(entities, x, baseY, z, facingDir, opts) {
+      const o = opts || {};
+      const dir = facingDir >= 0 ? 1 : -1;
+      const bumps = o.bumps || [];
+      const lift = (getBumpLift(x + 1.0 * dir, bumps) + getBumpLift(x - 1.0 * dir, bumps)) * 0.5;
+      const cy = baseY + lift;
+
+      const wheels = [
+        makeOctWheel(x + 1.05 * dir, cy + 0.26, z + 0.68, 0.26, 0.10),
+        makeOctWheel(x + 1.05 * dir, cy + 0.26, z - 0.68, 0.26, 0.10),
+        makeOctWheel(x - 1.05 * dir, cy + 0.26, z + 0.68, 0.26, 0.10),
+        makeOctWheel(x - 1.05 * dir, cy + 0.26, z - 0.68, 0.26, 0.10),
+      ];
+
+      // Lower burgundy bus body
+      const lowerPts = [
+        [-1.82, 0.24],
+        [1.82, 0.24],
+        [1.84, 0.84],
+        [-1.82, 0.84],
+      ];
+      const lowerBody = makeExtrudedXY(x, cy, z, lowerPts, 0.72, 0.72, "#910029", {
+        dir,
+        edges: {
+          1: { // Front bumper & headlights
+            decals: [
+              { u0: 0.08, v0: 0.22, u1: 0.26, v1: 0.48, col: "#fef08a", stroke: "#ca8a04" },
+              { u0: 0.74, v0: 0.22, u1: 0.92, v1: 0.48, col: "#fef08a", stroke: "#ca8a04" },
+              { u0: 0.34, v0: 0.16, u1: 0.66, v1: 0.42, col: "#1e293b" },
+            ],
+          },
+          3: { // Rear engine grille & taillights
+            decals: [
+              { u0: 0.08, v0: 0.42, u1: 0.22, v1: 0.72, col: "#ef4444" },
+              { u0: 0.78, v0: 0.42, u1: 0.92, v1: 0.72, col: "#ef4444" },
+              { u0: 0.28, v0: 0.22, u1: 0.72, v1: 0.68, col: "#4c0519" },
+            ],
+          },
+        },
+      });
+
+      // Upper cream/white glazed cabin with chamfered front windshield
+      const upperPts = [
+        [-1.82, 0.84],
+        [1.84, 0.84],
+        [1.72, 1.54],
+        [-1.80, 1.54],
+      ];
+      const busCapDecals = [];
+      for (let wi = 0; wi < 4; wi++) {
+        const x0 = -1.55 + wi * 0.78;
+        busCapDecals.push({
+          ptsXY: [[x0, 0.94], [x0 + 0.62, 0.94], [x0 + 0.62, 1.44], [x0, 1.44]],
+          col: "#1e293b",
+          stroke: "#0f172a",
+        });
+      }
+      const upperBody = makeExtrudedXY(x, cy, z, upperPts, 0.72, 0.68, "#f8fafc", {
+        dir,
+        edges: {
+          1: { // Front bus windshield + amber LED route line
+            decals: [
+              { u0: 0.08, v0: 0.08, u1: 0.92, v1: 0.74, col: "#1e293b", stroke: "#0f172a" },
+              { u0: 0.22, v0: 0.78, u1: 0.78, v1: 0.92, col: "#f59e0b" },
+              { ptsUV: [[0.14, 0.16], [0.34, 0.16], [0.52, 0.68], [0.32, 0.68]], col: "rgba(186, 230, 253, 0.32)" },
+            ],
+          },
+          3: {
+            decals: [{ u0: 0.14, v0: 0.20, u1: 0.86, v1: 0.76, col: "#1e293b" }],
+          },
+        },
+        capDecals: busCapDecals,
+      });
+
+      const acPod = makeBoxSolid(x - 0.15 * dir, cy + 1.54, z, 1.35, 0.18, 0.86, "#cbd5e1");
+
+      addEntity(
+        entities,
+        [x, cy + 0.8, z],
+        (ctx, w, h, cam) => {
+          const cPr = project3D(x, cy + 0.8, z, w, h, cam);
+          const centerZ = cPr ? cPr.z : 999;
+          const wWithZ = wheels.map((wh) => {
+            const p = project3D(wh.cx, wh.cy, wh.cz, w, h, cam);
+            return { wh, z: p ? p.z : 999 };
+          });
+          wWithZ.sort((a, b) => b.z - a.z);
+          wWithZ.filter((it) => it.z > centerZ).forEach((it) => {
+            drawSolid(ctx, it.wh.tire, w, h, cam); drawSolid(ctx, it.wh.rim, w, h, cam);
+          });
+          drawSolid(ctx, lowerBody, w, h, cam);
+          drawSolid(ctx, upperBody, w, h, cam);
+          drawSolid(ctx, acPod, w, h, cam);
+          wWithZ.filter((it) => it.z <= centerZ).forEach((it) => {
+            drawSolid(ctx, it.wh.tire, w, h, cam); drawSolid(ctx, it.wh.rim, w, h, cam);
+          });
+        },
+        { x, z, sx: 3.7, sy: 1.55, sz: 1.48, yBase: baseY + 0.015 }
+      );
+    }
+
+    // Segmented arched 3D speedbump ("doudane") — eliminates Z-clipping with cars
+    function addSpeedbump3D(entities, x, y, zStart, zEnd, sx, sy, isNormed, opts) {
+      const o = opts || {};
+      const segCount = isNormed ? 6 : 5;
+      const totalZ = zEnd - zStart;
+      const segZ = totalZ / segCount;
+
+      for (let i = 0; i < segCount; i++) {
+        // Optional broken gap on one anarchic bump
+        if (!isNormed && o.gapIndex === i) continue;
+        const cz = zStart + (i + 0.5) * segZ;
+        const hMod = isNormed ? 1 : (0.85 + ((i * 37 + Math.round(x * 10)) % 5) * 0.08);
+        const curSy = sy * hMod;
+        const curSx = sx * (isNormed ? 1 : (0.9 + ((i * 19) % 3) * 0.09));
+        const hx = curSx * 0.5;
+        const prof = isNormed
+          ? [[-hx, 0], [hx, 0], [hx * 0.65, curSy * 0.65], [hx * 0.25, curSy], [-hx * 0.25, curSy], [-hx * 0.65, curSy * 0.65]]
+          : [[-hx, 0], [hx, 0], [hx * 0.52, curSy * 0.72], [hx * 0.08, curSy], [-hx * 0.35, curSy * 0.92], [-hx * 0.68, curSy * 0.52]];
+
+        const segCol = isNormed
+          ? (i % 2 === 0 ? "#facc15" : "#27272a")
+          : (o.colors ? o.colors[i % o.colors.length] : (i % 2 === 0 ? "#57534e" : "#44403c"));
+
+        const solid = makeExtrudedXY(x, y, cz, prof, segZ * 0.50, segZ * 0.50, segCol, {
+          strokeCol: isNormed ? "rgba(15, 23, 42, 0.22)" : "rgba(15, 23, 42, 0.35)",
+          strokeW: 0.7,
+        });
+        // +0.58 depthBias ensures cars riding over this lane segment always render cleanly on top
+        addSolidEntity(entities, solid, null, 0.58);
+      }
+    }
+
+    function addRoadSign3D(entities, x, z, kind) {
+      const pole = makeBoxSolid(x, 0.04, z, 0.11, 2.25, 0.11, "#64748b");
+      const board = makeBoxSolid(x, 1.92, z, 0.82, 0.82, 0.08, "#f8fafc", {
+        decalsByKind: {
+          front: [
+            { u0: 0.07, v0: 0.07, u1: 0.93, v1: 0.93, col: "#fef08a", stroke: "#dc2626", lineW: 2.0 },
+            kind === "school"
+              ? { ptsUV: [[0.24, 0.22], [0.76, 0.22], [0.76, 0.34], [0.24, 0.34]], col: "#18181b" }
+              : { ptsUV: [[0.20, 0.24], [0.80, 0.24], [0.64, 0.56], [0.36, 0.56]], col: "#18181b" },
+            ...(kind === "school"
+              ? [
+                  { u0: 0.32, v0: 0.42, u1: 0.45, v1: 0.78, col: "#18181b" },
+                  { u0: 0.55, v0: 0.42, u1: 0.68, v1: 0.70, col: "#18181b" },
+                ]
+              : []),
+          ],
+        },
+      });
+      addEntity(
+        entities,
+        [x, 1.1, z],
+        (ctx, w, h, cam) => { drawSolid(ctx, pole, w, h, cam); drawSolid(ctx, board, w, h, cam); },
+        { x, z, sx: 0.4, sy: 2.2, sz: 0.4 }
+      );
+    }
+
+    function addTree3D(entities, x, z) {
+      const trunk = makeBoxSolid(x, 0.04, z, 0.32, 1.45, 0.32, "#78350f");
+      const lowProf = [[-0.92, 0], [0.92, 0], [0.76, 0.92], [-0.76, 0.92]];
+      const topProf = [[-0.64, 0], [0.64, 0], [0.44, 0.80], [-0.44, 0.80]];
+      const canopyLow = makeExtrudedXY(x, 1.38, z, lowProf, 0.92, 0.76, "#16a34a");
+      const canopyTop = makeExtrudedXY(x, 2.22, z, topProf, 0.64, 0.44, "#4ade80");
+      addEntity(
+        entities,
+        [x, 1.6, z],
+        (ctx, w, h, cam) => {
+          drawSolid(ctx, trunk, w, h, cam);
+          drawSolid(ctx, canopyLow, w, h, cam);
+          drawSolid(ctx, canopyTop, w, h, cam);
+        },
+        { x, z, sx: 1.6, sy: 2.9, sz: 1.6 }
+      );
+    }
+
+    function addChild3D(entities, x, y, z, shirtHex, bagHex, walkPhase, walkAxis) {
+      const stride = walkPhase ? Math.sin(walkPhase) * 0.14 : 0;
+      const bob = walkPhase ? Math.abs(Math.sin(walkPhase)) * 0.05 : 0;
+      const py = y + bob;
+      const alongX = walkAxis === "x";
+      const legL = makeBoxSolid(x + (alongX ? stride : -0.08), y, z + (alongX ? -0.07 : stride), 0.12, 0.40, 0.14, "#1e293b");
+      const legR = makeBoxSolid(x + (alongX ? -stride : 0.08), y, z + (alongX ? 0.07 : -stride), 0.12, 0.40, 0.14, "#1e293b");
+      const torso = makeBoxSolid(x, py + 0.40, z, 0.32, 0.42, 0.24, shirtHex);
+      const bag = makeBoxSolid(
+        x + (alongX ? -0.17 : 0),
+        py + 0.44,
+        z + (alongX ? 0 : -0.17),
+        alongX ? 0.12 : 0.26,
+        0.32,
+        alongX ? 0.24 : 0.12,
+        bagHex || "#910029"
+      );
+      const head = makeBoxSolid(x, py + 0.82, z, 0.22, 0.22, 0.22, "#fed7aa");
+      const hair = makeBoxSolid(x, py + 1.00, z, 0.24, 0.07, 0.24, "#1e293b", { noStroke: true });
+      addEntity(
+        entities,
+        [x, py + 0.5, z],
+        (ctx, w, h, cam) => {
+          [legL, legR, bag, torso, head, hair].forEach((p) => drawSolid(ctx, p, w, h, cam));
+        },
+        { x, z, sx: 0.34, sy: 1.0, sz: 0.34, yBase: y }
+      );
+    }
+
+    function addPedestrian3D(entities, x, y, z, shirtHex, isWheelchair, walkPhase) {
+      if (isWheelchair) {
+        const wL = makeOctWheel(x, y + 0.28, z + 0.30, 0.28, 0.04);
+        const wR = makeOctWheel(x, y + 0.28, z - 0.30, 0.28, 0.04);
+        const seat = makeBoxSolid(x, y + 0.28, z, 0.48, 0.12, 0.48, "#1e293b");
+        const back = makeBoxSolid(x - 0.20, y + 0.40, z, 0.10, 0.46, 0.46, "#334155");
+        const torso = makeBoxSolid(x - 0.04, y + 0.40, z, 0.32, 0.48, 0.38, shirtHex);
+        const legs = makeBoxSolid(x + 0.20, y + 0.22, z, 0.34, 0.14, 0.32, "#1e293b");
+        const head = makeBoxSolid(x - 0.02, y + 0.88, z, 0.26, 0.26, 0.26, "#fed7aa");
+        addEntity(
+          entities,
+          [x, y + 0.55, z],
+          (ctx, w, h, cam) => {
+            const cPr = project3D(x, y + 0.55, z, w, h, cam);
+            const cz = cPr ? cPr.z : 999;
+            const pL = project3D(wL.cx, wL.cy, wL.cz, w, h, cam);
+            const pR = project3D(wR.cx, wR.cy, wR.cz, w, h, cam);
+            const farW = (pL && pR && pL.z > pR.z) ? wL : wR;
+            const nearW = farW === wL ? wR : wL;
+            drawSolid(ctx, farW.tire, w, h, cam); drawSolid(ctx, farW.rim, w, h, cam);
+            [seat, back, legs, torso, head].forEach((p) => drawSolid(ctx, p, w, h, cam));
+            drawSolid(ctx, nearW.tire, w, h, cam); drawSolid(ctx, nearW.rim, w, h, cam);
+          },
+          { x, z, sx: 0.65, sy: 1.1, sz: 0.65, yBase: y }
+        );
+      } else {
+        const stride = walkPhase ? Math.sin(walkPhase) * 0.16 : 0;
+        const legL = makeBoxSolid(x - 0.09, y, z + stride, 0.14, 0.60, 0.16, "#1e293b");
+        const legR = makeBoxSolid(x + 0.09, y, z - stride, 0.14, 0.60, 0.16, "#1e293b");
+        const torso = makeBoxSolid(x, y + 0.60, z, 0.42, 0.54, 0.30, shirtHex);
+        const head = makeBoxSolid(x, y + 1.14, z, 0.26, 0.26, 0.26, "#fed7aa");
+        addEntity(
+          entities,
+          [x, y + 0.7, z],
+          (ctx, w, h, cam) => {
+            [legL, legR, torso, head].forEach((p) => drawSolid(ctx, p, w, h, cam));
+          },
+          { x, z, sx: 0.42, sy: 1.35, sz: 0.36, yBase: y }
+        );
+      }
+    }
+
+    function addDumpster3D(entities, x, z, lidHex) {
+      const body = makeBoxSolid(x, 0.16, z, 1.08, 0.96, 0.86, "#334155");
+      const lid = makeBoxSolid(x, 1.12, z - 0.04, 1.14, 0.18, 0.92, lidHex);
+      const w1 = makeBoxSolid(x - 0.36, 0.04, z + 0.36, 0.18, 0.14, 0.12, "#18181b");
+      const w2 = makeBoxSolid(x + 0.36, 0.04, z + 0.36, 0.18, 0.14, 0.12, "#18181b");
+      addEntity(
+        entities,
+        [x, 0.6, z],
+        (ctx, w, h, cam) => { [w1, w2, body, lid].forEach((p) => drawSolid(ctx, p, w, h, cam)); },
+        { x, z, sx: 1.15, sy: 1.25, sz: 0.95 }
+      );
+    }
+
+    function addRecyclingShelter3D(entities, x, z) {
+      const base = makeBoxSolid(x, 0.04, z, 3.2, 0.08, 1.6, "#94a3b8");
+      const posts = [
+        { s: makeBoxSolid(x - 1.45, 0.12, z - 0.65, 0.12, 1.55, 0.12, "#475569"), pos: [x - 1.45, 0.9, z - 0.65] },
+        { s: makeBoxSolid(x + 1.45, 0.12, z - 0.65, 0.12, 1.55, 0.12, "#475569"), pos: [x + 1.45, 0.9, z - 0.65] },
+        { s: makeBoxSolid(x - 1.45, 0.12, z + 0.65, 0.12, 1.40, 0.12, "#475569"), pos: [x - 1.45, 0.9, z + 0.65] },
+        { s: makeBoxSolid(x + 1.45, 0.12, z + 0.65, 0.12, 1.40, 0.12, "#475569"), pos: [x + 1.45, 0.9, z + 0.65] },
+      ];
+      const b1 = makeBoxSolid(x - 0.85, 0.12, z, 0.72, 0.98, 0.74, "#eab308");
+      const b2 = makeBoxSolid(x, 0.12, z, 0.72, 0.98, 0.74, "#2563eb");
+      const b3 = makeBoxSolid(x + 0.85, 0.12, z, 0.72, 0.98, 0.74, "#16a34a");
+      const roof = makeExtrudedXY(x, 1.50, z, [[-1.65, 0.0], [1.65, 0.0], [1.55, 0.22], [-1.55, 0.22]], 0.85, 0.80, "#15803d");
+      addEntity(
+        entities,
+        [x, 0.9, z],
+        (ctx, w, h, cam) => {
+          const cPr = project3D(x, 0.9, z, w, h, cam);
+          const cz = cPr ? cPr.z : 999;
+          const pWithZ = posts.map((pt) => {
+            const p = project3D(pt.pos[0], pt.pos[1], pt.pos[2], w, h, cam);
+            return { s: pt.s, z: p ? p.z : 999 };
+          });
+          pWithZ.sort((a, b) => b.z - a.z);
+          drawSolid(ctx, base, w, h, cam);
+          pWithZ.filter((it) => it.z > cz).forEach((it) => drawSolid(ctx, it.s, w, h, cam));
+          [b1, b2, b3].forEach((b) => drawSolid(ctx, b, w, h, cam));
+          pWithZ.filter((it) => it.z <= cz).forEach((it) => drawSolid(ctx, it.s, w, h, cam));
+          drawSolid(ctx, roof, w, h, cam);
+        },
+        { x, z, sx: 3.3, sy: 1.7, sz: 1.7 }
+      );
+    }
+
+    function addCone3D(entities, x, z) {
+      const base = makeBoxSolid(x, 0.02, z, 0.38, 0.06, 0.38, "#18181b");
+      const cone = makeExtrudedXY(x, 0.08, z, [[-0.14, 0], [0.14, 0], [0.05, 0.48], [-0.05, 0.48]], 0.14, 0.05, "#f97316", {
+        edges: {
+          1: { decals: [{ u0: 0.05, v0: 0.35, u1: 0.95, v1: 0.62, col: "#f8fafc" }] },
+          3: { decals: [{ u0: 0.05, v0: 0.35, u1: 0.95, v1: 0.62, col: "#f8fafc" }] },
+        },
+      });
+      addEntity(
+        entities,
+        [x, 0.25, z],
+        (ctx, w, h, cam) => { drawSolid(ctx, base, w, h, cam); drawSolid(ctx, cone, w, h, cam); },
+        { x, z, sx: 0.36, sy: 0.5, sz: 0.36, yBase: 0.02 }
+      );
+    }
+
+    function renderEntitiesAndLabels(ctx, w, h, cam, entities, labels, arcs, timeS, clipMode, splitX) {
+      // 1. Directional ground shadows
+      entities.forEach((e) => { if (e.shadow) drawCastShadow(ctx, e.shadow, w, h, cam); });
+
+      // 2. Back-to-front entity sort
+      entities.forEach((e) => {
+        const pr = project3D(e.sortPos[0], e.sortPos[1], e.sortPos[2], w, h, cam);
+        e._depth = (pr ? pr.z : 9999) + (e.depthBias || 0);
+      });
+      entities.sort((a, b) => b._depth - a._depth);
+      entities.forEach((e) => e.drawFn(ctx, w, h, cam));
+
+      // 3. Relocation arcs
+      (arcs || []).forEach((arc) => {
+        ctx.save();
+        ctx.strokeStyle = arc.color;
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        for (let t = 0; t <= 1.001; t += 0.04) {
+          const ax = arc.from[0] + (arc.to[0] - arc.from[0]) * t;
+          const ay = arc.from[1] + (arc.to[1] - arc.from[1]) * t + Math.sin(t * Math.PI) * (arc.height || 3.0);
+          const az = arc.from[2] + (arc.to[2] - arc.from[2]) * t;
+          const pr = project3D(ax, ay, az, w, h, cam);
+          if (pr) { if (t === 0) ctx.moveTo(pr.x, pr.y); else ctx.lineTo(pr.x, pr.y); }
+        }
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 4. Floating GPS / Status Labels
+      ctx.font = "600 11.5px 'Plus Jakarta Sans', 'Segoe UI', sans-serif";
+      const pulse = 5 + Math.sin(timeS * 4) * 2;
+      (labels || []).forEach((lbl) => {
+        const base = project3D(lbl.pos[0], 0.1, lbl.pos[2], w, h, cam);
+        const top = project3D(lbl.pos[0], lbl.pos[1], lbl.pos[2], w, h, cam);
+        if (!base || !top) return;
+        if (clipMode === "left" && top.x > splitX + 4) return;
+        if (clipMode === "right" && top.x < splitX - 4) return;
+
+        if (lbl.isGps) {
+          ctx.strokeStyle = "#0891b2"; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(top.x, top.y); ctx.stroke();
+          ctx.strokeStyle = "rgba(6, 182, 212, 0.55)"; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(base.x, base.y, pulse, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = "#06b6d4";
+          ctx.beginPath(); ctx.arc(base.x, base.y, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+        const tw = ctx.measureText(lbl.text).width + 16;
+        const bx = Math.max(10, Math.min(w - tw - 10, top.x - tw / 2));
+        const by = Math.max(40, top.y - 24);
+        ctx.fillStyle = lbl.bg;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, tw, 22, 5);
+        else ctx.rect(bx, by, tw, 22);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.fillStyle = lbl.fg || "#F3F6F8";
+        ctx.fillText(lbl.text, bx + 8, by + 15);
+      });
+    }
+
+    function drawBaseBlock(ctx, w, h, cam, isOpt, skipMedianRanges) {
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, isOpt ? "#d5e7f2" : "#dde3e9");
+      grad.addColorStop(1, isOpt ? "#edf3f7" : "#cdd5de");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+
+      // Urban district plinth with stepped 3D slab edge
+      drawFlatPoly(ctx, [[-16, -0.45, -10.5], [16, -0.45, -10.5], [16, -0.45, 9.5], [-16, -0.45, 9.5]], w, h, cam, "#64748b");
+      drawFlatPoly(ctx, [[-16, 0, -10.5], [16, 0, -10.5], [16, 0, 9.5], [-16, 0, 9.5]], w, h, cam, "#cbd5e1", "#64748b", 1);
+
+      // North & South paved sidewalks
+      drawFlatPoly(ctx, [[-15, 0.04, -9.8], [15, 0.04, -9.8], [15, 0.04, -0.5], [-15, 0.04, -0.5]], w, h, cam, "#e2e8f0", "#94a3b8", 1);
+      drawFlatPoly(ctx, [[-15, 0.04, 6.4], [15, 0.04, 6.4], [15, 0.04, 8.8], [-15, 0.04, 8.8]], w, h, cam, "#cbd5e1", "#94a3b8", 1);
+      // 3D vertical curb face
+      drawFlatPoly(ctx, [[-15, 0.01, -0.5], [15, 0.01, -0.5], [15, 0.04, -0.5], [-15, 0.04, -0.5]], w, h, cam, "#94a3b8");
+
+      // Asphalt carriageway
+      drawFlatPoly(ctx, [[-15, 0.01, -0.5], [15, 0.01, -0.5], [15, 0.01, 6.4], [-15, 0.01, 6.4]], w, h, cam, "#333945", "#121720", 1);
+      // Road edge safety lines + dashed median
+      drawFlatPoly(ctx, [[-14.5, 0.02, -0.25], [14.5, 0.02, -0.25], [14.5, 0.02, -0.15], [-14.5, 0.02, -0.15]], w, h, cam, "rgba(248,250,252,0.35)");
+      drawFlatPoly(ctx, [[-14.5, 0.02, 6.05], [14.5, 0.02, 6.05], [14.5, 0.02, 6.15], [-14.5, 0.02, 6.15]], w, h, cam, "rgba(248,250,252,0.35)");
+      const skips = skipMedianRanges || [];
+      for (let rx = -13; rx <= 11.5; rx += 3.6) {
+        const rx2 = rx + 1.9;
+        if (skips.some(([a, b]) => rx2 > a && rx < b)) continue;
+        drawFlatPoly(ctx, [[rx, 0.02, 2.8], [rx2, 0.02, 2.8], [rx2, 0.02, 3.08], [rx, 0.02, 3.08]], w, h, cam, "rgba(248,250,252,0.75)");
+      }
+    }
+
+    const EXAMPLES_3D = [
+      {
+        id: "ex1",
+        badge: "Scène 1 — Sécurité scolaire",
+        title: "Passage piéton absent à côté d'une école",
+        cam: { yaw: -0.20, pitch: 0.56, dist: 21.5 },
+        withoutDesc: "SANS l'idée : aucun marquage au sol devant l'école, véhicules rapides : les élèves traversent en danger entre les voitures.",
+        withDesc: "AVEC Madina Twin : signalement GPS + détection CV → passage zébré haute visibilité + panneau scolaire + ralentisseur normé zone 30.",
+        render(ctx, w, h, cam, isOpt, timeS, clipMode, splitX) {
+          drawBaseBlock(ctx, w, h, cam, isOpt, isOpt ? [[-2.4, 2.4], [-6.5, -4.7]] : []);
+          const bumps = isOpt ? [{ x: -5.6, sx: 1.3, sy: 0.17 }] : [];
+
+          if (isOpt) {
+            // Zebra crosswalk + stop lines + warning triangle on asphalt
+            for (let cz = -0.1; cz <= 5.6; cz += 1.05) {
+              drawFlatPoly(ctx, [[-1.6, 0.025, cz], [1.6, 0.025, cz], [1.6, 0.025, cz + 0.58], [-1.6, 0.025, cz + 0.58]], w, h, cam, "#F8FAFC");
+            }
+            drawFlatPoly(ctx, [[-2.7, 0.025, 3.1], [-2.45, 0.025, 3.1], [-2.45, 0.025, 6.0], [-2.7, 0.025, 6.0]], w, h, cam, "rgba(248,250,252,0.85)");
+            drawFlatPoly(ctx, [[2.45, 0.025, -0.2], [2.7, 0.025, -0.2], [2.7, 0.025, 2.7], [2.45, 0.025, 2.7]], w, h, cam, "rgba(248,250,252,0.85)");
+            drawFlatPoly(ctx, [[-8.2, 0.025, 4.1], [-7.2, 0.025, 4.4], [-8.2, 0.025, 4.7]], w, h, cam, "rgba(248,250,252,0.85)");
+          }
+
+          let c1, c2, braking1 = false, braking2 = false;
+          let kidsCrossing = false;
+          const phase = timeS % 10;
+          if (!isOpt) {
+            c1 = -12 + ((timeS * 6.4) % 24);
+            c2 = 12 - ((timeS * 5.8) % 24);
+          } else {
+            // Phase 0..6.2s: cars yield cleanly behind stop lines while children cross safely!
+            // Phase 6.2..10s: crosswalk clear, cars glide smoothly across at Zone 30 speed
+            if (phase < 6.2) {
+              kidsCrossing = true;
+              const approach = Math.min(1, phase / 1.4);
+              c1 = -9.5 + approach * 5.3; // stops at x = -4.2 (well before stop line -2.7)
+              c2 = 9.0 - approach * 5.0;  // stops at x = +4.0 (well before stop line +2.7)
+              braking1 = approach > 0.3;
+              braking2 = approach > 0.3;
+            } else {
+              const drive = (phase - 6.2) / 3.8;
+              c1 = -4.2 + drive * 16.2;
+              c2 = 4.0 - drive * 16.0;
+            }
+          }
+
+          const entities = [];
+          addBuilding3D(entities, 0, -6.4, 9.6, 4.1, 4.0, "#F59E0B", "#910029", 2, { hasPortico: true });
+          // School courtyard perimeter wall
+          addSolidEntity(entities, makeBoxSolid(-3.5, 0.04, -3.5, 3.2, 0.72, 0.24, "#cbd5e1"));
+          addSolidEntity(entities, makeBoxSolid(3.5, 0.04, -3.5, 3.2, 0.72, 0.24, "#cbd5e1"));
+          addTree3D(entities, -7.8, -5.2);
+          addTree3D(entities, 7.8, -5.2);
+
+          if (isOpt) {
+            addSpeedbump3D(entities, -5.6, 0.015, -0.25, 6.15, 1.30, 0.17, true);
+            addRoadSign3D(entities, -2.8, -0.9, "school");
+          }
+
+          addCar3D(entities, c1, 0.015, 4.4, "#f8fafc", 1, { bumps, braking: braking1 || (isOpt && Math.abs(c1 + 5.6) < 1.8) });
+          addCar3D(entities, c2, 0.015, 1.4, "#0284c7", -1, { bumps, braking: braking2 });
+
+          if (!isOpt) {
+            addChild3D(entities, -1.1, 0.04, -0.8, "#2563EB", "#facc15", 0);
+            addChild3D(entities, -0.35, 0.04, -0.55, "#dc2626", "#1e293b", 0);
+            addChild3D(entities, 0.4, 0.04, -0.9, "#16a34a", "#f59e0b", 0);
+            addChild3D(entities, 1.05, 0.04, -0.7, "#ea580c", "#2563EB", 0);
+            addPedestrian3D(entities, -1.8, 0.04, -1.1, "#475569", false, 0);
+          } else {
+            if (kidsCrossing) {
+              const prog = phase / 6.2;
+              const zA = -1.1 + prog * 8.1;
+              const zB = -1.6 + prog * 8.4;
+              addChild3D(entities, -0.75, 0.04, zA, "#2563EB", "#facc15", timeS * 6.5);
+              addChild3D(entities, 0.05, 0.04, Math.min(7.2, zA + 0.35), "#dc2626", "#910029", timeS * 6.8 + 1);
+              addChild3D(entities, 0.8, 0.04, Math.max(-1.2, zB), "#16a34a", "#f59e0b", timeS * 6.2 + 2);
+              addChild3D(entities, -0.15, 0.04, Math.max(-1.0, zB + 0.45), "#9333ea", "#38bdf8", timeS * 6.0 + 3);
+              addPedestrian3D(entities, 1.35, 0.04, zA - 0.25, "#334155", false, timeS * 5.2);
+            } else {
+              // Kids waiting safely on the south/north sidewalks while cars pass
+              addChild3D(entities, -0.75, 0.04, -1.1, "#2563EB", "#facc15", 0);
+              addChild3D(entities, 0.10, 0.04, -1.0, "#dc2626", "#910029", 0);
+              addPedestrian3D(entities, 1.15, 0.04, -1.15, "#334155", false, 0);
+            }
+            addChild3D(entities, -4.5 + ((timeS * 1.1) % 3), 0.04, -2.3, "#0284c7", "#eab308", timeS * 5.5, "x");
+          }
+
+          const labels = [{ pos: [0, 5.0, -6.4], text: "École Primaire / CEM", bg: "#121720" }];
+          if (!isOpt) {
+            labels.push({ pos: [0, 2.2, -0.9], text: "GPS // Aucun passage piéton !", bg: "#910029", isGps: true });
+            labels.push({ pos: [c1, 1.9, 4.4], text: "Vitesse non régulée", bg: "#b45309" });
+          } else {
+            labels.push({ pos: [0, 1.6, 2.6], text: "[OK] Passage zébré + Zone 30", bg: "#15803d" });
+          }
+          renderEntitiesAndLabels(ctx, w, h, cam, entities, labels, [], timeS, clipMode, splitX);
+        },
+      },
+      {
+        id: "ex2",
+        badge: "Scène 2 — Régulation des dos-d'âne",
+        title: "Dos-d'âne posés partout de façon aléatoire vs Norme ciblée",
+        cam: { yaw: 0.15, pitch: 0.56, dist: 22.5 },
+        withoutDesc: "SANS l'idée : 4 dos-d'âne (« doudane ») anarchiques, non normés et sans peinture tous les quelques mètres → blocages, secousses et casse mécanique.",
+        withDesc: "AVEC Madina Twin : audit CV + GPS des ralentisseurs → suppression des dos-d'âne inutiles, 1 seul ralentisseur normé à chevrons au point critique.",
+        render(ctx, w, h, cam, isOpt, timeS, clipMode, splitX) {
+          drawBaseBlock(ctx, w, h, cam, isOpt, isOpt ? [[-0.4, 1.4]] : [[-9.2, -7.6], [-4.2, -2.4], [1.2, 2.8], [6.8, 8.6]]);
+          const entities = [];
+          addBuilding3D(entities, -7.8, -5.8, 5.4, 3.8, 3.6, "#94a3b8", "#334155", 2);
+          addBuilding3D(entities, 7.2, -5.8, 5.6, 5.6, 3.6, "#64748b", "#1e293b", 3);
+          addTree3D(entities, -0.5, -5.4);
+
+          const labels = [];
+          if (!isOpt) {
+            const bumpDefs = [
+              { x: -8.4, sx: 1.05, sy: 0.28, gapIndex: -1 },
+              { x: -3.3, sx: 1.38, sy: 0.34, gapIndex: 2 },
+              { x: 2.0,  sx: 0.98, sy: 0.25, gapIndex: -1 },
+              { x: 7.7,  sx: 1.42, sy: 0.32, gapIndex: 3 },
+            ];
+            bumpDefs.forEach((b) => {
+              addSpeedbump3D(entities, b.x, 0.015, -0.25, 6.15, b.sx, b.sy, false, { gapIndex: b.gapIndex });
+            });
+            const cStuck1 = -11.5 + ((timeS * 1.9) % 22);
+            const cStuck2 = -11.5 + (((timeS * 1.9) + 6.5) % 22);
+            addCar3D(entities, cStuck1, 0.015, 1.35, "#ef4444", 1, { bumps: bumpDefs, braking: true });
+            addCar3D(entities, cStuck2, 0.015, 4.45, "#f59e0b", 1, { bumps: bumpDefs, braking: true });
+            labels.push({ pos: [-3.3, 2.1, 2.9], text: "GPS // 4 doudanes random sans norme", bg: "#910029", isGps: true });
+          } else {
+            const normBumps = [{ x: 0.5, sx: 1.38, sy: 0.17 }];
+            // Approach triangles painted on road before the normed speedbump
+            drawFlatPoly(ctx, [[-2.2, 0.025, 1.1], [-1.2, 0.025, 1.4], [-2.2, 0.025, 1.7]], w, h, cam, "rgba(248,250,252,0.82)");
+            drawFlatPoly(ctx, [[3.2, 0.025, 4.2], [2.2, 0.025, 4.5], [3.2, 0.025, 4.8]], w, h, cam, "rgba(248,250,252,0.82)");
+
+            addSpeedbump3D(entities, 0.5, 0.015, -0.25, 6.15, 1.38, 0.17, true);
+            addRoadSign3D(entities, 0.5, -0.9, "bump");
+
+            const cFast = -12 + ((timeS * 5.6) % 24);
+            const busX = 12 - ((timeS * 4.8) % 24);
+            addCar3D(entities, cFast, 0.015, 1.35, "#ffffff", 1, { bumps: normBumps });
+            addBus3D(entities, busX, 0.015, 4.45, -1, { bumps: normBumps });
+            labels.push({ pos: [0.5, 1.7, 2.9], text: "[OK] 1 seul ralentisseur normé & peint", bg: "#15803d" });
+          }
+          renderEntitiesAndLabels(ctx, w, h, cam, entities, labels, [], timeS, clipMode, splitX);
+        },
+      },
+      {
+        id: "ex3",
+        badge: "Scène 3 — Voirie & nids-de-poule",
+        title: "Routes cassées, crevasses et nids-de-poule multiples (PROB-001)",
+        cam: { yaw: 0.16, pitch: 0.55, dist: 21.5 },
+        withoutDesc: "SANS l'idée : chaussée défoncée à plusieurs endroits (5,5 x 4,2 m), freinage brutal des voitures, zigzags dangereux et surconsommation CO2.",
+        withDesc: "AVEC Madina Twin : détection YOLOv8-RoadDamage (91 %) + GPS → priorité #1 et réfection enrobé (450 000 DA) → chaussée neuve fluide.",
+        render(ctx, w, h, cam, isOpt, timeS, clipMode, splitX) {
+          drawBaseBlock(ctx, w, h, cam, isOpt, isOpt ? [[-0.4, 1.4]] : [[-9.2, -7.6], [-4.2, -2.4], [1.2, 2.8], [6.8, 8.6]]);
+          const entities = [];
+
+          if (!isOpt) {
+            // Irregular jagged pothole craters with crumbled rim & crack lines
+            drawFlatPoly(ctx, [[-6.9, 0.022, 0.4], [-5.2, 0.022, 0.2], [-3.2, 0.022, 0.6], [-2.9, 0.022, 2.1], [-4.5, 0.022, 2.6], [-6.6, 0.022, 2.3]], w, h, cam, "#6b7280", "#dc2626", 1.3);
+            drawFlatPoly(ctx, [[-6.2, 0.026, 0.8], [-4.8, 0.026, 0.6], [-3.6, 0.026, 1.0], [-3.7, 0.026, 1.9], [-5.4, 0.026, 2.1], [-6.1, 0.026, 1.6]], w, h, cam, "#121720");
+            drawFlatLine(ctx, [-6.9, 0.026, 0.4], [-7.9, 0.026, -0.1], w, h, cam, "#0f172a", 1.2);
+            drawFlatLine(ctx, [-2.9, 0.026, 2.1], [-1.9, 0.026, 2.6], w, h, cam, "#0f172a", 1.2);
+
+            drawFlatPoly(ctx, [[0.6, 0.022, 3.3], [2.8, 0.022, 3.0], [5.1, 0.022, 3.6], [4.8, 0.022, 5.4], [2.4, 0.022, 5.7], [0.5, 0.022, 4.9]], w, h, cam, "#78716c", "#ef4444", 1.4);
+            drawFlatPoly(ctx, [[1.3, 0.026, 3.7], [3.3, 0.026, 3.5], [4.3, 0.026, 4.2], [4.1, 0.026, 5.0], [1.9, 0.026, 5.2], [1.2, 0.026, 4.4]], w, h, cam, "#0f172a");
+            addCone3D(entities, -2.5, 0.35);
+            addCone3D(entities, 0.2, 5.35);
+          } else {
+            // Freshly paved dark-charcoal asphalt patch + restored lane divider
+            drawFlatPoly(ctx, [[-7.2, 0.022, 0.0], [5.6, 0.022, 0.0], [5.6, 0.022, 5.9], [-7.2, 0.022, 5.9]], w, h, cam, "#272e3b", "#22c55e", 1.6);
+            for (let rx = -6.2; rx <= 4.0; rx += 3.6) {
+              drawFlatPoly(ctx, [[rx, 0.026, 2.8], [rx + 1.9, 0.026, 2.8], [rx + 1.9, 0.026, 3.08], [rx, 0.026, 3.08]], w, h, cam, "rgba(248,250,252,0.90)");
+            }
+          }
+
+          const speed = isOpt ? 5.8 : 2.1;
+          const c1 = -12 + ((timeS * speed) % 24);
+          const jolt = !isOpt && c1 > -6.8 && c1 < -3.0 ? -Math.abs(Math.sin(timeS * 16)) * 0.08 : 0;
+          const busX = 12 - ((timeS * (isOpt ? 5.0 : 2.5)) % 24);
+
+          addBuilding3D(entities, -6.5, -5.8, 5.4, 4.0, 3.6, "#94a3b8", "#334155", 2);
+          addBuilding3D(entities, 6.5, -5.8, 5.4, 6.2, 3.6, "#3b82f6", "#1e3a8a", 4);
+          addTree3D(entities, 0, -5.2);
+          addCar3D(entities, c1, 0.015, 1.4, "#ffffff", 1, { extraY: jolt, braking: !isOpt && c1 > -8.0 && c1 < -2.5 });
+          addBus3D(entities, busX, 0.015, 4.4, -1);
+
+          const labels = !isOpt
+            ? [
+                { pos: [-4.9, 1.9, 1.4], text: "GPS DET-001 // Chaussée cassée", bg: "#910029", isGps: true },
+                { pos: [2.7, 2.0, 4.3], text: "GPS // Route défoncée (91 %)", bg: "#b45309", isGps: true },
+              ]
+            : [
+                { pos: [-0.8, 1.4, 2.9], text: "[OK] Enrobé neuf (+26 % fluidité)", bg: "#15803d" },
+              ];
+          renderEntitiesAndLabels(ctx, w, h, cam, entities, labels, [], timeS, clipMode, splitX);
+        },
+      },
+      {
+        id: "ex4",
+        badge: "Scène 4 — Propreté & entrées publiques",
+        title: "Bacs à ordures devant l'entrée Bibliothèque & Daïra (PROB-003)",
+        cam: { yaw: -0.22, pitch: 0.55, dist: 22.5 },
+        withoutDesc: "SANS l'idée : 2 bacs saturés restent collés devant la porte d'entrée (odeurs, passage obstrué, aucun suivi géolocalisé).",
+        withDesc: "AVEC Madina Twin : l'IA calcule le meilleur emplacement selon la distance entre bacs, les bâtiments sensibles et la population 3D → déplacement à +24 m dans un abri tri sélectif.",
+        render(ctx, w, h, cam, isOpt, timeS, clipMode, splitX) {
+          drawBaseBlock(ctx, w, h, cam, isOpt);
+          const entities = [];
+          addBuilding3D(entities, -2.5, -6.4, 8.6, 4.3, 4.0, "#94a3b8", "#334155", 2, { hasPortico: true });
+          addTree3D(entities, -9.5, -5.2);
+          addTree3D(entities, 9.5, -5.2);
+          addCar3D(entities, -10 + ((timeS * 4.5) % 20), 0.015, 4.4, "#e2e8f0", 1);
+
+          const arcs = [];
+          const labels = [{ pos: [-2.5, 5.1, -6.4], text: "Bibliothèque / Daïra", bg: "#121720" }];
+          if (!isOpt) {
+            addDumpster3D(entities, -3.2, -2.1, "#dc2626");
+            addDumpster3D(entities, -1.8, -2.1, "#ea580c");
+            // Spilled trash bags beside dumpsters
+            addSolidEntity(entities, makeBoxSolid(-4.0, 0.04, -1.7, 0.34, 0.28, 0.32, "#18181b"));
+            addSolidEntity(entities, makeBoxSolid(-1.1, 0.04, -1.8, 0.30, 0.24, 0.28, "#3f3f46"));
+            labels.push({ pos: [-2.5, 2.4, -2.1], text: "GPS DET-003 // Bacs devant entrée", bg: "#910029", isGps: true });
+          } else {
+            addRecyclingShelter3D(entities, 7.5, -2.3);
+            const pedX = -6.0 + ((timeS * 1.4) % 7.0);
+            addPedestrian3D(entities, pedX, 0.04, -2.0, "#2563eb", false, timeS * 5.0);
+            arcs.push({ from: [-2.5, 1.1, -2.1], to: [7.5, 1.1, -2.3], height: 3.3, color: "#15803d" });
+            labels.push({ pos: [-2.5, 2.0, -2.1], text: "[OK] Entrée dégagée", bg: "#15803d" });
+            labels.push({ pos: [7.5, 2.4, -2.3], text: "[+24 m] Emplacement IA (Pop. + Distance)", bg: "#15803d" });
+          }
+          renderEntitiesAndLabels(ctx, w, h, cam, entities, labels, arcs, timeS, clipMode, splitX);
+        },
+      },
+      {
+        id: "ex5",
+        badge: "Scène 5 — Accessibilité & trottoirs PMR",
+        title: "Trottoir fissuré et bloqué — Axe Bibliothèque (PROB-002)",
+        cam: { yaw: -0.24, pitch: 0.56, dist: 21 },
+        withoutDesc: "SANS l'idée : dalle cassée sur 12 m devant l'annexe universitaire — fauteuils roulants et piétons bloqués obligés de descendre sur la route.",
+        withDesc: "AVEC Madina Twin : poids accessibilité PMR maximal (1,50) → dalle béton continue + rampe chanfreinée (620 000 DA) → passage sécurisé.",
+        render(ctx, w, h, cam, isOpt, timeS, clipMode, splitX) {
+          drawBaseBlock(ctx, w, h, cam, isOpt);
+          const entities = [];
+
+          if (isOpt) {
+            // Drawn in ground layer BEFORE entities so wheelchair NEVER clips into the sidewalk slab!
+            drawFlatPoly(ctx, [[-4.2, 0.055, -3.4], [4.2, 0.055, -3.4], [4.2, 0.055, -0.7], [-4.2, 0.055, -0.7]], w, h, cam, "#bbf7d0", "#16a34a", 1.4);
+            drawFlatPoly(ctx, [[-4.2, 0.060, -2.25], [4.2, 0.060, -2.25], [4.2, 0.060, -1.95], [-4.2, 0.060, -1.95]], w, h, cam, "#facc15");
+            // Beveled PMR curb ramp
+            drawFlatPoly(ctx, [[-3.8, 0.055, -0.7], [-2.2, 0.055, -0.7], [-2.2, 0.020, -0.2], [-3.8, 0.020, -0.2]], w, h, cam, "#fde047", "#ca8a04", 1);
+          }
+
+          addBuilding3D(entities, 0, -6.2, 9.2, 4.4, 3.8, "#94a3b8", "#334155", 2);
+          addTree3D(entities, -8.5, -5.2);
+          addTree3D(entities, 8.5, -5.2);
+          addCar3D(entities, -11 + ((timeS * 4.2) % 22), 0.015, 4.4, "#cbd5e1", 1);
+
+          if (!isOpt) {
+            // Broken tilted concrete slab chunks & rubble
+            addSolidEntity(entities, makeExtrudedXY(-1.2, 0.04, -2.1, [[-1.0, 0], [1.0, 0], [0.85, 0.42], [-0.95, 0.22]], 0.9, 0.85, "#d97706"));
+            addSolidEntity(entities, makeExtrudedXY(1.4, 0.04, -2.2, [[-0.95, 0], [0.95, 0], [0.8, 0.24], [-0.85, 0.38]], 0.85, 0.8, "#b45309"));
+            addSolidEntity(entities, makeBoxSolid(0.15, 0.04, -1.8, 0.45, 0.22, 0.42, "#78716c"));
+            addPedestrian3D(entities, -4.0, 0.04, -2.1, "#ef4444", true, 0);
+          } else {
+            const walkX = -7.5 + ((timeS * 2.3) % 15);
+            addPedestrian3D(entities, walkX, 0.06, -2.1, "#2563eb", true, timeS * 4.0);
+          }
+          const labels = !isOpt
+            ? [
+                { pos: [0, 2.1, -2.1], text: "GPS DET-002 // Trottoir PMR bloqué", bg: "#b45309", isGps: true },
+                { pos: [-4.0, 2.0, -2.1], text: "Fauteuil PMR bloqué", bg: "#910029" },
+              ]
+            : [
+                { pos: [0, 1.3, -2.1], text: "[OK] Dalle PMR chanfreinée (Poids 1,50)", bg: "#15803d" },
+              ];
+          renderEntitiesAndLabels(ctx, w, h, cam, entities, labels, [], timeS, clipMode, splitX);
+        },
+      },
+    ];
+
+    const gridWrap = document.getElementById("examples3dGrid");
+    const activeLoops = [];
+
+    EXAMPLES_3D.forEach((ex) => {
+      const card = document.createElement("div");
+      card.className = "lab-card";
+      card.innerHTML = `
+        <div class="lab-toolbar">
+          <div class="lab-meta">
+            <span class="lab-code">${ex.badge}</span>
+            <h3 class="lab-title">${ex.title}</h3>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="segmented">
+              <button type="button" class="js-without">Sans l'idée</button>
+              <button type="button" class="active js-split">Comparatif</button>
+              <button type="button" class="is-with js-with">Avec Madina Twin</button>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="js-slider" aria-label="Slider comparatif 3D" style="accent-color:#910029;cursor:pointer;width:105px;" />
+            <button type="button" class="btn js-reset" title="Réinitialiser caméra 3D" style="padding:4px 8px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="viewport-wrap js-wrap">
+          <canvas class="js-canvas" width="920" height="350" style="display:block;width:100%;height:350px;"></canvas>
+          <div class="split-seam js-bar" style="left:50%;">
+            <span class="seam-tag-left">SANS L'IDÉE</span>
+            <span class="seam-tag-right">AVEC MADINA TWIN</span>
+          </div>
+          <div class="orbit-hud">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span>Glisser pour pivoter · Molette pour zoomer</span>
+          </div>
+        </div>
+        <div class="lab-footer">
+          <div class="compare-note before">${ex.withoutDesc}</div>
+          <div class="compare-note after">${ex.withDesc}</div>
+        </div>
+      `;
+      gridWrap.appendChild(card);
+
+      const cvs = card.querySelector(".js-canvas");
+      const wrap = card.querySelector(".js-wrap");
+      const bar = card.querySelector(".js-bar");
+      const slider = card.querySelector(".js-slider");
+      const btnWithout = card.querySelector(".js-without");
+      const btnSplit = card.querySelector(".js-split");
+      const btnWith = card.querySelector(".js-with");
+      const btnReset = card.querySelector(".js-reset");
+
+      const state = {
+        splitPct: 50,
+        cam: { ...ex.cam },
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+      };
+
+      function syncButtons() {
+        bar.style.display = state.splitPct > 1 && state.splitPct < 99 ? "block" : "none";
+        bar.style.left = state.splitPct + "%";
+        btnWithout.classList.toggle("active", state.splitPct >= 99);
+        btnSplit.classList.toggle("active", state.splitPct > 1 && state.splitPct < 99);
+        btnWith.classList.toggle("active", state.splitPct <= 1);
+      }
+
+      slider.addEventListener("input", () => { state.splitPct = Number(slider.value); syncButtons(); });
+      btnWithout.addEventListener("click", () => { state.splitPct = 100; slider.value = "100"; syncButtons(); });
+      btnSplit.addEventListener("click", () => { state.splitPct = 50; slider.value = "50"; syncButtons(); });
+      btnWith.addEventListener("click", () => { state.splitPct = 0; slider.value = "0"; syncButtons(); });
+      btnReset.addEventListener("click", () => { state.cam = { ...ex.cam }; });
+
+      wrap.addEventListener("pointerdown", (e) => {
+        state.dragging = true; state.lastX = e.clientX; state.lastY = e.clientY; wrap.style.cursor = "grabbing";
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!state.dragging) return;
+        state.cam.yaw += (e.clientX - state.lastX) * 0.009;
+        state.cam.pitch = Math.max(0.26, Math.min(1.12, state.cam.pitch + (e.clientY - state.lastY) * 0.006));
+        state.lastX = e.clientX; state.lastY = e.clientY;
+      });
+      window.addEventListener("pointerup", () => {
+        state.dragging = false; wrap.style.cursor = "grab";
+      });
+      wrap.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        state.cam.dist = Math.max(14, Math.min(36, state.cam.dist + e.deltaY * 0.02));
+      }, { passive: false });
+
+      activeLoops.push({ cvs, ex, state });
+      syncButtons();
+    });
+
+    function tickAll3D(now) {
+      const t = now * 0.001;
+      const dpr = window.devicePixelRatio || 1;
+      for (const item of activeLoops) {
+        const { cvs, ex, state } = item;
+        const w = cvs.clientWidth || 920;
+        const h = cvs.clientHeight || 350;
+        if (cvs.width !== Math.round(w * dpr) || cvs.height !== Math.round(h * dpr)) {
+          cvs.width = Math.round(w * dpr);
+          cvs.height = Math.round(h * dpr);
+        }
+        const ctx = cvs.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        const splitX = (state.splitPct / 100) * w;
+
+        if (state.splitPct >= 99) {
+          ex.render(ctx, w, h, state.cam, false, t, "full", splitX);
+        } else if (state.splitPct <= 1) {
+          ex.render(ctx, w, h, state.cam, true, t, "full", splitX);
+        } else {
+          ctx.save(); ctx.beginPath(); ctx.rect(0, 0, splitX, h); ctx.clip();
+          ex.render(ctx, w, h, state.cam, false, t, "left", splitX);
+          ctx.restore();
+          ctx.save(); ctx.beginPath(); ctx.rect(splitX, 0, w - splitX, h); ctx.clip();
+          ex.render(ctx, w, h, state.cam, true, t, "right", splitX);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+      requestAnimationFrame(tickAll3D);
+    }
+
+    requestAnimationFrame(tickAll3D);
+  </script>
+</body>
+</html>

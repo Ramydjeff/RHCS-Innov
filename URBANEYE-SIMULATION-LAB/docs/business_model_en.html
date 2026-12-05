@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madina Twin — Business Model, Chart.js &amp; B2G Plan (EN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --alice: #ECF4F7;
+      --charcoal: #393F4B;
+      --charcoal-dark: #1f242d;
+      --burgundy: #910029;
+      --border: rgba(57, 63, 75, 0.16);
+      --ok: #15803d;
+      --warn: #b45309;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: #e3ecf0;
+      color: var(--charcoal);
+      line-height: 1.55;
+    }
+
+    header.topbar {
+      background: var(--alice);
+      border-bottom: 2px solid var(--burgundy);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .title-wrap h1 { margin: 0; font-size: 20px; color: var(--charcoal-dark); }
+    .title-wrap p { margin: 2px 0 0; font-size: 12.5px; color: #5b6474; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    button, a.btn-link {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--charcoal-dark);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    button.active, button.primary {
+      background: var(--burgundy);
+      color: var(--alice);
+      border-color: var(--burgundy);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 22px auto 48px;
+      padding: 0 18px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .section {
+      background: var(--alice);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 28px rgba(28, 34, 44, 0.08);
+    }
+
+    .section h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: var(--charcoal-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lead { margin: 0 0 16px; font-size: 13.5px; color: #525b6b; }
+
+    .pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .pill-real { background: rgba(21, 128, 61, 0.14); color: var(--ok); }
+    .pill-hyp { background: rgba(180, 83, 9, 0.14); color: var(--warn); }
+    .pill-legal { background: rgba(145, 0, 41, 0.12); color: var(--burgundy); }
+
+    .bmc-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .bmc-box {
+      background: #fff; border: 1px solid var(--border);
+      border-top: 3px solid var(--charcoal); border-radius: 10px; padding: 12px; font-size: 12.5px;
+    }
+    .bmc-box.highlight { border-top-color: var(--burgundy); }
+    .bmc-box h3 { margin: 0 0 6px; font-size: 13px; color: var(--burgundy); }
+    .bmc-box ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 15px 16px;
+    }
+    .card.burgundy { border-color: rgba(145, 0, 41, 0.35); background: rgba(145, 0, 41, 0.04); }
+    .card h3 { margin: 0 0 6px; font-size: 15px; color: var(--charcoal-dark); }
+    .price-tag {
+      font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 800; color: var(--burgundy); margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: 13px;
+    }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: var(--charcoal); color: var(--alice); }
+    td.num { font-family: "JetBrains Mono", monospace; text-align: right; }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kpi { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .kpi small { display: block; font-size: 11px; color: #5f6878; }
+    .kpi strong { font-family: "JetBrains Mono", monospace; font-size: 17px; color: var(--burgundy); }
+
+    .chart-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; height: 360px; position: relative;
+    }
+
+    .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .step-card {
+      background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--burgundy); border-radius: 10px; padding: 12px; font-size: 12.5px;
+    }
+    .step-card strong { color: var(--burgundy); display: block; margin-bottom: 4px; }
+
+    .alert-box {
+      background: rgba(145, 0, 41, 0.06); border-left: 4px solid var(--burgundy); padding: 12px 14px; border-radius: 8px; font-size: 13px; margin-top: 12px;
+    }
+
+    @media (max-width: 920px) {
+      .bmc-grid, .grid-4, .kpi-strip, .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      header.topbar button, header.topbar a { display: none; }
+      body { background: #fff; }
+      .section { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-wrap">
+      <h1>Madina Twin — Business Model, Chart.js Forecast &amp; B2G Plan</h1>
+      <p>Bab Ezzouar Pilot · IDEATHON OMC 2026 · Verified Benchmarks vs Explicit Working Assumptions</p>
+    </div>
+    <div class="actions">
+      <a class="btn-link" href="business_model.html">Version Française (FR)</a>
+      <button type="button" class="primary" onclick="window.print()">Export PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>
+        1. Verified Macro Benchmarks vs Working Assumptions
+        <span class="pill pill-real">Verified Real Figures</span>
+      </h2>
+      <p class="lead">Strict separation between researched macroeconomic facts and pricing/volume hypotheses requiring field interviews before commercial launch.</p>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Bank of Algeria FX (Dec 2026)</h3>
+          <div class="price-tag">137.5 DZD / USD</div>
+          <p style="font-size:12.5px;margin:0;">Official: <strong>1 EUR ≈ 150 DZD</strong> · Parallel rate: <strong>~277 DZD / EUR</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>SNMG Minimum Wage (Jan 2026)</h3>
+          <div class="price-tag">24,000 DZD</div>
+          <p style="font-size:12.5px;margin:0;">Baseline labor benchmark reflected in local payroll modeling.</p>
+        </div>
+        <div class="card">
+          <h3>Public Sector Footprint</h3>
+          <div class="price-tag">1,541 Communes</div>
+          <p style="font-size:12.5px;margin:0;">Across <strong>69 wilayas</strong> since Law 26-06 (April 4, 2026).</p>
+        </div>
+        <div class="card">
+          <h3>SME ESG Pricing Benchmark</h3>
+          <div class="price-tag">€890 – €1,590</div>
+          <p style="font-size:12.5px;margin:0;">Annual SaaS (€890 for ≤50 staff; €1,590 for 51–1,000 staff; basic reporting &lt;€500/yr).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>
+        2. Business Model Canvas — Dual B2B + B2G Engine
+        <span class="pill pill-hyp">Assumptions to validate</span>
+      </h2>
+      <p class="lead">B2B (Business City Algiers corporations) generates fast recurring cash flow; B2G (Municipalities / Wilayas) scales public urban impact.</p>
+      <div class="bmc-grid">
+        <div class="bmc-box">
+          <h3>Key Partners</h3>
+          <ul>
+            <li>Bab Ezzouar APC &amp; Algiers Wilaya</li>
+            <li>Business City building operators</li>
+            <li>Local fleets (dashcams / taxis)</li>
+            <li>Algerian sovereign cloud hosts</li>
+          </ul>
+        </div>
+        <div class="bmc-box">
+          <h3>Activities &amp; Resources</h3>
+          <ul>
+            <li>CV detection + Law 18-07 blurring</li>
+            <li>Three.js 3D Twin + A* routing</li>
+            <li>Priority Optimizer &amp; Impact Score</li>
+            <li>4-founder team (Tech &amp; Field QA)</li>
+          </ul>
+        </div>
+        <div class="bmc-box highlight">
+          <h3>Value Proposition</h3>
+          <ul>
+            <li><strong>Communes:</strong> quantify impact before spending public funds.</li>
+            <li><strong>Business City:</strong> monitor parking, transit flow, waste &amp; ESG score.</li>
+            <li><strong>Citizens:</strong> transparent 4-step resolution tracking.</li>
+          </ul>
+        </div>
+        <div class="bmc-box">
+          <h3>Channels &amp; Relations</h3>
+          <ul>
+            <li>3-minute interactive demo (offline/web)</li>
+            <li>Paid 3-month pilots (B2B / B2G)</li>
+            <li>Citizen app in FR / AR / EN</li>
+            <li>Monthly ESG &amp; municipal briefs</li>
+          </ul>
+        </div>
+        <div class="bmc-box highlight">
+          <h3>Segments &amp; Economics</h3>
+          <ul>
+            <li><strong>B2B:</strong> 25k / 60k / 150k DZD/mo</li>
+            <li><strong>B2G:</strong> 0.6 M DZD pilot → 1.2 M DZD/yr</li>
+            <li><strong>Top cost:</strong> Payroll (80%+) vs Cloud/AI (&lt;6%).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>
+        3. B2B &amp; B2G Pricing Grid
+        <span class="pill pill-hyp">Validate via paid pilot interviews</span>
+      </h2>
+      <p class="lead">B2G pricing sits well below the cost of a single misguided road repair or waste collection misplacement, while B2B mirrors corporate ESG/facility value.</p>
+      <div class="grid-4">
+        <div class="card">
+          <h3>B2B Essential</h3>
+          <div class="price-tag">25,000 DZD<small style="font-size:12px;">/mo</small></div>
+          <p style="font-size:12.5px;">Building hourly commuter flows, parking occupancy &amp; district congestion alerts.</p>
+        </div>
+        <div class="card burgundy">
+          <h3>B2B Pro (Business City)</h3>
+          <div class="price-tag">60,000 DZD<small style="font-size:12px;">/mo</small></div>
+          <p style="font-size:12.5px;">Essential + waste/recycling tracking, employee carpooling &amp; transit scenario modeling.</p>
+        </div>
+        <div class="card">
+          <h3>B2B Enterprise &amp; ESG</h3>
+          <div class="price-tag">150,000 DZD<small style="font-size:12px;">/mo</small></div>
+          <p style="font-size:12.5px;">Multi-building, auditable CO₂/ESG reporting, dedicated API &amp; priority support.</p>
+        </div>
+        <div class="card burgundy">
+          <h3>B2G Commune (APC)</h3>
+          <div class="price-tag">1.2 M DZD<small style="font-size:12px;">/yr</small></div>
+          <p style="font-size:12.5px;">After a <strong>0.6 M DZD Paid Pilot</strong>: 3D twin, anonymized CV detections, action plan &amp; citizen app.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>
+        4. 3-Year Financial Forecast (Interactive Chart.js)
+        <span class="pill pill-hyp">Starting model to validate</span>
+      </h2>
+      <p class="lead">Switch between Conservative, Base, and Ambitious scenarios to inspect revenue, cost, net income, and cumulative funding needs.</p>
+
+      <div class="actions" style="margin-bottom: 14px;">
+        <button type="button" class="scen-btn" data-scen="conservative">Conservative</button>
+        <button type="button" class="scen-btn active" data-scen="base">Base Scenario (Reference)</button>
+        <button type="button" class="scen-btn" data-scen="ambitious">Ambitious</button>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi"><small>Cumulative Funding Required</small><strong id="kpiFunding">7.2 M DZD (~$52,000 USD)</strong></div>
+        <div class="kpi"><small>Profitability (Break-Even)</small><strong id="kpiBreakeven">Year 3 (+6.9 M DZD)</strong></div>
+        <div class="kpi"><small>Year 3 Customers (B2B / B2G)</small><strong id="kpiClients">60 B2B · 12 Communes</strong></div>
+        <div class="kpi"><small>Year 3 Net Margin</small><strong id="kpiMargin">17.5%</strong></div>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="financialChart"></canvas>
+      </div>
+
+      <table style="margin-top: 14px;">
+        <thead>
+          <tr>
+            <th>In Million DZD (M DZD)</th>
+            <th class="num">Year 1</th>
+            <th class="num">Year 2</th>
+            <th class="num">Year 3</th>
+            <th class="num">3-Year Total</th>
+          </tr>
+        </thead>
+        <tbody id="finTableBody"></tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>
+        5. Verified Cloud &amp; AI API Costs (Official vs Parallel FX)
+        <span class="pill pill-real">Verified Cloud/API Rates</span>
+      </h2>
+      <p class="lead">
+        Primary computer vision (YOLOv8 / OpenCV) runs locally at <strong>$0/image</strong>, keeping Cloud + AI expenses under 6% of total costs even under parallel FX exposure.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tech Line Item</th>
+            <th>Verified Architecture</th>
+            <th class="num">FX Cost / Month</th>
+            <th class="num">Official FX (150 DZD/€ · 137.5/$)</th>
+            <th class="num">If Parallel FX (~277 DZD/€)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CV Detection &amp; Law 18-07 Blurring</strong></td>
+            <td>Self-hosted YOLOv8 / OpenCV ($0/image)</td>
+            <td class="num">$0</td>
+            <td class="num">0 DZD</td>
+            <td class="num">0 DZD</td>
+          </tr>
+          <tr>
+            <td><strong>Vision LLM API (edge cases only)</strong></td>
+            <td>GPT-4o mini ($0.15/1M in) or Gemini Flash-Lite ($0.25/1M in) — ~100k photos/yr</td>
+            <td class="num">$2 – $5</td>
+            <td class="num">275 – 690 DZD</td>
+            <td class="num">~550 – 1,380 DZD</td>
+          </tr>
+          <tr>
+            <td><strong>Year 1 Server (4 vCPU / 8 GB VPS)</strong></td>
+            <td>Hetzner / AWS Lightsail tier + 500 GB object storage</td>
+            <td class="num">€45 – €70</td>
+            <td class="num">6,750 – 10,500 DZD</td>
+            <td class="num">12,465 – 19,390 DZD</td>
+          </tr>
+          <tr>
+            <td><strong>Year 3 Sovereign B2G Cluster</strong></td>
+            <td>Local Algerian Data Center (invoiced directly in DZD)</td>
+            <td class="num">DZD Billed</td>
+            <td class="num">120,000 – 180,000 DZD</td>
+            <td class="num">120,000 – 180,000 DZD (0 FX)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="alert-box">
+        <strong>Jury Takeaway:</strong> In Year 1, Cloud + AI API costs total only <strong>~0.12–0.25 M DZD/year</strong> (&lt;3.5% of the 7.4 M DZD cost base). Moving B2G workloads onto DZD-billed local servers eliminates parallel FX risk (~277 DZD/EUR) and reinforces Law 18-07 sovereignty.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>
+        6. Detailed B2G Commercialization Plan &amp; Legal Compliance
+        <span class="pill pill-legal">Law 23-12 · Decree 15-247 (To Verify)</span>
+      </h2>
+      <p class="lead">Pragmatic sales motion designed around Algerian municipal procurement timelines while protecting startup cash flow via B2B.</p>
+      <div class="timeline">
+        <div class="step-card">
+          <strong>Phase 1 (M1–M3) · Focused Pilot</strong>
+          Direct pitch to Bab Ezzouar APC Mayor (P/APC) &amp; Technical Directorate. Turnkey <strong>0.6 M DZD</strong> 1-district pilot (Library + Daira) structured within consultation/purchase-order limits.
+        </div>
+        <div class="step-card">
+          <strong>Phase 2 (M4–M6) · Proof via Impact Score</strong>
+          Deliver 3D twin + Before/After Impact Score audit to the APC council to justify annual budget allocation.
+        </div>
+        <div class="step-card">
+          <strong>Phase 3 (M7–M18) · Neighbor Expansion</strong>
+          Convert Bab Ezzouar to <strong>1.2 M DZD/yr</strong> and replicate across East Algiers municipalities (Dar El Beida, Mohammadia, Bordj El Kiffan) → target <strong>4 communes (Y2)</strong>.
+        </div>
+        <div class="step-card">
+          <strong>Phase 4 (M19–M36) · Wilaya Rollout</strong>
+          Offer multi-commune Wilaya dashboards across Algeria's <strong>69 wilayas / 1,541 communes</strong> (Law 26-06) → target <strong>12 communes (Y3)</strong>.
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 14px;">
+        <div class="card">
+          <h3>Public Procurement Qualification (Service Contract)</h3>
+          <p style="font-size: 13px;">
+            Madina Twin qualifies as a <strong>digital/advisory service contract</strong> ("prestation de services") governed by <strong>Law 23-12</strong> (2023) and <strong>Presidential Decree 15-247</strong>.
+            <br /><br />
+            <span class="pill pill-legal">TO VERIFY WITH LEGAL COUNSEL</span> Exact consultation vs open-tender monetary thresholds were not verified verbatim in implementing decrees; legal counsel review is scheduled prior to signing the 0.6 M DZD pilot.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Data Protection (Law 18-07) &amp; Cash-Flow Cushion</h3>
+          <p style="font-size: 13px;">
+            <strong>Law 18-07:</strong> edge blurring of faces and license plates prior to storage + sovereign Algerian hosting for B2G deployments.<br /><br />
+            <strong>Cash-Flow Protection:</strong> Because municipal cycles can take 4–9 months, sales prioritize <strong>Business City B2B</strong> first to generate monthly recurring revenue from Month 2.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SCENARIOS = {
+      conservative: {
+        label: "Conservative (Slower B2G adoption)",
+        revenues: [1.8, 8.9, 24.4],
+        costs: [6.8, 13.5, 22.1],
+        net: [-5.0, -4.6, 2.3],
+        funding: "9.6 M DZD (~$70,000 USD)",
+        breakeven: "Late Year 3 (+2.3 M DZD)",
+        clients: "38 B2B · 6 Communes",
+        margin: "9.4%",
+      },
+      base: {
+        label: "Base Scenario (Reference)",
+        revenues: [2.9, 14.3, 39.5],
+        costs: [7.4, 16.9, 32.5],
+        net: [-4.5, -2.7, 6.9],
+        funding: "7.2 M DZD (~$52,000 USD)",
+        breakeven: "Year 3 (+6.9 M DZD)",
+        clients: "60 B2B · 12 Communes",
+        margin: "17.5%",
+      },
+      ambitious: {
+        label: "Ambitious (Fast Wilaya rollout)",
+        revenues: [4.2, 21.0, 56.8],
+        costs: [8.1, 19.8, 41.2],
+        net: [-3.9, 1.2, 15.6],
+        funding: "3.9 M DZD (~$28,400 USD)",
+        breakeven: "Year 2 (+1.2 M DZD)",
+        clients: "95 B2B · 20 Communes",
+        margin: "27.5%",
+      },
+    };
+
+    const canvas = document.getElementById("financialChart");
+    let chartInstance = null;
+
+    function updateTableAndKpis(s) {
+      document.getElementById("kpiFunding").textContent = s.funding;
+      document.getElementById("kpiBreakeven").textContent = s.breakeven;
+      document.getElementById("kpiClients").textContent = s.clients;
+      document.getElementById("kpiMargin").textContent = s.margin;
+
+      const sum = (arr) => arr.reduce((a, b) => a + b, 0).toFixed(1);
+      const rows = [
+        ["Revenue", ...s.revenues, sum(s.revenues)],
+        ["Total Costs (Payroll + Cloud/Ops)", ...s.costs, sum(s.costs)],
+        ["Net Income", ...s.net, sum(s.net)],
+      ];
+      document.getElementById("finTableBody").innerHTML = rows
+        .map(
+          (r, idx) =>
+            `<tr ${idx === 2 ? 'style="font-weight:700;background:#f8fafc"' : ""}><td>${r[0]}</td>${r
+              .slice(1)
+              .map((v) => {
+                const n = Number(v);
+                const color = idx === 2 ? (n >= 0 ? "#15803d" : "#910029") : "";
+                return `<td class="num" style="color:${color}">${n > 0 && idx === 2 ? "+" : ""}${n.toFixed(1)}</td>`;
+              })
+              .join("")}</tr>`
+        )
+        .join("");
+    }
+
+    function drawFallbackChart(s) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.parentElement.clientWidth - 32;
+      const h = 320;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { top: 34, right: 24, bottom: 40, left: 48 };
+      const cw = w - pad.left - pad.right;
+      const ch = h - pad.top - pad.bottom;
+      const minVal = -10;
+      const maxVal = 60;
+      const yFor = (v) => pad.top + ((maxVal - v) / (maxVal - minVal)) * ch;
+
+      ctx.strokeStyle = "rgba(57,63,75,0.14)";
+      ctx.fillStyle = "#5b6474";
+      ctx.font = "11px JetBrains Mono, monospace";
+      [-5, 0, 10, 20, 30, 40, 50].forEach((tick) => {
+        const y = yFor(tick);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+        ctx.fillText(tick + "M", 6, y + 4);
+      });
+
+      const years = ["Year 1", "Year 2", "Year 3"];
+      const groupW = cw / 3;
+      const zeroY = yFor(0);
+
+      years.forEach((yr, i) => {
+        const cx = pad.left + groupW * i + groupW * 0.5;
+        const barW = 28;
+        const revY = yFor(s.revenues[i]);
+        ctx.fillStyle = "#910029";
+        ctx.fillRect(cx - barW - 4, revY, barW, zeroY - revY);
+        const costY = yFor(s.costs[i]);
+        ctx.fillStyle = "#393F4B";
+        ctx.fillRect(cx + 4, costY, barW, zeroY - costY);
+
+        ctx.fillStyle = "#1f242d";
+        ctx.font = "700 12px Inter, sans-serif";
+        ctx.fillText(yr, cx - 20, h - 12);
+      });
+
+      ctx.strokeStyle = "#15803d";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      years.forEach((_, i) => {
+        const cx = pad.left + groupW * i + groupW * 0.5;
+        const ny = yFor(s.net[i]);
+        if (i === 0) ctx.moveTo(cx, ny);
+        else ctx.lineTo(cx, ny);
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = "#1f242d";
+      ctx.font = "700 12px Inter, sans-serif";
+      ctx.fillText("Revenue (Burgundy) · Costs (Charcoal) · Net Income (Green) [Offline fallback]", pad.left, 18);
+    }
+
+    function renderScenario(key) {
+      const s = SCENARIOS[key];
+      updateTableAndKpis(s);
+
+      if (typeof Chart !== "undefined") {
+        if (chartInstance) chartInstance.destroy();
+        chartInstance = new Chart(canvas, {
+          data: {
+            labels: ["Year 1", "Year 2", "Year 3"],
+            datasets: [
+              {
+                type: "bar",
+                label: "Revenue (M DZD)",
+                data: s.revenues,
+                backgroundColor: "#910029",
+                borderRadius: 6,
+              },
+              {
+                type: "bar",
+                label: "Total Costs (M DZD)",
+                data: s.costs,
+                backgroundColor: "#393F4B",
+                borderRadius: 6,
+              },
+              {
+                type: "line",
+                label: "Net Result (M DZD)",
+                data: s.net,
+                borderColor: "#15803d",
+                backgroundColor: "#15803d",
+                borderWidth: 3,
+                tension: 0.25,
+                pointRadius: 5,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "top" },
+              title: { display: true, text: `3-Year Financial Forecast — ${s.label}` },
+            },
+            scales: {
+              y: {
+                title: { display: true, text: "Million DZD (M DZD)" },
+                grid: { color: "rgba(57, 63, 75, 0.1)" },
+              },
+            },
+          },
+        });
+      } else {
+        drawFallbackChart(s);
+      }
+    }
+
+    document.querySelectorAll(".scen-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".scen-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderScenario(btn.dataset.scen);
+      });
+    });
+
+    renderScenario("base");
+  </script>
+</body>
+</html>

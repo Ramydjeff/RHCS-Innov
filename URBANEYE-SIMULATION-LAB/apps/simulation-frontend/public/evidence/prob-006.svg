@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#1e242d"/>
+  
+        <rect x="0" y="0" width="640" height="360" fill="#0f172a"/>
+        <rect x="0" y="240" width="640" height="120" fill="#1e293b"/>
+        <rect x="312" y="72" width="14" height="185" fill="#475569"/>
+        <rect x="312" y="72" width="64" height="10" rx="4" fill="#64748b"/>
+        <circle cx="368" cy="86" r="14" fill="#910029" opacity="0.9"/>
+        <line x1="355" y1="73" x2="381" y2="99" stroke="#fecdd3" stroke-width="3"/>
+        <rect x="284" y="60" width="114" height="205" rx="6" fill="#910029" fill-opacity="0.14" stroke="#fb7185" stroke-width="3" stroke-dasharray="8 5"/>
+      
+  <rect x="0" y="0" width="640" height="38" fill="rgba(15,20,27,0.88)"/>
+  <text x="14" y="24" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">PROB-006 · PHOTO-BEZ-06 · BAB EZZOUAR (1623)</text>
+  <text x="626" y="24" text-anchor="end" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">AI 97% · LOI 18-07</text>
+  <rect x="0" y="322" width="640" height="38" fill="rgba(15,20,27,0.9)"/>
+  <text x="14" y="346" fill="#7dd3fc" font-family="monospace" font-size="12">36.71917° N, 3.18795° E · Rue Médiane Cité Sud (LAMP-0009)</text>
+</svg>

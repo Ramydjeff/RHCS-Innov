@@ -1,0 +1,1070 @@
+[
+  {
+    "id": "PROB-022",
+    "type": "overflowing_bin",
+    "title": "Problème de poubelle & débordement d'ordures — Façade CFPA Ben Mahdi Lounès",
+    "position": [
+      176.5,
+      0.16,
+      164.2
+    ],
+    "dimensions": [
+      3.6,
+      1.5,
+      2.2
+    ],
+    "severity": 0.98,
+    "accessibilityWeight": 1.68,
+    "estimatedCostDzd": 1000,
+    "photoId": "PHOTO-POUBELLE-01",
+    "zone": "CFPA Ben Mahdi Lounès · Rue SEAAL (Bab Ezzouar)",
+    "roadId": "ROAD-007",
+    "relocateTo": [
+      166,
+      0.16,
+      158
+    ],
+    "fix": "Installation abri bacs fermés Netcom + évacuation urgente sacs & déchets devant la clôture CFPA",
+    "lat": 36.71852,
+    "lng": 3.190178,
+    "verificationStatus": "verified",
+    "verifiedBy": "Régie Propreté Netcom + Validation AI (Commune 1623)",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/poubelle_cfpa_terrain.jpg",
+        "caption": "Photo #1 · Débordement de sacs poubelles, cartons et déchets devant la clôture du CFPA Ben Mahdi Lounès"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.98,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71852° N, 3.19018° E",
+      "detectedCategories": [
+        "Problème de poubelle / absence de bac fermé",
+        "Amas de sacs poubelles noirs & emballages",
+        "Obstruction trottoir devant clôture CFPA",
+        "Collecte Netcom urgente requise"
+      ],
+      "summary": "Constat prioritaire #1 validé par AI : absence de conteneurs fermés entraînant une accumulation importante de sacs poubelles, cartons et déchets le long de la clôture en pierre du CFPA Ben Mahdi Lounès (Bab Ezzouar). Recommandation : implantation d'un point de collecte abrité et enlèvement immédiat.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:34"
+    }
+  },
+  {
+    "id": "PROB-001",
+    "type": "pothole",
+    "title": "Nid-de-poule profond — Avenue du 8 Mai 1945",
+    "position": [
+      132,
+      0,
+      -58
+    ],
+    "dimensions": [
+      5.5,
+      0.14,
+      4.2
+    ],
+    "severity": 0.9,
+    "accessibilityWeight": 1.35,
+    "estimatedCostDzd": 450000,
+    "photoId": "PHOTO-BEZ-01",
+    "zone": "Avenue du 8 Mai 1945 (ROAD-001)",
+    "roadId": "ROAD-001",
+    "fix": "Réfection enrobé à chaud (35 m²) + marquage",
+    "lat": 36.720523,
+    "lng": 3.189679,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-001.svg",
+        "caption": "PHOTO-BEZ-01 · Constat géolocalisé (Avenue du 8 Mai 1945 (ROAD-001))"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.97,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.72052° N, 3.18968° E",
+      "detectedCategories": [
+        "Dégradation chaussée / nid-de-poule",
+        "Risque véhicule & drainage",
+        "Voirie Bab Ezzouar"
+      ],
+      "summary": "Constat vérifié sur site (Avenue du 8 Mai 1945 (ROAD-001)) : Nid-de-poule profond — Avenue du 8 Mai 1945. Gravité évaluée à 90%, coût estimatif 450 000 DZD. Action recommandée : Réfection enrobé à chaud (35 m²) + marquage.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-002",
+    "type": "broken_sidewalk",
+    "title": "Trottoir cassé — Parvis APC & Bibliothèque",
+    "position": [
+      -62,
+      0.16,
+      -104
+    ],
+    "dimensions": [
+      10,
+      0.18,
+      3
+    ],
+    "severity": 0.85,
+    "accessibilityWeight": 1.5,
+    "estimatedCostDzd": 620000,
+    "photoId": "PHOTO-BEZ-02",
+    "zone": "Annexe APC / Bibliothèque Nord",
+    "fix": "Dalle béton PMR continue + bordures chanfreinées",
+    "lat": 36.720937,
+    "lng": 3.187505,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-002.svg",
+        "caption": "PHOTO-BEZ-02 · Constat géolocalisé (Annexe APC / Bibliothèque Nord)"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.96,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.72094° N, 3.18750° E",
+      "detectedCategories": [
+        "Rupture dalle trottoir",
+        "Obstacle accessibilité PMR",
+        "Bordure endommagée"
+      ],
+      "summary": "Constat vérifié sur site (Annexe APC / Bibliothèque Nord) : Trottoir cassé — Parvis APC & Bibliothèque. Gravité évaluée à 85%, coût estimatif 620 000 DZD. Action recommandée : Dalle béton PMR continue + bordures chanfreinées.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-003",
+    "type": "badly_placed_bin",
+    "title": "Bacs mal placés devant entrée Bibliothèque & APC",
+    "position": [
+      -84,
+      0.16,
+      -104
+    ],
+    "dimensions": [
+      3.4,
+      1.4,
+      2
+    ],
+    "severity": 0.8,
+    "accessibilityWeight": 1.4,
+    "estimatedCostDzd": 180000,
+    "photoId": "PHOTO-BEZ-03",
+    "zone": "Entrée Bibliothèque / APC",
+    "relocateTo": [
+      -98,
+      0.16,
+      -120
+    ],
+    "fix": "Déplacement à +20 m de l'entrée + abri tri sélectif",
+    "lat": 36.720937,
+    "lng": 3.187259,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-003.svg",
+        "caption": "PHOTO-BEZ-03 · Constat géolocalisé (Entrée Bibliothèque / APC)"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.96,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.72094° N, 3.18726° E",
+      "detectedCategories": [
+        "Conteneur mal implanté sur trottoir",
+        "Obstruction cheminement piéton",
+        "Point collecte non abrité"
+      ],
+      "summary": "Constat vérifié sur site (Entrée Bibliothèque / APC) : Bacs mal placés devant entrée Bibliothèque & APC. Gravité évaluée à 80%, coût estimatif 180 000 DZD. Action recommandée : Déplacement à +20 m de l'entrée + abri tri sélectif.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-004",
+    "type": "missing_green_buffer",
+    "title": "Absence de tampon vert — Rue Centrale Cité 8 Mai",
+    "position": [
+      112,
+      0.16,
+      48
+    ],
+    "dimensions": [
+      14,
+      0.22,
+      2.2
+    ],
+    "severity": 0.72,
+    "accessibilityWeight": 1.25,
+    "estimatedCostDzd": 420000,
+    "photoId": "PHOTO-BEZ-04",
+    "zone": "Rue Centrale Cité 8 Mai",
+    "fix": "Micro-îlot végétalisé + 3 arbres d'alignement",
+    "lat": 36.719567,
+    "lng": 3.189455,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-004.svg",
+        "caption": "PHOTO-BEZ-04 · Constat géolocalisé (Rue Centrale Cité 8 Mai)"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.95,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71957° N, 3.18946° E",
+      "detectedCategories": [
+        "Déficit végétation / îlot de chaleur",
+        "Absence tampon vert bordure",
+        "Exposition solaire trottoir"
+      ],
+      "summary": "Constat vérifié sur site (Rue Centrale Cité 8 Mai) : Absence de tampon vert — Rue Centrale Cité 8 Mai. Gravité évaluée à 72%, coût estimatif 420 000 DZD. Action recommandée : Micro-îlot végétalisé + 3 arbres d'alignement.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-005",
+    "type": "litter",
+    "title": "Dépôt sauvage — Esplanade SEAAL Sud-Est",
+    "position": [
+      152,
+      0.16,
+      142
+    ],
+    "dimensions": [
+      5.5,
+      0.45,
+      4
+    ],
+    "severity": 0.78,
+    "accessibilityWeight": 1.2,
+    "estimatedCostDzd": 140000,
+    "photoId": "PHOTO-BEZ-05",
+    "zone": "Esplanade SEAAL Sud-Est",
+    "relocateTo": [
+      172,
+      0.16,
+      146
+    ],
+    "fix": "Nettoyage ciblé + point de collecte optimisé",
+    "lat": 36.71872,
+    "lng": 3.189903,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-005.svg",
+        "caption": "PHOTO-BEZ-05 · Constat géolocalisé (Esplanade SEAAL Sud-Est)"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.96,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71872° N, 3.18990° E",
+      "detectedCategories": [
+        "Dépôt sauvage & encombrants",
+        "Obstruction espace public",
+        "Collecte urgente requise"
+      ],
+      "summary": "Constat vérifié sur site (Esplanade SEAAL Sud-Est) : Dépôt sauvage — Esplanade SEAAL Sud-Est. Gravité évaluée à 78%, coût estimatif 140 000 DZD. Action recommandée : Nettoyage ciblé + point de collecte optimisé.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-006",
+    "type": "broken_streetlight",
+    "title": "Candélabre hors service — Rue Médiane Cité Sud",
+    "position": [
+      -22,
+      0.16,
+      92
+    ],
+    "dimensions": [
+      1.8,
+      7.8,
+      1.8
+    ],
+    "severity": 0.88,
+    "accessibilityWeight": 1.45,
+    "estimatedCostDzd": 260000,
+    "photoId": "PHOTO-BEZ-06",
+    "zone": "Rue Médiane Cité Sud (LAMP-0009)",
+    "fix": "Remplacement driver LED solaire & câblage",
+    "lat": 36.719171,
+    "lng": 3.187953,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-006.svg",
+        "caption": "PHOTO-BEZ-06 · Constat géolocalisé (Rue Médiane Cité Sud (LAMP-0009))"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.97,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71917° N, 3.18795° E",
+      "detectedCategories": [
+        "Candélabre hors service",
+        "Défaut alimentation / LED",
+        "Zone sombre nocturne"
+      ],
+      "summary": "Constat vérifié sur site (Rue Médiane Cité Sud (LAMP-0009)) : Candélabre hors service — Rue Médiane Cité Sud. Gravité évaluée à 88%, coût estimatif 260 000 DZD. Action recommandée : Remplacement driver LED solaire & câblage.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-007",
+    "type": "pothole",
+    "title": "Chaussée fissurée — Carrefour Ouest Cité 8 Mai",
+    "position": [
+      -115,
+      0,
+      12
+    ],
+    "dimensions": [
+      5,
+      0.14,
+      4.6
+    ],
+    "severity": 0.75,
+    "accessibilityWeight": 1.3,
+    "estimatedCostDzd": 390000,
+    "photoId": "PHOTO-BEZ-07",
+    "zone": "Rue des Résidences Ouest (ROAD-009)",
+    "roadId": "ROAD-009",
+    "fix": "Scellement fissures et reprofilage local",
+    "lat": 36.719892,
+    "lng": 3.186911,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-007.svg",
+        "caption": "PHOTO-BEZ-07 · Constat géolocalisé (Rue des Résidences Ouest (ROAD-009))"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.96,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71989° N, 3.18691° E",
+      "detectedCategories": [
+        "Dégradation chaussée / nid-de-poule",
+        "Risque véhicule & drainage",
+        "Voirie Bab Ezzouar"
+      ],
+      "summary": "Constat vérifié sur site (Rue des Résidences Ouest (ROAD-009)) : Chaussée fissurée — Carrefour Ouest Cité 8 Mai. Gravité évaluée à 75%, coût estimatif 390 000 DZD. Action recommandée : Scellement fissures et reprofilage local.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-008",
+    "type": "overflowing_bin",
+    "title": "Conteneur saturé — Cité Rabia Nord-Est",
+    "position": [
+      162,
+      0.16,
+      -148
+    ],
+    "dimensions": [
+      3,
+      1.5,
+      2
+    ],
+    "severity": 0.84,
+    "accessibilityWeight": 1.35,
+    "estimatedCostDzd": 210000,
+    "photoId": "PHOTO-BEZ-08",
+    "zone": "Cour Cité Rabia Nord-Est",
+    "relocateTo": [
+      176,
+      0.16,
+      -158
+    ],
+    "fix": "Relocalisation hors passage + capteur niveau plein",
+    "lat": 36.721334,
+    "lng": 3.190016,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-008.svg",
+        "caption": "PHOTO-BEZ-08 · Constat géolocalisé (Cour Cité Rabia Nord-Est)"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.96,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.72133° N, 3.19002° E",
+      "detectedCategories": [
+        "Saturation conteneur propreté",
+        "Débordement déchets au sol",
+        "Risque salubrité"
+      ],
+      "summary": "Constat vérifié sur site (Cour Cité Rabia Nord-Est) : Conteneur saturé — Cité Rabia Nord-Est. Gravité évaluée à 84%, coût estimatif 210 000 DZD. Action recommandée : Relocalisation hors passage + capteur niveau plein.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-009",
+    "type": "missing_school_crosswalk",
+    "title": "Passage piéton absent — Groupe Scolaire 8 Mai",
+    "position": [
+      36,
+      0.08,
+      55
+    ],
+    "dimensions": [
+      12,
+      0.12,
+      12
+    ],
+    "severity": 0.95,
+    "accessibilityWeight": 1.65,
+    "estimatedCostDzd": 290000,
+    "photoId": "PHOTO-BEZ-09",
+    "zone": "Groupe Scolaire 8 Mai (ROAD-004)",
+    "roadId": "ROAD-004",
+    "fix": "Passage piéton zébré + zone 30 + ralentisseur normé",
+    "lat": 36.719504,
+    "lng": 3.188603,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-009.svg",
+        "caption": "PHOTO-BEZ-09 · Constat géolocalisé (Groupe Scolaire 8 Mai (ROAD-004))"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.97,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71950° N, 3.18860° E",
+      "detectedCategories": [
+        "Absence passage piéton zébré",
+        "Zone scolaire sans ralentisseur",
+        "Risque sécurité élèves"
+      ],
+      "summary": "Constat vérifié sur site (Groupe Scolaire 8 Mai (ROAD-004)) : Passage piéton absent — Groupe Scolaire 8 Mai. Gravité évaluée à 95%, coût estimatif 290 000 DZD. Action recommandée : Passage piéton zébré + zone 30 + ralentisseur normé.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-010",
+    "type": "chaotic_speedbumps",
+    "title": "Dos-d'âne aléatoires — Rue Centrale Cité 8 Mai",
+    "position": [
+      86,
+      0.08,
+      55
+    ],
+    "dimensions": [
+      18,
+      0.45,
+      14
+    ],
+    "severity": 0.82,
+    "accessibilityWeight": 1.25,
+    "estimatedCostDzd": 340000,
+    "photoId": "PHOTO-BEZ-10",
+    "zone": "Rue Centrale Cité 8 Mai (ROAD-004)",
+    "roadId": "ROAD-004",
+    "fix": "Suppression dos-d'âne anarchiques + 1 ralentisseur normé",
+    "lat": 36.719504,
+    "lng": 3.189164,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-010.svg",
+        "caption": "PHOTO-BEZ-10 · Constat géolocalisé (Rue Centrale Cité 8 Mai (ROAD-004))"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.96,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71950° N, 3.18916° E",
+      "detectedCategories": [
+        "Dos-d-âne multiples non normés",
+        "Profil chaussée irrégulier",
+        "Reprise géométrique requise"
+      ],
+      "summary": "Constat vérifié sur site (Rue Centrale Cité 8 Mai (ROAD-004)) : Dos-d'âne aléatoires — Rue Centrale Cité 8 Mai. Gravité évaluée à 82%, coût estimatif 340 000 DZD. Action recommandée : Suppression dos-d'âne anarchiques + 1 ralentisseur normé.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-011",
+    "type": "missing_school_crosswalk",
+    "title": "Sortie CEM Bab Ezzouar sans passage zébré",
+    "position": [
+      68,
+      0.08,
+      55
+    ],
+    "dimensions": [
+      12,
+      0.12,
+      12
+    ],
+    "severity": 0.92,
+    "accessibilityWeight": 1.6,
+    "estimatedCostDzd": 280000,
+    "photoId": "PHOTO-BEZ-11",
+    "zone": "CEM Bab Ezzouar (ROAD-004)",
+    "roadId": "ROAD-004",
+    "fix": "Marquage zébré haute visibilité + panneau scolaire",
+    "lat": 36.719504,
+    "lng": 3.188962,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-011.svg",
+        "caption": "PHOTO-BEZ-11 · Constat géolocalisé (CEM Bab Ezzouar (ROAD-004))"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.97,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71950° N, 3.18896° E",
+      "detectedCategories": [
+        "Absence passage piéton zébré",
+        "Zone scolaire sans ralentisseur",
+        "Risque sécurité élèves"
+      ],
+      "summary": "Constat vérifié sur site (CEM Bab Ezzouar (ROAD-004)) : Sortie CEM Bab Ezzouar sans passage zébré. Gravité évaluée à 92%, coût estimatif 280 000 DZD. Action recommandée : Marquage zébré haute visibilité + panneau scolaire.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-012",
+    "type": "chaotic_speedbumps",
+    "title": "Dos-d'âne non normés — Rue Nord des Résidences",
+    "position": [
+      -62,
+      0.08,
+      -95
+    ],
+    "dimensions": [
+      14,
+      0.45,
+      12
+    ],
+    "severity": 0.79,
+    "accessibilityWeight": 1.2,
+    "estimatedCostDzd": 310000,
+    "photoId": "PHOTO-BEZ-12",
+    "zone": "Rue Nord des Résidences (ROAD-005)",
+    "roadId": "ROAD-005",
+    "fix": "Retrait bosses irrégulières + 1 ralentisseur peint",
+    "lat": 36.720856,
+    "lng": 3.187505,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-012.svg",
+        "caption": "PHOTO-BEZ-12 · Constat géolocalisé (Rue Nord des Résidences (ROAD-005))"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.96,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.72086° N, 3.18750° E",
+      "detectedCategories": [
+        "Dos-d-âne multiples non normés",
+        "Profil chaussée irrégulier",
+        "Reprise géométrique requise"
+      ],
+      "summary": "Constat vérifié sur site (Rue Nord des Résidences (ROAD-005)) : Dos-d'âne non normés — Rue Nord des Résidences. Gravité évaluée à 79%, coût estimatif 310 000 DZD. Action recommandée : Retrait bosses irrégulières + 1 ralentisseur peint.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-013",
+    "type": "pothole",
+    "title": "Affaissement regard & route — Rue Médiane Cité",
+    "position": [
+      -15,
+      0,
+      -24
+    ],
+    "dimensions": [
+      5.2,
+      0.14,
+      4.4
+    ],
+    "severity": 0.86,
+    "accessibilityWeight": 1.35,
+    "estimatedCostDzd": 410000,
+    "photoId": "PHOTO-BEZ-13",
+    "zone": "Rue Médiane / Château d'Eau (ROAD-006)",
+    "roadId": "ROAD-006",
+    "fix": "Mise à niveau tampon + reprise enrobé",
+    "lat": 36.720216,
+    "lng": 3.188032,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-013.svg",
+        "caption": "PHOTO-BEZ-13 · Constat géolocalisé (Rue Médiane / Château d'Eau (ROAD-006))"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.97,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.72022° N, 3.18803° E",
+      "detectedCategories": [
+        "Dégradation chaussée / nid-de-poule",
+        "Risque véhicule & drainage",
+        "Voirie Bab Ezzouar"
+      ],
+      "summary": "Constat vérifié sur site (Rue Médiane / Château d'Eau (ROAD-006)) : Affaissement regard & route — Rue Médiane Cité. Gravité évaluée à 86%, coût estimatif 410 000 DZD. Action recommandée : Mise à niveau tampon + reprise enrobé.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-014",
+    "type": "broken_sidewalk",
+    "title": "Rampe PMR absente — Station Tramway Nord-Ouest",
+    "position": [
+      -182,
+      0.16,
+      -98
+    ],
+    "dimensions": [
+      9,
+      0.18,
+      2.8
+    ],
+    "severity": 0.89,
+    "accessibilityWeight": 1.55,
+    "estimatedCostDzd": 480000,
+    "photoId": "PHOTO-BEZ-14",
+    "zone": "Station Tramway Nord-Ouest",
+    "fix": "Décaissement bordure + rampe PMR antidérapante",
+    "lat": 36.720883,
+    "lng": 3.18616,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-014.svg",
+        "caption": "PHOTO-BEZ-14 · Constat géolocalisé (Station Tramway Nord-Ouest)"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.97,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.72088° N, 3.18616° E",
+      "detectedCategories": [
+        "Rupture dalle trottoir",
+        "Obstacle accessibilité PMR",
+        "Bordure endommagée"
+      ],
+      "summary": "Constat vérifié sur site (Station Tramway Nord-Ouest) : Rampe PMR absente — Station Tramway Nord-Ouest. Gravité évaluée à 89%, coût estimatif 480 000 DZD. Action recommandée : Décaissement bordure + rampe PMR antidérapante.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-015",
+    "type": "badly_placed_bin",
+    "title": "Bacs collés à l'accès Campus USTHB",
+    "position": [
+      -168,
+      0.16,
+      136
+    ],
+    "dimensions": [
+      3.2,
+      1.4,
+      2
+    ],
+    "severity": 0.77,
+    "accessibilityWeight": 1.35,
+    "estimatedCostDzd": 160000,
+    "photoId": "PHOTO-BEZ-15",
+    "zone": "Portail Campus USTHB",
+    "relocateTo": [
+      -158,
+      0.16,
+      148
+    ],
+    "fix": "Déplacement hors zone d'attente (+14 m)",
+    "lat": 36.718774,
+    "lng": 3.186317,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-015.svg",
+        "caption": "PHOTO-BEZ-15 · Constat géolocalisé (Portail Campus USTHB)"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.96,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71877° N, 3.18632° E",
+      "detectedCategories": [
+        "Conteneur mal implanté sur trottoir",
+        "Obstruction cheminement piéton",
+        "Point collecte non abrité"
+      ],
+      "summary": "Constat vérifié sur site (Portail Campus USTHB) : Bacs collés à l'accès Campus USTHB. Gravité évaluée à 77%, coût estimatif 160 000 DZD. Action recommandée : Déplacement hors zone d'attente (+14 m).",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-016",
+    "type": "broken_streetlight",
+    "title": "Zone sombre — Carrefour Central Cité 8 Mai",
+    "position": [
+      -23,
+      0.16,
+      47
+    ],
+    "dimensions": [
+      1.8,
+      7.8,
+      1.8
+    ],
+    "severity": 0.84,
+    "accessibilityWeight": 1.4,
+    "estimatedCostDzd": 240000,
+    "photoId": "PHOTO-BEZ-16",
+    "zone": "Carrefour Central (LAMP-0018)",
+    "fix": "Mât LED basse consommation + détecteur crépusculaire",
+    "lat": 36.719576,
+    "lng": 3.187942,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-016.svg",
+        "caption": "PHOTO-BEZ-16 · Constat géolocalisé (Carrefour Central (LAMP-0018))"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.96,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71958° N, 3.18794° E",
+      "detectedCategories": [
+        "Candélabre hors service",
+        "Défaut alimentation / LED",
+        "Zone sombre nocturne"
+      ],
+      "summary": "Constat vérifié sur site (Carrefour Central (LAMP-0018)) : Zone sombre — Carrefour Central Cité 8 Mai. Gravité évaluée à 84%, coût estimatif 240 000 DZD. Action recommandée : Mât LED basse consommation + détecteur crépusculaire.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-017",
+    "type": "litter",
+    "title": "Gravats sur trottoir — Rue SEAAL & Stade",
+    "position": [
+      94,
+      0.16,
+      148
+    ],
+    "dimensions": [
+      5,
+      0.45,
+      3.6
+    ],
+    "severity": 0.74,
+    "accessibilityWeight": 1.3,
+    "estimatedCostDzd": 150000,
+    "photoId": "PHOTO-BEZ-17",
+    "zone": "Accès Stade de Proximité",
+    "relocateTo": [
+      108,
+      0.16,
+      148
+    ],
+    "fix": "Enlèvement gravats + benne chantier temporaire",
+    "lat": 36.718666,
+    "lng": 3.189253,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-017.svg",
+        "caption": "PHOTO-BEZ-17 · Constat géolocalisé (Accès Stade de Proximité)"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.95,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71867° N, 3.18925° E",
+      "detectedCategories": [
+        "Dépôt sauvage & encombrants",
+        "Obstruction espace public",
+        "Collecte urgente requise"
+      ],
+      "summary": "Constat vérifié sur site (Accès Stade de Proximité) : Gravats sur trottoir — Rue SEAAL & Stade. Gravité évaluée à 74%, coût estimatif 150 000 DZD. Action recommandée : Enlèvement gravats + benne chantier temporaire.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-018",
+    "type": "overflowing_bin",
+    "title": "Point tri saturé — Avenue du 8 Mai Est",
+    "position": [
+      132,
+      0.16,
+      -45
+    ],
+    "dimensions": [
+      3.2,
+      1.5,
+      2
+    ],
+    "severity": 0.81,
+    "accessibilityWeight": 1.25,
+    "estimatedCostDzd": 195000,
+    "photoId": "PHOTO-BEZ-18",
+    "zone": "Avenue du 8 Mai 1945 (BIN-0013)",
+    "relocateTo": [
+      144,
+      0.16,
+      -32
+    ],
+    "fix": "Doublement capacité tri + alerte taux de remplissage",
+    "lat": 36.720406,
+    "lng": 3.189679,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-018.svg",
+        "caption": "PHOTO-BEZ-18 · Constat géolocalisé (Avenue du 8 Mai 1945 (BIN-0013))"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.96,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.72041° N, 3.18968° E",
+      "detectedCategories": [
+        "Saturation conteneur propreté",
+        "Débordement déchets au sol",
+        "Risque salubrité"
+      ],
+      "summary": "Constat vérifié sur site (Avenue du 8 Mai 1945 (BIN-0013)) : Point tri saturé — Avenue du 8 Mai Est. Gravité évaluée à 81%, coût estimatif 195 000 DZD. Action recommandée : Doublement capacité tri + alerte taux de remplissage.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-019",
+    "type": "missing_green_buffer",
+    "title": "Trottoir minéral sans ombre — Cité 8 Mai Sud",
+    "position": [
+      -64,
+      0.16,
+      66
+    ],
+    "dimensions": [
+      12,
+      0.22,
+      2.4
+    ],
+    "severity": 0.69,
+    "accessibilityWeight": 1.2,
+    "estimatedCostDzd": 380000,
+    "photoId": "PHOTO-BEZ-19",
+    "zone": "Cité 8 Mai Sud",
+    "fix": "Fosses d'arbres drainantes + banc ombragé",
+    "lat": 36.719405,
+    "lng": 3.187483,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-019.svg",
+        "caption": "PHOTO-BEZ-19 · Constat géolocalisé (Cité 8 Mai Sud)"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.95,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71941° N, 3.18748° E",
+      "detectedCategories": [
+        "Déficit végétation / îlot de chaleur",
+        "Absence tampon vert bordure",
+        "Exposition solaire trottoir"
+      ],
+      "summary": "Constat vérifié sur site (Cité 8 Mai Sud) : Trottoir minéral sans ombre — Cité 8 Mai Sud. Gravité évaluée à 69%, coût estimatif 380 000 DZD. Action recommandée : Fosses d'arbres drainantes + banc ombragé.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-020",
+    "type": "pothole",
+    "title": "Crevasse chaussée devant SEAAL Bab Ezzouar",
+    "position": [
+      224,
+      0,
+      155
+    ],
+    "dimensions": [
+      5,
+      0.14,
+      4.2
+    ],
+    "severity": 0.91,
+    "accessibilityWeight": 1.45,
+    "estimatedCostDzd": 430000,
+    "photoId": "PHOTO-BEZ-20",
+    "zone": "Entrée SEAAL (ROAD-007)",
+    "roadId": "ROAD-007",
+    "fix": "Réfection urgente voirie accès SEAAL",
+    "lat": 36.718603,
+    "lng": 3.19071,
+    "verificationStatus": "verified",
+    "verifiedBy": "Relevé Terrain Certifié · APC Bab Ezzouar",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photo terrain géolocalisée + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/prob-020.svg",
+        "caption": "PHOTO-BEZ-20 · Constat géolocalisé (Entrée SEAAL (ROAD-007))"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.97,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71860° N, 3.19071° E",
+      "detectedCategories": [
+        "Dégradation chaussée / nid-de-poule",
+        "Risque véhicule & drainage",
+        "Voirie Bab Ezzouar"
+      ],
+      "summary": "Constat vérifié sur site (Entrée SEAAL (ROAD-007)) : Crevasse chaussée devant SEAAL Bab Ezzouar. Gravité évaluée à 91%, coût estimatif 430 000 DZD. Action recommandée : Réfection urgente voirie accès SEAAL.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:30"
+    }
+  },
+  {
+    "id": "PROB-021",
+    "type": "litter",
+    "title": "Dépôt sauvage, menuiserie & sacs de gravats — CFPA Ben Mahdi Lounès",
+    "position": [
+      181.69,
+      0.16,
+      170.6
+    ],
+    "dimensions": [
+      7.5,
+      0.65,
+      4.2
+    ],
+    "severity": 0.93,
+    "accessibilityWeight": 1.55,
+    "estimatedCostDzd": 245000,
+    "photoId": "CFPA-BEZ-21",
+    "zone": "CFPA Ben Mahdi Lounès · Bab Ezzouar",
+    "roadId": "ROAD-007",
+    "relocateTo": [
+      168,
+      0.16,
+      162
+    ],
+    "fix": "Évacuation urgente déchets & gravats (benne Netcom), dégagement clôture & abords cabine technique, pose bacs fermés",
+    "lat": 36.71846262877101,
+    "lng": 3.1902362190940736,
+    "verificationStatus": "verified",
+    "verifiedBy": "Validation AI + Relevé Terrain Certifié (Commune 1623)",
+    "verifiedAt": "05/12/2026",
+    "sourceType": "Photos terrain géolocalisées + Vérification AI",
+    "evidencePhotos": [
+      {
+        "url": "/evidence/cfpa_facade_dechets.jpg",
+        "caption": "Photo 1 · Ordures, châssis vitrés et encombrants le long de la clôture du CFPA Ben Mahdi Lounès"
+      },
+      {
+        "url": "/evidence/cfpa_transformateur_gravats.jpg",
+        "caption": "Photo 2 · Sacs de gravats (25 kg) et débris entassés contre les cabines techniques noires"
+      }
+    ],
+    "aiReport": {
+      "validated": true,
+      "confidence": 0.97,
+      "perimeterCheck": "VALIDÉ PAR AI · Commune de Bab Ezzouar (1623) · 36.71846° N, 3.19024° E",
+      "detectedCategories": [
+        "Déchets ménagers & sacs plastiques",
+        "Châssis vitrés / menuiserie & polystyrène",
+        "Sacs de gravats 25 kg contre poste technique",
+        "Obstruction trottoir & périmètre CFPA"
+      ],
+      "summary": "Constat terrain multi-vues validé par AI et géofence Bab Ezzouar : dépôt linéaire d'ordures, châssis vitrés et déchets végétaux devant la façade vitrée en rotonde du CFPA Ben Mahdi Lounès (Photo 1), doublé d'un amas de sacs de gravats contre les locaux techniques noirs adjacents (Photo 2). Risque sanitaire, incendie et entrave piétonne.",
+      "model": "UrbanEye AI Verifier + Geofence Bab Ezzouar 1623",
+      "validatedAt": "05/12/2026 · 19:24"
+    }
+  }
+]

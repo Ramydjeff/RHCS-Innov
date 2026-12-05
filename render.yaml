@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: visionurbain-frontend
+    runtime: static
+    buildCommand: cd URBANEYE-SIMULATION-LAB/apps/simulation-frontend && npm ci && npm run build
+    staticPublishPath: URBANEYE-SIMULATION-LAB/apps/simulation-frontend/dist
+    pullRequestPreviewsEnabled: true
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+# Note: URBANEYE-SIMULATION-LAB/backend/ currently contains only placeholder READMEs.
+# Once FastAPI code is added in URBANEYE-SIMULATION-LAB/backend/simulation-api,
+# a Python web service (`runtime: python`) can be added here.

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#1e242d"/>
+  
+        <rect x="0" y="175" width="640" height="185" fill="#272c36"/>
+        <rect x="0" y="120" width="640" height="58" fill="#94a3b8"/>
+        <rect x="150" y="34" width="340" height="86" fill="#e7decb" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="280" y="70" width="80" height="50" fill="#334155"/>
+        <rect x="210" y="182" width="220" height="128" fill="#7f1d1d" fill-opacity="0.45" stroke="#fb7185" stroke-width="3" stroke-dasharray="8 5"/>
+        <text x="320" y="252" text-anchor="middle" fill="#fecdd3" font-family="monospace" font-size="16" font-weight="bold">AUCUN MARQUAGE ZÉBRÉ</text>
+      
+  <rect x="0" y="0" width="640" height="38" fill="rgba(15,20,27,0.88)"/>
+  <text x="14" y="24" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">PROB-009 · PHOTO-BEZ-09 · BAB EZZOUAR (1623)</text>
+  <text x="626" y="24" text-anchor="end" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">AI 97% · LOI 18-07</text>
+  <rect x="0" y="322" width="640" height="38" fill="rgba(15,20,27,0.9)"/>
+  <text x="14" y="346" fill="#7dd3fc" font-family="monospace" font-size="12">36.71950° N, 3.18860° E · Groupe Scolaire 8 Mai (ROAD-004)</text>
+</svg>

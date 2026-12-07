@@ -110,6 +110,7 @@ export function CompareOverlay({
   const draggingRef = useRef(false);
 
   const uiLang = useUrbanStore((state) => state.uiLang);
+  const activeMiniProjectId = useUrbanStore((state) => state.activeMiniProjectId);
   const sceneCompareMode = useUrbanStore((state) => state.sceneCompareMode);
   const splitRatio = useUrbanStore((state) => state.splitRatio);
   const setSplitRatio = useUrbanStore((state) => state.setSplitRatio);
@@ -196,11 +197,13 @@ export function CompareOverlay({
           className="split-divider"
           style={{ left: `${splitRatio * 100}%` }}
         >
-          <span className="split-badge-left">{strings.reality}</span>
+          <span className="split-badge-left">
+            {activeMiniProjectId ? "SANS L'IDÉE" : strings.reality}
+          </span>
           <button
             type="button"
             className="split-handle"
-            aria-label="Glisser pour comparer Réalité et Optimisé"
+            aria-label="Glisser pour comparer Sans l'idée et Avec Madina Twin"
             onPointerDown={(e) => {
               e.stopPropagation();
               draggingRef.current = true;
@@ -208,7 +211,9 @@ export function CompareOverlay({
           >
             <GripVertical size={14} />
           </button>
-          <span className="split-badge-right">{strings.optimized}</span>
+          <span className="split-badge-right">
+            {activeMiniProjectId ? "AVEC MADINA TWIN" : strings.optimized}
+          </span>
         </div>
       )}
 

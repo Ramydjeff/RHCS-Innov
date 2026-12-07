@@ -1,8 +1,38 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { DetectionBoundingBox } from "../../assets/DetectionBoundingBox";
 import type { AssetStatus, BuildingStyle } from "../../assets/asset.types";
 import { buildings } from "../data/buildings";
+import {
+  UsthbAuditoriumMesh,
+  UsthbCircularDrumMesh,
+  UsthbEsplanadeMesh,
+  UsthbFacultyWingMesh,
+  UsthbLibraryMesh,
+  UsthbPatioComplexMesh,
+  UsthbRectoratMesh,
+  UsthbSerpentBridgeMesh,
+  UsthbSportsHallMesh,
+  UsthbStadiumMesh,
+  UsthbTeachingBarMesh,
+  UsthbWaterTowerMesh,
+  type UsthbMeshProps,
+} from "../prefabs/Usthb3DCampus";
 import { useUrbanStore } from "../../store/useUrbanStore";
+
+const USTHB_SHAPE_RENDERERS: Record<string, (props: UsthbMeshProps) => ReactNode> = {
+  usthb_esplanade: (p) => <UsthbEsplanadeMesh {...p} />,
+  usthb_auditorium: (p) => <UsthbAuditoriumMesh {...p} />,
+  usthb_library: (p) => <UsthbLibraryMesh {...p} />,
+  usthb_serpent: (p) => <UsthbSerpentBridgeMesh {...p} />,
+  usthb_rectorat: (p) => <UsthbRectoratMesh {...p} />,
+  usthb_teaching_bar: (p) => <UsthbTeachingBarMesh {...p} />,
+  usthb_patio: (p) => <UsthbPatioComplexMesh {...p} />,
+  usthb_faculty: (p) => <UsthbFacultyWingMesh {...p} />,
+  usthb_circular: (p) => <UsthbCircularDrumMesh {...p} />,
+  usthb_water_tower: (p) => <UsthbWaterTowerMesh {...p} />,
+  usthb_stadium: (p) => <UsthbStadiumMesh {...p} />,
+  usthb_sports_hall: (p) => <UsthbSportsHallMesh {...p} />,
+};
 
 function BuildingMesh({
   id,
@@ -14,6 +44,8 @@ function BuildingMesh({
   isBlueprint,
   emissive,
   emissiveIntensity,
+  shape,
+  usthbVariant,
 }: {
   id: string;
   w: number;
@@ -24,7 +56,21 @@ function BuildingMesh({
   isBlueprint: boolean;
   emissive: string;
   emissiveIntensity: number;
+  shape?: string;
+  usthbVariant?: string;
 }) {
+  if (shape && USTHB_SHAPE_RENDERERS[shape]) {
+    return USTHB_SHAPE_RENDERERS[shape]({
+      w,
+      h,
+      d,
+      status,
+      isBlueprint,
+      emissive,
+      emissiveIntensity,
+      usthbVariant,
+    });
+  }
   const bodyTint =
     status === "critical"
       ? "#dfd0d5"
@@ -529,6 +575,10 @@ export default function BuildingLayer({
         const isSelected = selectedAssetId === b.id;
         const isHovered = hoveredId === b.id;
         const [w, h, d] = b.dimensions;
+        const shape = typeof b.metadata?.shape === "string" ? b.metadata.shape : undefined;
+        const usthbVariant =
+          typeof b.metadata?.usthbWing === "string" ? b.metadata.usthbWing : undefined;
+        const isUsthbCustom = Boolean(shape && USTHB_SHAPE_RENDERERS[shape]);
         const showBox =
           isSelected || (showTelemetryTags && liveStatus !== "operational");
         const boxColor =
@@ -558,22 +608,24 @@ export default function BuildingLayer({
             }}
           >
             {/* Georeferenced cadastral footprint apron (emprise au sol) */}
-            <mesh position={[0, 0.04, 0]} receiveShadow>
-              <boxGeometry args={[w + 1.1, 0.08, d + 1.1]} />
-              <meshStandardMaterial
-                color={
-                  isSelected
-                    ? "#910029"
-                    : isHovered
-                      ? "#38bdf8"
-                      : hasFloors
-                        ? "#2b3340"
-                        : "#78350f"
-                }
-                roughness={0.85}
-                wireframe={isBlueprint}
-              />
-            </mesh>
+            {!isUsthbCustom && (
+              <mesh position={[0, 0.04, 0]} receiveShadow>
+                <boxGeometry args={[w + 1.1, 0.08, d + 1.1]} />
+                <meshStandardMaterial
+                  color={
+                    isSelected
+                      ? "#910029"
+                      : isHovered
+                        ? "#38bdf8"
+                        : hasFloors
+                          ? "#2b3340"
+                          : "#78350f"
+                  }
+                  roughness={0.85}
+                  wireframe={isBlueprint}
+                />
+              </mesh>
+            )}
             <BuildingMesh
               id={b.id}
               w={w}
@@ -586,6 +638,8 @@ export default function BuildingLayer({
                 isSelected ? "#910029" : isHovered ? "#4e5768" : "#000000"
               }
               emissiveIntensity={isSelected ? 0.28 : isHovered ? 0.14 : 0}
+              shape={shape}
+              usthbVariant={usthbVariant}
             />
             {showBox && (
               <DetectionBoundingBox

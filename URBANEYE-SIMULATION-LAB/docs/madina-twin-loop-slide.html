@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madina Twin: Mobile-to-3D Loop — Canva &amp; PowerPoint Slide (16:9)</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    #slideCanvas {
+      width: 1920px;
+      height: 1080px;
+      background-color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Tactile 3D PowerPoint Card Lift with Clean Bottom Bevel Edge */
+    .ppt-card-3d {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1.5px solid #E2E8F0;
+      border-radius: 18px;
+      box-shadow:
+        0 6px 0 0 #CBD5E1,
+        0 20px 38px -10px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .ppt-card-3d:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 9px 0 0 #CBD5E1,
+        0 26px 46px -10px rgba(15, 23, 42, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .ppt-stage-3d {
+      background: linear-gradient(180deg, #FAFCFF 0%, #F4F7FB 100%);
+      border: 1.5px solid #E2E8F0;
+      border-radius: 22px;
+      box-shadow:
+        0 7px 0 0 #E2E8F0,
+        0 22px 45px -12px rgba(15, 23, 42, 0.08),
+        inset 0 2px 0 #FFFFFF;
+    }
+
+    .icon-badge-3d {
+      border-radius: 14px;
+      box-shadow:
+        0 5px 0 0 rgba(15, 23, 42, 0.22),
+        0 10px 18px -4px rgba(15, 23, 42, 0.18),
+        inset 0 2px 2px rgba(255, 255, 255, 0.45);
+    }
+
+    @media screen {
+      body:not(.is-clean) #slideOuter {
+        padding: 24px;
+        display: flex;
+        justify-content: center;
+      }
+      body:not(.is-clean) #slideCanvas {
+        width: 100%;
+        max-width: 1360px;
+        height: auto;
+        min-height: 765px;
+        border-radius: 16px;
+        border: 1px solid #CBD5E1;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+      }
+    }
+
+    body.is-clean {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #FFFFFF !important;
+      overflow: hidden !important;
+    }
+    body.is-clean .no-print { display: none !important; }
+    body.is-clean #slideOuter { padding: 0 !important; margin: 0 !important; }
+    body.is-clean #slideCanvas {
+      width: 1920px !important;
+      height: 1080px !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Standalone 3D Visual Diagram Export (#diagram) */
+    body.is-diagram .no-diag { display: none !important; }
+    body.is-diagram #slideOuter {
+      padding: 16px !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      box-sizing: border-box !important;
+    }
+    body.is-diagram #slideCanvas {
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      background: #FFFFFF !important;
+    }
+    body.is-diagram #heroDiagramCard {
+      height: 100% !important;
+      margin: 0 !important;
+      border-radius: 20px !important;
+    }
+
+    [contenteditable="true"] {
+      outline: 2px dashed #0284C7;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- TOP INTERACTIVE BAR (hidden on clean PNG export) -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
+        <span class="inline-block w-3 h-3 rounded-full bg-rose-600"></span>
+        <span>Madina Twin · PowerPoint / Canva 16:9 Slide</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggleEditBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer">
+          Edit Text
+        </button>
+        <button id="printBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 16:9 SLIDE CANVAS (1920 × 1080 — NATIVE CANVA / POWERPOINT DECK MATCH) -->
+  <main id="slideOuter">
+    <section id="slideCanvas" class="px-16 py-11 flex flex-col justify-between">
+
+      <!-- SUBTLE CANVA-STYLE GEOMETRIC ACCENT SHAPES AT CORNERS -->
+      <svg class="no-diag pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1920 1080" fill="none" aria-hidden="true">
+        <!-- Soft corner geometric accents placed clear of header orbs & footer text -->
+        <circle cx="1900" cy="28" r="76" fill="#10B981" fill-opacity="0.14" />
+        <circle cx="1898" cy="195" r="20" fill="#0EA5E9" fill-opacity="0.22" />
+        <circle cx="30" cy="1032" r="46" fill="#0EA5E9" fill-opacity="0.14" />
+        <circle cx="92" cy="1056" r="14" fill="#E11D48" fill-opacity="0.22" />
+        <path d="M 1835 1080 Q 1872 1032 1925 1020" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="7 7" stroke-opacity="0.45" />
+      </svg>
+
+      <!-- HEADER -->
+      <header class="no-diag relative z-10 flex items-start justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-3.5">
+            <h1 class="editable-field font-display text-[48px] font-extrabold tracking-tight text-slate-900 leading-none">
+              Madina Twin: Mobile-to-3D Loop
+            </h1>
+          </div>
+          <!-- Gradient underline matching user's Canva/PPT style -->
+          <div class="mt-3.5 flex items-center gap-4">
+            <div class="h-[6px] w-44 rounded-full" style="background: linear-gradient(90deg, #E11D48 0%, #6366F1 50%, #0EA5E9 100%);"></div>
+            <span class="editable-field font-sans text-[16px] font-medium text-slate-500">
+              Real-Time Citizen-to-City Synchronization · Zero Heavy Hardware
+            </span>
+          </div>
+        </div>
+
+        <!-- Top-Right 3D Orbs matching user's screenshot -->
+        <div class="flex items-center gap-3 pt-1">
+          <span class="w-6 h-6 rounded-full shadow-md" style="background: radial-gradient(circle at 32% 30%, #A78BFA, #6D28D9);"></span>
+          <span class="w-6 h-6 rounded-full shadow-md -mt-3" style="background: radial-gradient(circle at 32% 30%, #34D399, #059669);"></span>
+          <span class="w-6 h-6 rounded-full shadow-md mt-2" style="background: radial-gradient(circle at 32% 30%, #38BDF8, #0284C7);"></span>
+        </div>
+      </header>
+
+      <!-- CENTRAL HERO 3D LOOP DIAGRAM (SOFT ELEVATED CANVA-COMPATIBLE STAGE) -->
+      <div id="heroDiagramCard" class="ppt-stage-3d relative z-10 w-full h-[540px] my-4 flex items-center justify-center overflow-hidden">
+        <svg id="loopSvg3D" viewBox="0 0 1660 500" class="w-full h-full" role="img" aria-label="Madina Twin Glossy 3D Mobile-to-3D Loop Diagram">
+          <defs>
+            <!-- Glossy 3D Studio Lighting Gradients & Filters -->
+            <filter id="softCast" x="-30%" y="-30%" width="160%" height="180%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="9" />
+              <feOffset dx="0" dy="14" result="offsetblur" />
+              <feComponentTransfer><feFuncA type="linear" slope="0.16" /></feComponentTransfer>
+              <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+
+            <filter id="floorShadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="12" />
+            </filter>
+
+            <!-- Cyan / Blue Glossy 3D Gradients -->
+            <linearGradient id="gBlueTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#0284C7" />
+            </linearGradient>
+            <linearGradient id="gBlueLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284C7" />
+              <stop offset="100%" stop-color="#0369A1" />
+            </linearGradient>
+            <linearGradient id="gBlueRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0369A1" />
+              <stop offset="100%" stop-color="#0C4A6E" />
+            </linearGradient>
+
+            <!-- Crimson / Coral Metallic 3D Gradients (matching Slide 1 3D M Logo!) -->
+            <linearGradient id="gRedTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FB7185" />
+              <stop offset="55%" stop-color="#E11D48" />
+              <stop offset="100%" stop-color="#9F1239" />
+            </linearGradient>
+            <linearGradient id="gRedLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E11D48" />
+              <stop offset="100%" stop-color="#881337" />
+            </linearGradient>
+            <linearGradient id="gRedRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9F1239" />
+              <stop offset="100%" stop-color="#4C0519" />
+            </linearGradient>
+
+            <!-- Violet / AI Prism 3D Gradients -->
+            <linearGradient id="gVioletTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C4B5FD" />
+              <stop offset="100%" stop-color="#7C3AED" />
+            </linearGradient>
+            <linearGradient id="gVioletLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7C3AED" />
+              <stop offset="100%" stop-color="#5B21B6" />
+            </linearGradient>
+            <linearGradient id="gVioletRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5B21B6" />
+              <stop offset="100%" stop-color="#3B0764" />
+            </linearGradient>
+
+            <!-- Emerald Green 3D Gradients -->
+            <linearGradient id="gGreenTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#34D399" />
+              <stop offset="100%" stop-color="#10B981" />
+            </linearGradient>
+            <linearGradient id="gGreenLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10B981" />
+              <stop offset="100%" stop-color="#047857" />
+            </linearGradient>
+            <linearGradient id="gGreenRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#047857" />
+              <stop offset="100%" stop-color="#064E3B" />
+            </linearGradient>
+
+            <!-- Clean Matte White / Ceramic Architectural Building 3D Gradients -->
+            <linearGradient id="gWhiteTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#F1F5F9" />
+            </linearGradient>
+            <linearGradient id="gWhiteLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E2E8F0" />
+              <stop offset="100%" stop-color="#CBD5E1" />
+            </linearGradient>
+            <linearGradient id="gWhiteRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#CBD5E1" />
+              <stop offset="100%" stop-color="#94A3B8" />
+            </linearGradient>
+
+            <!-- Pedestal Ivory Platform -->
+            <linearGradient id="gPedTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#EEF2F7" />
+            </linearGradient>
+            <linearGradient id="gPedLeft" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#E2E8F0" />
+              <stop offset="100%" stop-color="#CBD5E1" />
+            </linearGradient>
+            <linearGradient id="gPedRight" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#CBD5E1" />
+              <stop offset="100%" stop-color="#94A3B8" />
+            </linearGradient>
+
+            <!-- Dark Smartphone Chassis -->
+            <linearGradient id="gDarkTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#475569" />
+              <stop offset="100%" stop-color="#1E293B" />
+            </linearGradient>
+            <linearGradient id="gDarkLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E293B" />
+              <stop offset="100%" stop-color="#0F172A" />
+            </linearGradient>
+            <linearGradient id="gDarkRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0F172A" />
+              <stop offset="100%" stop-color="#020617" />
+            </linearGradient>
+
+            <!-- Beam cone fade -->
+            <linearGradient id="gScanBeam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.42" />
+              <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.03" />
+            </linearGradient>
+
+            <!-- Sleek Titanium Phone & Architectural Glass Gradients -->
+            <radialGradient id="gPinGlow" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FDA4AF" />
+              <stop offset="45%" stop-color="#E11D48" />
+              <stop offset="100%" stop-color="#881337" />
+            </radialGradient>
+            <linearGradient id="gPhoneGlass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0F2942" />
+              <stop offset="100%" stop-color="#091524" />
+            </linearGradient>
+            <linearGradient id="gSolarPanel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1E40AF" />
+              <stop offset="100%" stop-color="#0F172A" />
+            </linearGradient>
+          </defs>
+
+          <!-- Background ultra-clean subtle radial spotlights behind each 3D pillar -->
+          <ellipse cx="290"  cy="295" rx="185" ry="72" fill="#0EA5E9" fill-opacity="0.06" filter="url(#floorShadow)" />
+          <ellipse cx="830"  cy="295" rx="185" ry="72" fill="#7C3AED" fill-opacity="0.06" filter="url(#floorShadow)" />
+          <ellipse cx="1370" cy="295" rx="185" ry="72" fill="#E11D48" fill-opacity="0.06" filter="url(#floorShadow)" />
+
+          <!-- Dashed Canva-style curved motion connectors & return feedback loop -->
+          <g id="loopCurvesLayer"></g>
+          <!-- Isometric 3D Glossy Objects -->
+          <g id="stage1Group"></g>
+          <g id="stage2Group"></g>
+          <g id="stage3Group"></g>
+          <!-- Curved directional flow pills -->
+          <g id="flowBadgesLayer"></g>
+        </svg>
+      </div>
+
+      <!-- BOTTOM 3 TACTILE 3D CARDS (MATCHING USER SCREENSHOT LAYOUT + MINIMAL BULLETS) -->
+      <section class="no-diag relative z-10 grid grid-cols-3 gap-7">
+
+        <!-- 1. Citizen Capture -->
+        <article class="ppt-card-3d px-7 py-5 flex items-start gap-5">
+          <div class="icon-badge-3d w-14 h-14 shrink-0 flex items-center justify-center text-white" style="background: linear-gradient(145deg, #38BDF8 0%, #0284C7 100%);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="2" width="12" height="20" rx="2.5" />
+              <line x1="11" y1="18" x2="13" y2="18" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="editable-field font-display text-[23px] font-bold text-slate-900 leading-tight">
+              1. Citizen Capture
+            </h2>
+            <ul class="editable-field list-disc pl-4 mt-2 space-y-1 text-[15px] text-slate-600 marker:text-sky-500">
+              <li>Geo-tagged reports in <strong class="text-slate-900">10s</strong></li>
+              <li>Auto-blur faces &amp; plates (Law 18-07)</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2. AI Auto-Triage -->
+        <article class="ppt-card-3d px-7 py-5 flex items-start gap-5">
+          <div class="icon-badge-3d w-14 h-14 shrink-0 flex items-center justify-center text-white" style="background: linear-gradient(145deg, #A78BFA 0%, #6D28D9 100%);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54Z" />
+              <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54Z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="editable-field font-display text-[23px] font-bold text-slate-900 leading-tight">
+              2. AI Auto-Triage
+            </h2>
+            <ul class="editable-field list-disc pl-4 mt-2 space-y-1 text-[15px] text-slate-600 marker:text-violet-600">
+              <li>Instant <strong class="text-slate-900">Impact Score</strong> severity</li>
+              <li>Zero-cost local YOLOv8 triage</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 3. 3D Command Hub -->
+        <article class="ppt-card-3d px-7 py-5 flex items-start gap-5">
+          <div class="icon-badge-3d w-14 h-14 shrink-0 flex items-center justify-center text-white" style="background: linear-gradient(145deg, #FB7185 0%, #E11D48 100%);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21h18" />
+              <path d="M5 21V7l7-4 7 4v14" />
+              <path d="M9 21v-8h6v8" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="editable-field font-display text-[23px] font-bold text-slate-900 leading-tight">
+              3. 3D Command Hub
+            </h2>
+            <ul class="editable-field list-disc pl-4 mt-2 space-y-1 text-[15px] text-slate-600 marker:text-rose-600">
+              <li>Live 3D twin for <strong class="text-slate-900">Chef Daïra</strong></li>
+              <li>Simulate A* ROI before spending</li>
+            </ul>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- SUBTLE FOOTER -->
+      <footer class="no-diag relative z-10 flex items-center justify-between text-[13px] font-medium text-slate-400 pt-1">
+        <span><strong class="text-slate-600">RHCS INNOV</strong> · Madina Twin (visionUrbain Engine)</span>
+        <span>Closed-Loop Participatory Urban Maintenance · Ideathon 2026</span>
+      </footer>
+
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const COS30 = Math.cos(Math.PI / 6);
+      const SIN30 = 0.5;
+
+      function el(tag, attrs, parent) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])));
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      function pt(ox, oy, x, y, z) {
+        return [
+          +(ox + (x - y) * COS30).toFixed(2),
+          +(oy + (x + y) * SIN30 - z).toFixed(2),
+        ];
+      }
+
+      function polyStr(points) {
+        return points.map((p) => p[0] + ',' + p[1]).join(' ');
+      }
+
+      // Draw glossy studio-lit 3D isometric box with crisp specular rim highlight
+      function isoBox(parent, ox, oy, x, y, z, dx, dy, dz, topF, leftF, rightF, strokeCol = 'rgba(255,255,255,0.65)', sw = 1.1, opacity = 1) {
+        const x1 = x + dx, y1 = y + dy, z1 = z + dz;
+        const g = el('g', { opacity }, parent);
+
+        el('polygon', {
+          points: polyStr([
+            pt(ox, oy, x,  y1, z1),
+            pt(ox, oy, x1, y1, z1),
+            pt(ox, oy, x1, y1, z),
+            pt(ox, oy, x,  y1, z),
+          ]),
+          fill: leftF, stroke: strokeCol, 'stroke-width': sw, 'stroke-linejoin': 'round',
+        }, g);
+
+        el('polygon', {
+          points: polyStr([
+            pt(ox, oy, x1, y,  z1),
+            pt(ox, oy, x1, y,  z),
+            pt(ox, oy, x1, y1, z),
+            pt(ox, oy, x1, y1, z1),
+          ]),
+          fill: rightF, stroke: strokeCol, 'stroke-width': sw, 'stroke-linejoin': 'round',
+        }, g);
+
+        el('polygon', {
+          points: polyStr([
+            pt(ox, oy, x,  y,  z1),
+            pt(ox, oy, x1, y,  z1),
+            pt(ox, oy, x1, y1, z1),
+            pt(ox, oy, x,  y1, z1),
+          ]),
+          fill: topF, stroke: strokeCol, 'stroke-width': sw, 'stroke-linejoin': 'round',
+        }, g);
+
+        return g;
+      }
+
+      // Draw floating glossy 3D beveled stage tile with soft drop shadow
+      function drawFloatingTile(parent, ox, oy, size, accentColor) {
+        const h = -size / 2;
+        // Soft blurred ellipse shadow on floor below tile
+        el('ellipse', {
+          cx: ox, cy: oy + size * 0.42 + 22, rx: size * 0.72, ry: size * 0.24,
+          fill: '#0F172A', opacity: 0.12, filter: 'url(#floorShadow)',
+        }, parent);
+
+        // Beveled 3D Ceramic Pedestal Slab
+        isoBox(parent, ox, oy, h, h, 0, size, size, 18,
+          'url(#gPedTop)', 'url(#gPedLeft)', 'url(#gPedRight)', 'rgba(148,163,184,0.45)', 1.2
+        );
+
+        // Subtle colored recessed inlay strip along front edge of pedestal
+        isoBox(parent, ox, oy, h + 14, h + 14, 18, size - 28, size - 28, 3,
+          accentColor, accentColor, accentColor, 'rgba(255,255,255,0.8)', 1, 0.14
+        );
+      }
+
+      function buildCanva3DDiagram() {
+        const s1 = document.getElementById('stage1Group');
+        const s2 = document.getElementById('stage2Group');
+        const s3 = document.getElementById('stage3Group');
+        const lc = document.getElementById('loopCurvesLayer');
+        const fb = document.getElementById('flowBadgesLayer');
+        if (!s1 || !s2 || !s3 || !lc || !fb) return;
+
+        [s1, s2, s3, lc, fb].forEach((g) => { g.innerHTML = ''; });
+
+        const X1 = 290, X2 = 830, X3 = 1370, Y0 = 282;
+
+        // =====================================================================
+        // CURVED DASHED MOTION ARCS CONNECTING 1 -> 2 -> 3 & RETURN FEEDBACK LOOP
+        // =====================================================================
+        // Bridge 1 -> 2 smooth arc
+        el('path', {
+          d: `M ${X1 + 135} ${Y0 - 60} Q 560 ${Y0 - 155} ${X2 - 140} ${Y0 - 55}`,
+          fill: 'none', stroke: '#0284C7', 'stroke-width': 3.5, 'stroke-dasharray': '9 7', 'stroke-linecap': 'round',
+        }, lc);
+        el('polygon', {
+          points: `${X2 - 134},${Y0 - 52} ${X2 - 152},${Y0 - 65} ${X2 - 144},${Y0 - 44}`,
+          fill: '#0284C7',
+        }, lc);
+
+        // Bridge 2 -> 3 smooth arc
+        el('path', {
+          d: `M ${X2 + 140} ${Y0 - 55} Q 1100 ${Y0 - 155} ${X3 - 140} ${Y0 - 55}`,
+          fill: 'none', stroke: '#7C3AED', 'stroke-width': 3.5, 'stroke-dasharray': '9 7', 'stroke-linecap': 'round',
+        }, lc);
+        el('polygon', {
+          points: `${X3 - 134},${Y0 - 52} ${X3 - 152},${Y0 - 65} ${X3 - 144},${Y0 - 44}`,
+          fill: '#7C3AED',
+        }, lc);
+
+        // Graceful bottom Feedback Return Loop (3 -> 1) completing "Mobile-to-3D Loop"
+        el('path', {
+          d: `M ${X3} ${Y0 + 112} C ${X3} ${Y0 + 185}, ${X1} ${Y0 + 185}, ${X1} ${Y0 + 115}`,
+          fill: 'none', stroke: '#10B981', 'stroke-width': 3.5, 'stroke-dasharray': '9 7', 'stroke-linecap': 'round',
+        }, lc);
+        el('polygon', {
+          points: `${X1},${Y0 + 106} ${X1 - 9},${Y0 + 125} ${X1 + 9},${Y0 + 125}`,
+          fill: '#10B981',
+        }, lc);
+
+        // Center pill badges on flow curves
+        function drawPill(x, y, text, dotColor) {
+          const w = text.length * 7.8 + 34;
+          const g = el('g', { transform: `translate(${x - w / 2}, ${y - 16})`, filter: 'url(#softCast)' }, fb);
+          el('rect', { x: 0, y: 0, width: w, height: 32, rx: 16, fill: '#FFFFFF', stroke: '#E2E8F0', 'stroke-width': 1.5 }, g);
+          el('circle', { cx: 16, cy: 16, r: 5, fill: dotColor }, g);
+          const t = el('text', {
+            x: 28, y: 20, fill: '#0F172A',
+            'font-family': 'Inter, sans-serif', 'font-size': 12.5, 'font-weight': 700,
+          }, g);
+          t.textContent = text;
+        }
+
+        drawPill(560, Y0 - 112, 'Encrypted Stream · Blur', '#0284C7');
+        drawPill(1100, Y0 - 112, 'Ranked Priority Feed', '#7C3AED');
+        drawPill(830, Y0 + 166, 'Closed Citizen Status Loop (FR / AR / EN)', '#10B981');
+
+        // =====================================================================
+        // STAGE 1: SLEEK ROUNDED 3D TITANIUM SMARTPHONE + TEARDROP PIN
+        // =====================================================================
+        drawFloatingTile(s1, X1, Y0, 180, '#0EA5E9');
+
+        // Glowing cyan volumetric scan pad & projection beam on pedestal surface
+        el('ellipse', {
+          cx: X1 + 42, cy: Y0 - 6, rx: 40, ry: 21,
+          fill: '#0EA5E9', 'fill-opacity': 0.16, stroke: '#0284C7', 'stroke-width': 2,
+        }, s1);
+        el('ellipse', {
+          cx: X1 + 42, cy: Y0 - 6, rx: 22, ry: 11,
+          fill: '#0284C7', 'fill-opacity': 0.22,
+        }, s1);
+        el('polygon', {
+          points: `${X1 - 6},${Y0 - 94} ${X1 + 14},${Y0 - 76} ${X1 + 78},${Y0 - 6} ${X1 + 6},${Y0 - 6}`,
+          fill: 'url(#gScanBeam)', stroke: '#0284C7', 'stroke-width': 1.1, 'stroke-opacity': 0.3, 'stroke-dasharray': '5 4',
+        }, s1);
+
+        // Rounded Titanium Extruded 3D Smartphone in Left-Isometric Projection
+        const phoneShadowEll = el('ellipse', {
+          cx: X1 - 22, cy: Y0 + 6, rx: 46, ry: 16,
+          fill: '#0F172A', opacity: 0.16, filter: 'url(#floorShadow)',
+        }, s1);
+        void phoneShadowEll;
+
+        const phoneWrap = el('g', {
+          transform: `translate(${X1 - 68}, ${Y0 - 152}) matrix(0.866, 0.42, 0, 1, 0, 0)`,
+          filter: 'url(#softCast)',
+        }, s1);
+
+        // Stepped metallic 3D bezel thickness slices back-to-front (real rounded iPhone edges)
+        [
+          { dx: 12, dy: -7, fill: '#334155', stroke: '#1E293B' },
+          { dx: 9,  dy: -5.2, fill: '#475569', stroke: '#334155' },
+          { dx: 6,  dy: -3.5, fill: '#94A3B8', stroke: '#64748B' },
+          { dx: 3,  dy: -1.7, fill: '#CBD5E1', stroke: '#64748B' },
+        ].forEach((sl) => {
+          el('rect', {
+            x: sl.dx, y: sl.dy, width: 88, height: 172, rx: 17, ry: 17,
+            fill: sl.fill, stroke: sl.stroke, 'stroke-width': 1.2,
+          }, phoneWrap);
+        });
+        // Subtle side power/volume buttons protruding along right titanium rail
+        el('rect', { x: 96, y: 42, width: 4, height: 22, rx: 2, fill: '#64748B' }, phoneWrap);
+
+        // Front obsidian bezel + OLED screen
+        el('rect', {
+          x: 0, y: 0, width: 88, height: 172, rx: 17, ry: 17,
+          fill: '#0F172A', stroke: '#475569', 'stroke-width': 1.2,
+        }, phoneWrap);
+        el('rect', {
+          x: 5, y: 5, width: 78, height: 162, rx: 13, ry: 13,
+          fill: 'url(#gPhoneGlass)', stroke: '#38BDF8', 'stroke-width': 0.8, 'stroke-opacity': 0.55,
+        }, phoneWrap);
+        // Dynamic Island Pill
+        el('rect', { x: 31, y: 10, width: 26, height: 6.5, rx: 3.2, fill: '#020617' }, phoneWrap);
+
+        // Screen Live App UI: Top crimson status header
+        el('rect', { x: 10, y: 22, width: 68, height: 18, rx: 5, fill: 'url(#gRedTop)' }, phoneWrap);
+        el('circle', { cx: 18, cy: 31, r: 2.5, fill: '#FFFFFF' }, phoneWrap);
+        el('rect', { x: 24, y: 29, width: 34, height: 4, rx: 2, fill: '#FFFFFF', opacity: 0.9 }, phoneWrap);
+
+        // Screen Camera Viewfinder Frame + Mini Isometric Detection Card
+        el('rect', {
+          x: 10, y: 46, width: 68, height: 74, rx: 8,
+          fill: '#0C2D48', stroke: '#38BDF8', 'stroke-width': 1.3,
+        }, phoneWrap);
+        // Mini geometric street lines & bounding reticle inside screen
+        el('line', { x1: 14, y1: 106, x2: 74, y2: 88, stroke: '#38BDF8', 'stroke-width': 1.5, 'stroke-opacity': 0.45 }, phoneWrap);
+        el('rect', {
+          x: 25, y: 59, width: 38, height: 34, rx: 4,
+          fill: '#0EA5E9', 'fill-opacity': 0.24, stroke: '#7DD3FC', 'stroke-width': 1.5, 'stroke-dasharray': '4 3',
+        }, phoneWrap);
+        el('circle', { cx: 44, cy: 76, r: 7, fill: '#FB7185', stroke: '#FFFFFF', 'stroke-width': 1.8 }, phoneWrap);
+
+        // Screen bottom Privacy Auto-Blur + Send 10s Pill
+        el('rect', { x: 10, y: 126, width: 68, height: 14, rx: 4, fill: '#10B981', opacity: 0.25 }, phoneWrap);
+        el('rect', { x: 16, y: 131, width: 40, height: 4, rx: 2, fill: '#34D399' }, phoneWrap);
+        el('rect', { x: 10, y: 145, width: 68, height: 15, rx: 7.5, fill: 'url(#gBlueTop)' }, phoneWrap);
+        el('rect', { x: 24, y: 150.5, width: 40, height: 4, rx: 2, fill: '#FFFFFF', opacity: 0.95 }, phoneWrap);
+
+        // Diagonal crisp glass glare streak across OLED display
+        el('polygon', {
+          points: '8,8 48,8 14,132 8,108',
+          fill: '#FFFFFF', opacity: 0.11,
+        }, phoneWrap);
+
+        // Sculpted 3D Glossy Crimson Teardrop Map Pin hovering over scan pad
+        const pinShadow = el('ellipse', {
+          cx: X1 + 42, cy: Y0 - 6, rx: 14, ry: 6.5,
+          fill: '#0F172A', opacity: 0.22,
+        }, s1);
+        void pinShadow;
+        const pinG = el('g', { transform: `translate(${X1 + 42}, ${Y0 - 44})`, filter: 'url(#softCast)' }, s1);
+        // Dark rim extrusion giving physical 3D pin depth
+        el('path', {
+          d: 'M 3,-30 C 18,-30 27,-19 27,-5 C 27,10 3,34 3,34 C 3,34 -21,10 -21,-5 C -21,-19 -12,-30 3,-30 Z',
+          fill: '#881337',
+        }, pinG);
+        el('path', {
+          d: 'M 0,-30 C 15,-30 24,-19 24,-5 C 24,10 0,34 0,34 C 0,34 -24,10 -24,-5 C -24,-19 -15,-30 0,-30 Z',
+          fill: 'url(#gPinGlow)', stroke: 'rgba(255,255,255,0.75)', 'stroke-width': 1.2,
+        }, pinG);
+        el('circle', { cx: 0, cy: -6, r: 8.5, fill: '#FFFFFF' }, pinG);
+        el('circle', { cx: -6, cy: -16, r: 3.5, fill: '#FFFFFF', opacity: 0.45 }, pinG);
+
+        // Clean Floating Rounded Telemetry Tag next to smartphone
+        const capChip = el('g', { transform: `translate(${X1 + 20}, ${Y0 - 148})`, filter: 'url(#softCast)' }, s1);
+        el('rect', { x: 0, y: 0, width: 108, height: 26, rx: 13, fill: '#FFFFFF', stroke: '#E2E8F0', 'stroke-width': 1.4 }, capChip);
+        el('circle', { cx: 14, cy: 13, r: 4, fill: '#10B981' }, capChip);
+        const capTxt = el('text', {
+          x: 24, y: 16.8, fill: '#0F172A',
+          'font-family': 'Inter, sans-serif', 'font-size': 11, 'font-weight': 700,
+        }, capChip);
+        capTxt.textContent = 'Auto-Blur 10s';
+
+        // =====================================================================
+        // STAGE 2: GLOSSY 3D AI LAYERS + STEPPED 3D IMPACT SCORE BARS
+        // =====================================================================
+        drawFloatingTile(s2, X2, Y0, 180, '#7C3AED');
+
+        // Multi-tiered Translucent AI Neural Stack (Center-Left)
+        const aiStack = el('g', { filter: 'url(#softCast)' }, s2);
+        // Tier 1: Auto-Blur privacy layer
+        isoBox(aiStack, X2 - 26, Y0 - 4, -44, -44, 26, 86, 86, 12,
+          'url(#gBlueTop)', 'url(#gBlueLeft)', 'url(#gBlueRight)', 'rgba(255,255,255,0.8)', 1.2, 0.92
+        );
+        // Tier 2: YOLOv8 Neural Detection layer
+        isoBox(aiStack, X2 - 26, Y0 - 4, -44, -44, 62, 86, 86, 12,
+          'url(#gVioletTop)', 'url(#gVioletLeft)', 'url(#gVioletRight)', 'rgba(255,255,255,0.85)', 1.2, 0.92
+        );
+        // Tier 3: Crimson Priority Core Cube floating top center
+        isoBox(aiStack, X2 - 26, Y0 - 4, -22, -22, 98, 42, 42, 42,
+          'url(#gRedTop)', 'url(#gRedLeft)', 'url(#gRedRight)', 'rgba(255,255,255,0.9)', 1.4, 0.95
+        );
+
+        // Stepped Glossy 3D Severity Bar Columns (Right side of Stage 2)
+        const bars = el('g', { filter: 'url(#softCast)' }, s2);
+        isoBox(bars, X2 + 44, Y0 + 16, -24, -12, 18, 18, 18, 48,
+          'url(#gGreenTop)', 'url(#gGreenLeft)', 'url(#gGreenRight)', 'rgba(255,255,255,0.7)', 1.1
+        );
+        isoBox(bars, X2 + 44, Y0 + 16, -2, -12, 18, 18, 18, 82,
+          'url(#gBlueTop)', 'url(#gBlueLeft)', 'url(#gBlueRight)', 'rgba(255,255,255,0.7)', 1.1
+        );
+        isoBox(bars, X2 + 44, Y0 + 16, 20, -12, 18, 18, 18, 118,
+          'url(#gRedTop)', 'url(#gRedLeft)', 'url(#gRedRight)', 'rgba(255,255,255,0.8)', 1.1
+        );
+
+        // =====================================================================
+        // STAGE 3: ARCHITECTURAL 3D SMART CITY COMMAND HUB + VERIFIED SHIELD
+        // =====================================================================
+        drawFloatingTile(s3, X3, Y0, 188, '#E11D48');
+
+        // Helper: paint recessed architectural glass bays cleanly onto either iso facade
+        function paintFacadeWindows(target, ox, oy, x0, y0, dx, dy, zBot, zTop, count, onRightFace, winFill) {
+          const pad = 6;
+          const span = (onRightFace ? dy : dx) - pad * 2;
+          const gap = 4.5;
+          const w = (span - gap * (count - 1)) / count;
+          for (let i = 0; i < count; i++) {
+            const a = pad + i * (w + gap);
+            const b = a + w;
+            const pts = onRightFace
+              ? [pt(ox, oy, x0 + dx + 0.3, y0 + a, zTop), pt(ox, oy, x0 + dx + 0.3, y0 + b, zTop),
+                 pt(ox, oy, x0 + dx + 0.3, y0 + b, zBot), pt(ox, oy, x0 + dx + 0.3, y0 + a, zBot)]
+              : [pt(ox, oy, x0 + a, y0 + dy + 0.3, zTop), pt(ox, oy, x0 + b, y0 + dy + 0.3, zTop),
+                 pt(ox, oy, x0 + b, y0 + dy + 0.3, zBot), pt(ox, oy, x0 + a, y0 + dy + 0.3, zBot)];
+            el('polygon', {
+              points: polyStr(pts),
+              fill: winFill, stroke: 'rgba(255,255,255,0.45)', 'stroke-width': 0.7,
+            }, target);
+          }
+        }
+
+        const cityG = el('g', { filter: 'url(#softCast)' }, s3);
+
+        // 1. ARCHITECTURAL CIVIC ANNEX (Back-Left: glass podium + overhanging canopy + multi-bay upper floors + rooftop parapet)
+        // Lit dark glass entrance podium
+        isoBox(cityG, X3, Y0, -58, -52, 18, 46, 44, 24,
+          '#CBD5E1', '#1E3A5F', '#0F2537', 'rgba(255,255,255,0.7)', 1
+        );
+        // Cantilevered entrance white overhang canopy slab
+        isoBox(cityG, X3, Y0, -60, -54, 42, 50, 48, 4,
+          'url(#gWhiteTop)', 'url(#gWhiteLeft)', 'url(#gWhiteRight)', 'rgba(148,163,184,0.6)', 1
+        );
+        // Main upper ivory limestone wing
+        isoBox(cityG, X3, Y0, -56, -50, 46, 42, 40, 50,
+          'url(#gWhiteTop)', 'url(#gWhiteLeft)', 'url(#gWhiteRight)', 'rgba(148,163,184,0.55)', 1.1
+        );
+        // Recessed vertical architectural window bays on both facades (2 tiers)
+        paintFacadeWindows(cityG, X3, Y0, -56, -50, 42, 40, 74, 90, 3, false, '#1E3A5F');
+        paintFacadeWindows(cityG, X3, Y0, -56, -50, 42, 40, 52, 68, 3, false, '#0F2537');
+        paintFacadeWindows(cityG, X3, Y0, -56, -50, 42, 40, 74, 90, 3, true, '#0F2537');
+        paintFacadeWindows(cityG, X3, Y0, -56, -50, 42, 40, 52, 68, 3, true, '#091928');
+        // Rooftop parapet trim + green eco roof terrace inset
+        isoBox(cityG, X3, Y0, -57, -51, 96, 44, 42, 4,
+          '#475569', '#334155', '#1E293B', 'rgba(255,255,255,0.6)', 0.9
+        );
+        isoBox(cityG, X3, Y0, -50, -44, 100, 28, 26, 3,
+          'url(#gGreenTop)', 'url(#gGreenLeft)', 'url(#gGreenRight)', 'rgba(255,255,255,0.7)', 0.8
+        );
+
+        // Glazed Skybridge connecting Civic Wing to Primary Command Tower
+        isoBox(cityG, X3, Y0, -16, -34, 56, 16, 16, 14,
+          '#7DD3FC', '#0284C7', '#0369A1', 'rgba(255,255,255,0.8)', 1, 0.92
+        );
+
+        // 2. HERO COMMAND TOWER (Step-back Curtain-Wall Sapphire Skyscraper)
+        // Lower Curtain-Wall Glass Body
+        isoBox(cityG, X3, Y0, -6, -58, 18, 54, 48, 104,
+          'url(#gWhiteTop)', 'url(#gBlueLeft)', 'url(#gBlueRight)', 'rgba(255,255,255,0.8)', 1.2
+        );
+        // Horizontal Curtain-Wall White Spandrel Beams + Vertical Aluminum Fins
+        [42, 64, 86, 108].forEach((fz) => {
+          el('polyline', {
+            points: polyStr([pt(X3, Y0, -6, -10, fz), pt(X3, Y0, 48, -10, fz), pt(X3, Y0, 48, -58, fz)]),
+            fill: 'none', stroke: '#FFFFFF', 'stroke-width': 1.4, 'stroke-opacity': 0.78,
+          }, cityG);
+        });
+        [10, 26].forEach((fx) => {
+          const pB = pt(X3, Y0, -6 + fx, -10, 20), pT = pt(X3, Y0, -6 + fx, -10, 122);
+          el('line', { x1: pB[0], y1: pB[1], x2: pT[0], y2: pT[1], stroke: '#BAE6FD', 'stroke-width': 1.1, 'stroke-opacity': 0.55 }, cityG);
+        });
+        [-42, -26].forEach((fy) => {
+          const pB = pt(X3, Y0, 48, fy, 20), pT = pt(X3, Y0, 48, fy, 122);
+          el('line', { x1: pB[0], y1: pB[1], x2: pT[0], y2: pT[1], stroke: '#7DD3FC', 'stroke-width': 1.1, 'stroke-opacity': 0.45 }, cityG);
+        });
+        // Diagonal glossy glass sky reflection streak across main facade
+        el('polygon', {
+          points: polyStr([
+            pt(X3, Y0,  4, -9.7, 118),
+            pt(X3, Y0, 26, -9.7, 118),
+            pt(X3, Y0, 44, -9.7,  26),
+            pt(X3, Y0, 20, -9.7,  26),
+          ]),
+          fill: '#FFFFFF', opacity: 0.16,
+        }, cityG);
+
+        // Stepped Upper Executive Glass Penthouse Crown (z = 122..162)
+        isoBox(cityG, X3, Y0, 2, -50, 122, 38, 32, 38,
+          'url(#gBlueTop)', 'url(#gBlueLeft)', 'url(#gBlueRight)', 'rgba(255,255,255,0.9)', 1.3
+        );
+        // Crimson LED Telemetry Crown Band + Tapered Antenna Spire
+        isoBox(cityG, X3, Y0, 5, -47, 160, 32, 26, 6,
+          'url(#gRedTop)', 'url(#gRedLeft)', 'url(#gRedRight)', 'rgba(255,255,255,0.9)', 1.1
+        );
+        const mB = pt(X3, Y0, 21, -34, 166), mT = pt(X3, Y0, 21, -34, 192);
+        el('line', { x1: mB[0], y1: mB[1], x2: mT[0], y2: mT[1], stroke: '#334155', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, cityG);
+        el('circle', { cx: mT[0], cy: mT[1], r: 5.5, fill: '#E11D48', stroke: '#FFFFFF', 'stroke-width': 1.8 }, cityG);
+
+        // 3. FRONT ECO-TECH PAVILION (Cantilevered Ribbon Windows + Angled Solar Array)
+        isoBox(cityG, X3, Y0, -52, 6, 18, 46, 36, 48,
+          'url(#gWhiteTop)', 'url(#gWhiteLeft)', 'url(#gWhiteRight)', 'rgba(148,163,184,0.6)', 1.1
+        );
+        // Horizontal wrap-around ribbon glass windows on front pavilion
+        paintFacadeWindows(cityG, X3, Y0, -52, 6, 46, 36, 44, 58, 1, false, '#0284C7');
+        paintFacadeWindows(cityG, X3, Y0, -52, 6, 46, 36, 22, 34, 2, false, '#1E3A5F');
+        paintFacadeWindows(cityG, X3, Y0, -52, 6, 46, 36, 44, 58, 1, true, '#0369A1');
+        // Twin angled rooftop solar / telemetry array panels
+        isoBox(cityG, X3, Y0, -44, 12, 66, 14, 22, 4,
+          'url(#gSolarPanel)', '#1E3A8A', '#0F172A', '#38BDF8', 0.9
+        );
+        isoBox(cityG, X3, Y0, -24, 12, 66, 14, 22, 4,
+          'url(#gSolarPanel)', '#1E3A8A', '#0F172A', '#38BDF8', 0.9
+        );
+
+        // Two sleek miniature architectural landscape trees on courtyard corners
+        [[-58, 54], [52, -56]].forEach(([tx, ty]) => {
+          const tc = pt(X3, Y0, tx, ty, 20);
+          el('ellipse', { cx: tc[0], cy: tc[1] + 2, rx: 10, ry: 5, fill: '#0F172A', opacity: 0.14 }, s3);
+          el('rect', { x: tc[0] - 2, y: tc[1] - 11, width: 4, height: 11, fill: '#78350F' }, s3);
+          el('circle', { cx: tc[0], cy: tc[1] - 15, r: 9.5, fill: 'url(#gGreenLeft)', stroke: 'rgba(255,255,255,0.6)', 'stroke-width': 1 }, s3);
+          el('circle', { cx: tc[0] - 3, cy: tc[1] - 18, r: 4, fill: '#6EE7B7', opacity: 0.45 }, s3);
+        });
+
+        // Glowing A* simulation curve wrapping smoothly past plaza edge
+        const r1 = pt(X3, Y0, 4, 46, 19);
+        const r2 = pt(X3, Y0, 72, 18, 19);
+        const r3 = pt(X3, Y0, 62, -24, 19);
+        el('path', {
+          d: `M ${r1[0]} ${r1[1]} Q ${r2[0]} ${r2[1]} ${r3[0]} ${r3[1]}`,
+          fill: 'none', stroke: '#0EA5E9', 'stroke-width': 5.5, 'stroke-linecap': 'round',
+        }, s3);
+
+        // Foreground Beveled 3D Green Verified Shield Badge (replaces boxy cube)
+        const shG = el('g', { transform: `translate(${X3 + 48}, ${Y0 + 26})`, filter: 'url(#softCast)' }, s3);
+        // Back 3D extruded emerald shield edge
+        el('path', {
+          d: 'M 4,-26 L 26,-18 L 26,0 C 26,16 4,28 4,28 C 4,28 -18,16 -18,0 L -18,-18 Z',
+          fill: '#065F46',
+        }, shG);
+        // Front beveled glossy emerald shield
+        el('path', {
+          d: 'M 0,-26 L 22,-18 L 22,0 C 22,16 0,28 0,28 C 0,28 -22,16 -22,0 L -22,-18 Z',
+          fill: 'url(#gGreenTop)', stroke: 'rgba(255,255,255,0.85)', 'stroke-width': 1.4,
+        }, shG);
+        el('polyline', {
+          points: '-9,0 -2,7 11,-7',
+          fill: 'none', stroke: '#FFFFFF', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        }, shG);
+      }
+
+      const hash = (window.location.hash || '').toLowerCase();
+      if (hash.includes('slide') || hash.includes('clean')) document.body.classList.add('is-clean');
+      if (hash.includes('diagram')) document.body.classList.add('is-clean', 'is-diagram');
+
+      buildCanva3DDiagram();
+
+      // Edit Text & PDF Export buttons
+      const toggleEditBtn = document.getElementById('toggleEditBtn');
+      const editables = document.querySelectorAll('.editable-field');
+      let editing = false;
+      if (toggleEditBtn) {
+        toggleEditBtn.addEventListener('click', () => {
+          editing = !editing;
+          editables.forEach((n) => {
+            n.setAttribute('contenteditable', editing ? 'true' : 'false');
+            n.setAttribute('spellcheck', 'false');
+          });
+          toggleEditBtn.textContent = editing ? 'Done' : 'Edit Text';
+        });
+      }
+
+      const printBtn = document.getElementById('printBtn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+      }
+    })();
+  </script>
+</body>
+</html>

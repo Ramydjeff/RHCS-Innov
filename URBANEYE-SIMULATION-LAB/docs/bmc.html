@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr" data-palette="madina-twin">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Model Canvas — Madina Twin × visionUrbain</title>
+
+  <!-- Google Fonts : Duo éditorial Space Grotesk + Inter + IBM Plex Mono + Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+            arabic: ['Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root,
+    [data-palette="madina-twin"] {
+      --paper: #F5F3EE;
+      --card-bg: #FCFBF9;
+      --ink: #1C1C1A;
+      --ink-muted: #55535B;
+      --accent-1: #910029;
+      --accent-2: #B91C47;
+      --accent-3: #0077B6;
+      --accent-4: #0F766E;
+      --accent-5: #15803D;
+      --vp-tint: #FDF8F9;
+    }
+
+    [data-palette="violet-editorial"] {
+      --paper: #F6F4F0;
+      --card-bg: #FCFBF9;
+      --ink: #1C1C1A;
+      --ink-muted: #55535B;
+      --accent-1: #5B21B6;
+      --accent-2: #6D28D9;
+      --accent-3: #7C3AED;
+      --accent-4: #4C1D95;
+      --accent-5: #6B21A8;
+      --vp-tint: #FAF8FD;
+    }
+
+    [data-palette="prune-encre"] {
+      --paper: #F5F2EE;
+      --card-bg: #FBF9F6;
+      --ink: #1C1B1E;
+      --ink-muted: #58525A;
+      --accent-1: #4A1942;
+      --accent-2: #6B214E;
+      --accent-3: #58265C;
+      --accent-4: #38183B;
+      --accent-5: #7E3A68;
+      --vp-tint: #FBF7FA;
+    }
+
+    [data-palette="lavande-papier"] {
+      --paper: #F4F3F7;
+      --card-bg: #FCFBFD;
+      --ink: #1E1D24;
+      --ink-muted: #5B5968;
+      --accent-1: #5A4B81;
+      --accent-2: #6E5D9B;
+      --accent-3: #7E6BA8;
+      --accent-4: #473A6B;
+      --accent-5: #5E4E86;
+      --vp-tint: #F8F7FC;
+    }
+
+    ::selection {
+      background-color: var(--accent-1);
+      color: var(--card-bg);
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease;
+    }
+
+    .paper-grid {
+      background-image: radial-gradient(rgba(28, 28, 26, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .bmc-block {
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .bmc-block:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .bmc-block.is-vp {
+      background-color: var(--vp-tint);
+    }
+
+    .atelier-btn {
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .atelier-btn:hover,
+    .atelier-btn.is-pressed {
+      background-color: var(--ink);
+      color: var(--card-bg);
+    }
+
+    .seg-btn.is-selected {
+      background-color: var(--ink);
+      color: var(--card-bg);
+    }
+
+    [contenteditable="true"] {
+      outline: 1.5px dashed var(--accent-1);
+      outline-offset: 2px;
+      background-color: rgba(145, 0, 41, 0.05);
+      cursor: text;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 1.5px solid var(--accent-1);
+      background-color: rgba(145, 0, 41, 0.09);
+    }
+
+    /* Grille BMC classique 5 colonnes + rangée basse 2 moitiés */
+    .bmc-upper {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .bmc-kp { grid-column: 1; grid-row: 1 / span 2; }
+    .bmc-ka { grid-column: 2; grid-row: 1; }
+    .bmc-kr { grid-column: 2; grid-row: 2; }
+    .bmc-vp { grid-column: 3; grid-row: 1 / span 2; }
+    .bmc-cr { grid-column: 4; grid-row: 1; }
+    .bmc-ch { grid-column: 4; grid-row: 2; }
+    .bmc-cs { grid-column: 5; grid-row: 1 / span 2; }
+
+    .bmc-lower {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .bmc-upper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+      }
+      .bmc-kp, .bmc-ka, .bmc-kr, .bmc-vp, .bmc-cr, .bmc-ch, .bmc-cs {
+        grid-column: auto;
+        grid-row: auto;
+      }
+      .bmc-vp { grid-column: 1 / -1; }
+      .bmc-lower { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .bmc-upper { grid-template-columns: 1fr; }
+    }
+
+    body.view-slide { overflow-x: auto; }
+    body.view-slide #viewStandard { display: none !important; }
+    body.view-slide #viewSlideWrap { display: flex !important; }
+
+    #slideCanvas {
+      width: 1920px;
+      height: 1080px;
+      flex-shrink: 0;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(28, 28, 26, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    body.is-clean .no-print { display: none !important; }
+    body.is-clean.view-slide { margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
+    body.is-clean.view-slide #viewSlideWrap { padding: 0 !important; margin: 0 !important; }
+    body.is-diagram #heroSection { display: none !important; }
+    body.is-diagram #viewStandard { padding-top: 22px !important; padding-bottom: 22px !important; }
+
+    @media print {
+      @page { size: A4 landscape; margin: 6mm; }
+      body {
+        background-color: #FFFFFF !important;
+        background-image: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      #viewStandard { max-width: 100% !important; padding: 0 !important; }
+      .bmc-block:hover { transform: none !important; box-shadow: 4px 4px 0px var(--ink) !important; }
+      [contenteditable="true"] { outline: none !important; background: transparent !important; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen paper-grid antialiased">
+
+  <!-- BARRE D'OUTILS -->
+  <header class="no-print border-b-[1.5px] border-[#1C1C1A]" style="background-color: var(--paper);">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-wider text-[#55535B]">
+        <svg width="24" height="24" class="w-6 h-6 shrink-0 border-[1.5px] border-[#1C1C1A]" viewBox="0 0 128 128" fill="none" aria-label="Logo Madina Twin">
+          <rect width="128" height="128" fill="#180D10" />
+          <line x1="62" y1="40" x2="34" y2="88" stroke="#7F1027" stroke-width="17" stroke-linecap="round" />
+          <line x1="62" y1="32" x2="34" y2="80" stroke="#E11D48" stroke-width="17" stroke-linecap="round" />
+          <line x1="63" y1="31" x2="97" y2="93" stroke="#180D10" stroke-width="21" stroke-linecap="round" />
+          <line x1="64" y1="39" x2="97" y2="100" stroke="#7F1027" stroke-width="17" stroke-linecap="round" />
+          <line x1="64" y1="31" x2="97" y2="92" stroke="#F43F5E" stroke-width="17" stroke-linecap="round" />
+          <circle cx="60" cy="80" r="11" stroke="#F43F5E" stroke-width="5.5" />
+          <circle cx="60" cy="80" r="3.2" fill="#F43F5E" />
+        </svg>
+        <span class="font-bold text-[#1C1C1A]">MADINA TWIN</span>
+        <span class="font-arabic text-xs font-bold" dir="rtl" style="color: var(--accent-1);">توأم المدينة</span>
+        <span class="hidden sm:inline">// BMC</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="bmc_en.html" class="atelier-btn px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wide no-underline" title="English version">EN</a>
+        <div class="inline-flex items-center border-[1.5px] border-[#1C1C1A] bg-[#FCFBF9] text-[11px] font-mono" role="group" aria-label="Format">
+          <button type="button" data-set-view="standard" class="seg-btn view-btn is-selected px-2.5 py-1.5 transition-colors cursor-pointer">Standard</button>
+          <button type="button" data-set-view="slide" class="seg-btn view-btn px-2.5 py-1.5 border-l-[1.5px] border-[#1C1C1A] text-[#1C1C1A] hover:bg-[#1C1C1A]/10 transition-colors cursor-pointer">Slide 16:9</button>
+        </div>
+
+        <div class="inline-flex flex-wrap items-center border-[1.5px] border-[#1C1C1A] bg-[#FCFBF9] text-[11px] font-mono" role="group" aria-label="Palettes">
+          <button type="button" data-set-palette="madina-twin" class="seg-btn palette-btn is-selected px-2.5 py-1.5 transition-colors cursor-pointer">Madina Twin</button>
+          <button type="button" data-set-palette="violet-editorial" class="seg-btn palette-btn px-2.5 py-1.5 border-l-[1.5px] border-[#1C1C1A] text-[#1C1C1A] hover:bg-[#1C1C1A]/10 transition-colors cursor-pointer">Violet</button>
+          <button type="button" data-set-palette="prune-encre" class="seg-btn palette-btn px-2.5 py-1.5 border-l-[1.5px] border-[#1C1C1A] text-[#1C1C1A] hover:bg-[#1C1C1A]/10 transition-colors cursor-pointer">Prune &amp; Encre</button>
+          <button type="button" data-set-palette="lavande-papier" class="seg-btn palette-btn px-2.5 py-1.5 border-l-[1.5px] border-[#1C1C1A] text-[#1C1C1A] hover:bg-[#1C1C1A]/10 transition-colors cursor-pointer">Lavande</button>
+        </div>
+
+        <button id="toggleEditBtn" type="button" class="atelier-btn px-3 py-1.5 text-[11px] font-mono uppercase tracking-wide flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <span id="editBtnLabel">Mode Édition</span>
+        </button>
+
+        <button id="printBtn" type="button" class="atelier-btn px-3 py-1.5 text-[11px] font-mono uppercase tracking-wide flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>Imprimer / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="editNotice" class="no-print hidden text-[#FCFBF9] font-mono text-[11px] tracking-wide py-1.5 px-4 text-center" style="background-color: var(--accent-1);">
+    MODE ÉDITION ACTIF — Cliquez sur n'importe quel champ pour le modifier en direct.
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VUE STANDARD ESSENTIELLE                                              -->
+  <!-- ===================================================================== -->
+  <main id="viewStandard" class="max-w-[1360px] mx-auto px-4 sm:px-6 pt-6 pb-12">
+
+    <!-- En-tête épuré -->
+    <section id="heroSection" class="border-b-[1.5px] border-[#1C1C1A] pb-4 mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <svg width="44" height="44" class="w-11 h-11 shrink-0 border-[1.5px] border-[#1C1C1A] shadow-[3px_3px_0px_#1C1C1A]" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+          <rect width="128" height="128" fill="#180D10" />
+          <line x1="62" y1="40" x2="34" y2="88" stroke="#7F1027" stroke-width="17" stroke-linecap="round" />
+          <line x1="62" y1="32" x2="34" y2="80" stroke="#E11D48" stroke-width="17" stroke-linecap="round" />
+          <line x1="63" y1="31" x2="97" y2="93" stroke="#180D10" stroke-width="21" stroke-linecap="round" />
+          <line x1="64" y1="39" x2="97" y2="100" stroke="#7F1027" stroke-width="17" stroke-linecap="round" />
+          <line x1="64" y1="31" x2="97" y2="92" stroke="#F43F5E" stroke-width="17" stroke-linecap="round" />
+          <circle cx="60" cy="80" r="11" stroke="#F43F5E" stroke-width="5.5" />
+          <circle cx="60" cy="80" r="3.2" fill="#F43F5E" />
+        </svg>
+        <div>
+          <div class="flex items-baseline gap-2.5">
+            <h1 class="editable-field font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#1C1C1A] leading-none" data-sync="bmc-title">
+              BUSINESS MODEL CANVAS
+            </h1>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider" style="color: var(--accent-1);">MADINA TWIN × VISIONURBAIN</span>
+          </div>
+          <p class="editable-field mt-1 text-xs sm:text-sm text-[#55535B]" data-sync="bmc-sub">
+            Modèle Hybride B2B + B2G — SaaS dès J0 vers RHCSaaS (1–3 ans)
+          </p>
+        </div>
+      </div>
+
+      <span class="editable-field bg-[#FCFBF9] border-[1.5px] border-[#1C1C1A] px-3 py-1 font-mono text-[11px] font-bold text-[#1C1C1A] shadow-[3px_3px_0px_#1C1C1A] self-start lg:self-auto" data-sync="bmc-slogan">
+        “Why go to Tokyo when we can build it here? The future doesn't need a visa.”
+      </span>
+    </section>
+
+    <!-- GRILLE BMC 9 BLOCS ESSENTIELS -->
+    <section id="bmcGridWrap">
+      <div class="bmc-upper">
+
+        <!-- 01 · KP -->
+        <article class="bmc-block bmc-kp p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-3 border-b border-[#1C1C1A]/20">
+            <div class="flex items-center gap-2">
+              <span class="whitespace-nowrap shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-3);">01 · KP</span>
+              <h2 class="editable-field font-display text-sm font-bold text-[#1C1C1A]" data-sync="kp-title">Partenaires Clés</h2>
+            </div>
+            <svg class="w-4 h-4 shrink-0" style="color: var(--accent-3);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <ul class="list-disc pl-4 space-y-2.5 text-[12.5px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+            <li class="editable-field" data-sync="kp-1">APC &amp; Wilayas (collectivités pilotes)</li>
+            <li class="editable-field" data-sync="kp-2">Business City &amp; gestionnaires</li>
+            <li class="editable-field" data-sync="kp-3">Opérateurs (SEAAL, Sonelgaz, Netcom)</li>
+            <li class="editable-field" data-sync="kp-4">Cloud DZ, MDN &amp; ANPDP</li>
+          </ul>
+        </article>
+
+        <!-- 02 · KA -->
+        <article class="bmc-block bmc-ka p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#1C1C1A]/20">
+            <div class="flex items-center gap-2">
+              <span class="whitespace-nowrap shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-2);">02 · KA</span>
+              <h2 class="editable-field font-display text-sm font-bold text-[#1C1C1A]" data-sync="ka-title">Activités Clés</h2>
+            </div>
+            <svg class="w-4 h-4 shrink-0" style="color: var(--accent-2);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+          </div>
+          <ul class="list-disc pl-4 space-y-2.5 text-[12.5px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+            <li class="editable-field" data-sync="ka-1">Jumeau 3D &amp; routage A*</li>
+            <li class="editable-field" data-sync="ka-2">Vision IA &amp; floutage Loi 18-07</li>
+            <li class="editable-field" data-sync="ka-3">Priorisation par Impact Score</li>
+            <li class="editable-field" data-sync="ka-4">SaaS J0 → RHCSaaS (P2)</li>
+          </ul>
+        </article>
+
+        <!-- 03 · KR -->
+        <article class="bmc-block bmc-kr p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#1C1C1A]/20">
+            <div class="flex items-center gap-2">
+              <span class="whitespace-nowrap shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-4);">03 · KR</span>
+              <h2 class="editable-field font-display text-sm font-bold text-[#1C1C1A]" data-sync="kr-title">Ressources Clés</h2>
+            </div>
+            <svg class="w-4 h-4 shrink-0" style="color: var(--accent-4);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            </svg>
+          </div>
+          <ul class="list-disc pl-4 space-y-2.5 text-[12.5px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+            <li class="editable-field" data-sync="kr-1">Plateforme 3D &amp; IA maison</li>
+            <li class="editable-field" data-sync="kr-2">Données terrain géolocalisées</li>
+            <li class="editable-field" data-sync="kr-3">Équipe RHCS Innov (USTHB)</li>
+            <li class="editable-field" data-sync="kr-4">Futur RHCSaaS (R · H · C · S)</li>
+          </ul>
+        </article>
+
+        <!-- 04 · VP -->
+        <article class="bmc-block is-vp bmc-vp p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-1.5 pb-2 mb-3 border-b border-[#1C1C1A]/20">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="whitespace-nowrap shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-1);">04 · VP</span>
+              <h2 class="editable-field font-display text-[13px] font-bold text-[#1C1C1A] whitespace-nowrap" data-sync="vp-title">Proposition de Valeur</h2>
+            </div>
+            <svg class="w-4 h-4 shrink-0" style="color: var(--accent-1);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <div class="mb-3 px-2.5 py-2 bg-[#1C1C1A] font-mono text-[11px] font-bold text-[#FCFBF9]">
+            <span class="editable-field" data-sync="vp-hook">Voir l'impact 3D avant de dépenser.</span>
+          </div>
+          <ul class="list-disc pl-4 space-y-2.5 text-[12.5px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+            <li class="editable-field" data-sync="vp-1"><strong>B2G :</strong> Prioriser travaux &amp; ROI public</li>
+            <li class="editable-field" data-sync="vp-2"><strong>B2B :</strong> Suivi chantiers, flottes &amp; ESG</li>
+            <li class="editable-field" data-sync="vp-3"><strong>B2C :</strong> Signalement en &lt;15&nbsp;s</li>
+            <li class="editable-field" data-sync="vp-4"><strong>Jour 1 :</strong> SaaS smartphone, zéro matériel</li>
+          </ul>
+        </article>
+
+        <!-- 05 · CR -->
+        <article class="bmc-block bmc-cr p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#1C1C1A]/20">
+            <div class="flex items-center gap-2">
+              <span class="whitespace-nowrap shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-3);">05 · CR</span>
+              <h2 class="editable-field font-display text-sm font-bold text-[#1C1C1A]" data-sync="cr-title">Relations Clients</h2>
+            </div>
+            <svg class="w-4 h-4 shrink-0" style="color: var(--accent-3);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <ul class="list-disc pl-4 space-y-2.5 text-[12.5px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+            <li class="editable-field" data-sync="cr-1">Démos live &amp; pilotes (3 mois)</li>
+            <li class="editable-field" data-sync="cr-2">Validation humaine APC (7 étapes)</li>
+            <li class="editable-field" data-sync="cr-3">Rapports ESG mensuels (B2B)</li>
+            <li class="editable-field" data-sync="cr-4">Suivi trilingue FR / AR / EN</li>
+          </ul>
+        </article>
+
+        <!-- 06 · CH -->
+        <article class="bmc-block bmc-ch p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#1C1C1A]/20">
+            <div class="flex items-center gap-2">
+              <span class="whitespace-nowrap shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-5);">06 · CH</span>
+              <h2 class="editable-field font-display text-sm font-bold text-[#1C1C1A]" data-sync="ch-title">Canaux</h2>
+            </div>
+            <svg class="w-4 h-4 shrink-0" style="color: var(--accent-5);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </div>
+          <ul class="list-disc pl-4 space-y-2.5 text-[12.5px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+            <li class="editable-field" data-sync="ch-1">Vente directe B2B terrain</li>
+            <li class="editable-field" data-sync="ch-2">Approche B2G (APC &amp; Wilayas)</li>
+            <li class="editable-field" data-sync="ch-3">App citoyenne &amp; campus</li>
+            <li class="editable-field" data-sync="ch-4">Plateforme Web SaaS &amp; API</li>
+          </ul>
+        </article>
+
+        <!-- 07 · CS -->
+        <article class="bmc-block bmc-cs p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-3 border-b border-[#1C1C1A]/20">
+            <div class="flex items-center gap-2">
+              <span class="whitespace-nowrap shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-1);">07 · CS</span>
+              <h2 class="editable-field font-display text-sm font-bold text-[#1C1C1A]" data-sync="cs-title">Segments Clients</h2>
+            </div>
+            <svg class="w-4 h-4 shrink-0" style="color: var(--accent-1);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" />
+            </svg>
+          </div>
+          <ul class="list-disc pl-4 space-y-2.5 text-[12.5px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+            <li class="editable-field" data-sync="cs-1"><strong>B2B Terrain :</strong> Cosider, BTP, SEAAL, Sonelgaz, Transport</li>
+            <li class="editable-field" data-sync="cs-2"><strong>B2B Affaires :</strong> Mobilis, Djezzy, Banques, Hôtels, Aéroport</li>
+            <li class="editable-field" data-sync="cs-3"><strong>B2G :</strong> 1 541 communes &amp; 69 wilayas</li>
+            <li class="editable-field" data-sync="cs-4"><strong>B2C :</strong> Citoyens, étudiants &amp; PMR (Gratuit)</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- RANGÉE BASSE -->
+      <div class="bmc-lower">
+        <!-- 08 · C$ -->
+        <article class="bmc-block p-4">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#1C1C1A]/20">
+            <div class="flex items-center gap-2">
+              <span class="whitespace-nowrap shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 text-[#FCFBF9]" style="background-color: var(--ink);">08 · C$</span>
+              <h2 class="editable-field font-display text-sm font-bold text-[#1C1C1A]" data-sync="cs-cost-title">Structure des Coûts</h2>
+            </div>
+            <span class="font-mono text-[10px] font-semibold text-[#55535B]">AN 1 : 7,4 M DA</span>
+          </div>
+          <ul class="list-disc pl-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-[12.5px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+            <li class="editable-field" data-sync="cost-1">Équipe &amp; R&amp;D (&gt;80 %, réf. SNMG)</li>
+            <li class="editable-field" data-sync="cost-2">Cloud IA local (&lt;6 %, YOLOv8)</li>
+            <li class="editable-field" data-sync="cost-3">Conformité (Lois 18-07 / 23-12)</li>
+            <li class="editable-field" data-sync="cost-4">Extension RHCSaaS (~20 M DA)</li>
+          </ul>
+        </article>
+
+        <!-- 09 · R$ -->
+        <article class="bmc-block p-4">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#1C1C1A]/20">
+            <div class="flex items-center gap-2">
+              <span class="whitespace-nowrap shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-5);">09 · R$</span>
+              <h2 class="editable-field font-display text-sm font-bold text-[#1C1C1A]" data-sync="rev-title">Sources de Revenus</h2>
+            </div>
+            <span class="font-mono text-[10px] font-semibold" style="color: var(--accent-5);">RENTABLE AN 3 : +6,9 M DA</span>
+          </div>
+          <ul class="list-disc pl-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-[12.5px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+            <li class="editable-field" data-sync="rev-1">SaaS B2B : 25k · 60k · 150k DA/mois</li>
+            <li class="editable-field" data-sync="rev-2">B2G : pilote 0,6 M → 1,2 M DA/an</li>
+            <li class="editable-field" data-sync="rev-3">CA 3 ans : 2,9 → 14,3 → 39,5 M DA</li>
+            <li class="editable-field" data-sync="rev-4">Besoin de financement : ~7,2 M DA</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VUE SLIDE 16:9 (1920 × 1080) — ULTRA-LISIBLE & ÉPURÉE                 -->
+  <!-- ===================================================================== -->
+  <section id="viewSlideWrap" class="hidden justify-center p-4 sm:p-6">
+    <div id="slideCanvas" class="px-14 py-9 flex flex-col justify-between">
+
+      <!-- En-tête Slide -->
+      <div class="flex items-center justify-between gap-6 pb-4 border-b-[1.5px] border-[#1C1C1A]">
+        <div class="flex items-center gap-3.5">
+          <svg width="44" height="44" class="w-11 h-11 shrink-0 border-[1.5px] border-[#1C1C1A] shadow-[3px_3px_0px_#1C1C1A]" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+            <rect width="128" height="128" fill="#180D10" />
+            <line x1="62" y1="40" x2="34" y2="88" stroke="#7F1027" stroke-width="17" stroke-linecap="round" />
+            <line x1="62" y1="32" x2="34" y2="80" stroke="#E11D48" stroke-width="17" stroke-linecap="round" />
+            <line x1="63" y1="31" x2="97" y2="93" stroke="#180D10" stroke-width="21" stroke-linecap="round" />
+            <line x1="64" y1="39" x2="97" y2="100" stroke="#7F1027" stroke-width="17" stroke-linecap="round" />
+            <line x1="64" y1="31" x2="97" y2="92" stroke="#F43F5E" stroke-width="17" stroke-linecap="round" />
+            <circle cx="60" cy="80" r="11" stroke="#F43F5E" stroke-width="5.5" />
+            <circle cx="60" cy="80" r="3.2" fill="#F43F5E" />
+          </svg>
+          <div>
+            <div class="flex items-baseline gap-3">
+              <h1 class="editable-field font-display text-[30px] font-bold tracking-tight text-[#1C1C1A] leading-none" data-sync="bmc-title">
+                BUSINESS MODEL CANVAS
+              </h1>
+              <span class="font-mono text-sm font-bold uppercase tracking-wider" style="color: var(--accent-1);">MADINA TWIN × VISIONURBAIN</span>
+              <span class="font-arabic text-xl font-bold" dir="rtl" style="color: var(--accent-1);">توأم المدينة</span>
+            </div>
+            <p class="editable-field mt-1 text-[14px] text-[#55535B]" data-sync="bmc-sub">
+              Modèle Hybride B2B + B2G — SaaS dès J0 vers RHCSaaS (1–3 ans)
+            </p>
+          </div>
+        </div>
+
+        <span class="bg-[#FCFBF9] border-[1.5px] border-[#1C1C1A] px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#1C1C1A] shadow-[3px_3px_0px_#1C1C1A]">
+          IDEATHON OMC 2026
+        </span>
+      </div>
+
+      <!-- Grille 9 Blocs 16:9 -->
+      <div class="my-auto py-3">
+        <div class="bmc-upper" style="height: 580px;">
+
+          <!-- 01 KP -->
+          <article class="bmc-block bmc-kp p-5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3.5 border-b border-[#1C1C1A]/20">
+              <div class="flex items-center gap-2">
+                <span class="whitespace-nowrap shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-3);">01 · KP</span>
+                <h2 class="editable-field font-display text-[16px] font-bold text-[#1C1C1A]" data-sync="kp-title">Partenaires Clés</h2>
+              </div>
+              <svg class="w-4 h-4 shrink-0" style="color: var(--accent-3);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <ul class="list-disc pl-5 space-y-3.5 text-[14px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+              <li class="editable-field" data-sync="kp-1">APC &amp; Wilayas (collectivités pilotes)</li>
+              <li class="editable-field" data-sync="kp-2">Business City &amp; gestionnaires</li>
+              <li class="editable-field" data-sync="kp-3">Opérateurs (SEAAL, Sonelgaz, Netcom)</li>
+              <li class="editable-field" data-sync="kp-4">Cloud DZ, MDN &amp; ANPDP</li>
+            </ul>
+          </article>
+
+          <!-- 02 KA -->
+          <article class="bmc-block bmc-ka p-5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#1C1C1A]/20">
+              <div class="flex items-center gap-2">
+                <span class="whitespace-nowrap shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-2);">02 · KA</span>
+                <h2 class="editable-field font-display text-[16px] font-bold text-[#1C1C1A]" data-sync="ka-title">Activités Clés</h2>
+              </div>
+              <svg class="w-4 h-4 shrink-0" style="color: var(--accent-2);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+            </div>
+            <ul class="list-disc pl-5 space-y-3 text-[14px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+              <li class="editable-field" data-sync="ka-1">Jumeau 3D &amp; routage A*</li>
+              <li class="editable-field" data-sync="ka-2">Vision IA &amp; floutage Loi 18-07</li>
+              <li class="editable-field" data-sync="ka-3">Priorisation par Impact Score</li>
+              <li class="editable-field" data-sync="ka-4">SaaS J0 → RHCSaaS (P2)</li>
+            </ul>
+          </article>
+
+          <!-- 03 KR -->
+          <article class="bmc-block bmc-kr p-5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#1C1C1A]/20">
+              <div class="flex items-center gap-2">
+                <span class="whitespace-nowrap shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-4);">03 · KR</span>
+                <h2 class="editable-field font-display text-[16px] font-bold text-[#1C1C1A]" data-sync="kr-title">Ressources Clés</h2>
+              </div>
+              <svg class="w-4 h-4 shrink-0" style="color: var(--accent-4);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              </svg>
+            </div>
+            <ul class="list-disc pl-5 space-y-3 text-[14px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+              <li class="editable-field" data-sync="kr-1">Plateforme 3D &amp; IA maison</li>
+              <li class="editable-field" data-sync="kr-2">Données terrain géolocalisées</li>
+              <li class="editable-field" data-sync="kr-3">Équipe RHCS Innov (USTHB)</li>
+              <li class="editable-field" data-sync="kr-4">Futur RHCSaaS (R · H · C · S)</li>
+            </ul>
+          </article>
+
+          <!-- 04 VP -->
+          <article class="bmc-block is-vp bmc-vp p-5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3.5 border-b border-[#1C1C1A]/20">
+              <div class="flex items-center gap-2">
+                <span class="whitespace-nowrap shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-1);">04 · VP</span>
+                <h2 class="editable-field font-display text-[16px] font-bold text-[#1C1C1A] whitespace-nowrap" data-sync="vp-title">Proposition de Valeur</h2>
+              </div>
+              <svg class="w-4 h-4 shrink-0" style="color: var(--accent-1);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <div class="mb-4 px-3 py-2.5 bg-[#1C1C1A] font-mono text-[12.5px] font-bold text-[#FCFBF9]">
+              <span class="editable-field" data-sync="vp-hook">Voir l'impact 3D avant de dépenser.</span>
+            </div>
+            <ul class="list-disc pl-5 space-y-3.5 text-[14px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+              <li class="editable-field" data-sync="vp-1"><strong>B2G :</strong> Prioriser travaux &amp; ROI public</li>
+              <li class="editable-field" data-sync="vp-2"><strong>B2B :</strong> Suivi chantiers, flottes &amp; ESG</li>
+              <li class="editable-field" data-sync="vp-3"><strong>B2C :</strong> Signalement en &lt;15&nbsp;s</li>
+              <li class="editable-field" data-sync="vp-4"><strong>Jour 1 :</strong> SaaS smartphone, zéro matériel</li>
+            </ul>
+          </article>
+
+          <!-- 05 CR -->
+          <article class="bmc-block bmc-cr p-5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#1C1C1A]/20">
+              <div class="flex items-center gap-2">
+                <span class="whitespace-nowrap shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-3);">05 · CR</span>
+                <h2 class="editable-field font-display text-[16px] font-bold text-[#1C1C1A]" data-sync="cr-title">Relations Clients</h2>
+              </div>
+              <svg class="w-4 h-4 shrink-0" style="color: var(--accent-3);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <ul class="list-disc pl-5 space-y-3 text-[14px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+              <li class="editable-field" data-sync="cr-1">Démos live &amp; pilotes (3 mois)</li>
+              <li class="editable-field" data-sync="cr-2">Validation humaine APC (7 étapes)</li>
+              <li class="editable-field" data-sync="cr-3">Rapports ESG mensuels (B2B)</li>
+              <li class="editable-field" data-sync="cr-4">Suivi trilingue FR / AR / EN</li>
+            </ul>
+          </article>
+
+          <!-- 06 CH -->
+          <article class="bmc-block bmc-ch p-5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#1C1C1A]/20">
+              <div class="flex items-center gap-2">
+                <span class="whitespace-nowrap shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-5);">06 · CH</span>
+                <h2 class="editable-field font-display text-[16px] font-bold text-[#1C1C1A]" data-sync="ch-title">Canaux</h2>
+              </div>
+              <svg class="w-4 h-4 shrink-0" style="color: var(--accent-5);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </div>
+            <ul class="list-disc pl-5 space-y-3 text-[14px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+              <li class="editable-field" data-sync="ch-1">Vente directe B2B terrain</li>
+              <li class="editable-field" data-sync="ch-2">Approche B2G (APC &amp; Wilayas)</li>
+              <li class="editable-field" data-sync="ch-3">App citoyenne &amp; campus</li>
+              <li class="editable-field" data-sync="ch-4">Plateforme Web SaaS &amp; API</li>
+            </ul>
+          </article>
+
+          <!-- 07 CS -->
+          <article class="bmc-block bmc-cs p-5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3.5 border-b border-[#1C1C1A]/20">
+              <div class="flex items-center gap-2">
+                <span class="whitespace-nowrap shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-1);">07 · CS</span>
+                <h2 class="editable-field font-display text-[16px] font-bold text-[#1C1C1A]" data-sync="cs-title">Segments Clients</h2>
+              </div>
+              <svg class="w-4 h-4 shrink-0" style="color: var(--accent-1);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" />
+              </svg>
+            </div>
+            <ul class="list-disc pl-5 space-y-3.5 text-[14px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+              <li class="editable-field" data-sync="cs-1"><strong>B2B Terrain :</strong> Cosider, BTP, SEAAL, Sonelgaz, Transport</li>
+              <li class="editable-field" data-sync="cs-2"><strong>B2B Affaires :</strong> Mobilis, Djezzy, Banques, Hôtels, Aéroport</li>
+              <li class="editable-field" data-sync="cs-3"><strong>B2G :</strong> 1 541 communes &amp; 69 wilayas</li>
+              <li class="editable-field" data-sync="cs-4"><strong>B2C :</strong> Citoyens, étudiants &amp; PMR (Gratuit)</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Rangée basse 16:9 -->
+        <div class="bmc-lower">
+          <article class="bmc-block p-5">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#1C1C1A]/20">
+              <div class="flex items-center gap-2">
+                <span class="whitespace-nowrap shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 text-[#FCFBF9]" style="background-color: var(--ink);">08 · C$</span>
+                <h2 class="editable-field font-display text-[16px] font-bold text-[#1C1C1A]" data-sync="cs-cost-title">Structure des Coûts</h2>
+              </div>
+              <span class="font-mono text-[11px] font-semibold text-[#55535B]">AN 1 : 7,4 M DA</span>
+            </div>
+            <ul class="list-disc pl-5 grid grid-cols-2 gap-x-6 gap-y-2.5 text-[14px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+              <li class="editable-field" data-sync="cost-1">Équipe &amp; R&amp;D (&gt;80 %, réf. SNMG)</li>
+              <li class="editable-field" data-sync="cost-2">Cloud IA local (&lt;6 %, YOLOv8)</li>
+              <li class="editable-field" data-sync="cost-3">Conformité (Lois 18-07 / 23-12)</li>
+              <li class="editable-field" data-sync="cost-4">Extension RHCSaaS (~20 M DA)</li>
+            </ul>
+          </article>
+
+          <article class="bmc-block p-5">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#1C1C1A]/20">
+              <div class="flex items-center gap-2">
+                <span class="whitespace-nowrap shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 text-[#FCFBF9]" style="background-color: var(--accent-5);">09 · R$</span>
+                <h2 class="editable-field font-display text-[16px] font-bold text-[#1C1C1A]" data-sync="rev-title">Sources de Revenus</h2>
+              </div>
+              <span class="font-mono text-[11px] font-semibold" style="color: var(--accent-5);">RENTABLE AN 3 : +6,9 M DA</span>
+            </div>
+            <ul class="list-disc pl-5 grid grid-cols-2 gap-x-6 gap-y-2.5 text-[14px] leading-snug text-[#1C1C1A] marker:text-[#1C1C1A]">
+              <li class="editable-field" data-sync="rev-1">SaaS B2B : 25k · 60k · 150k DA/mois</li>
+              <li class="editable-field" data-sync="rev-2">B2G : pilote 0,6 M → 1,2 M DA/an</li>
+              <li class="editable-field" data-sync="rev-3">CA 3 ans : 2,9 → 14,3 → 39,5 M DA</li>
+              <li class="editable-field" data-sync="rev-4">Besoin de financement : ~7,2 M DA</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- Pied de Slide minimaliste -->
+      <div class="pt-3 border-t-[1.5px] border-[#1C1C1A] flex items-center justify-between gap-6 font-mono text-[11px] text-[#55535B]">
+        <span><strong class="text-[#1C1C1A]">RHCSaaS</strong> = Robotics + Hardware + Computing + Software (1–3 ans)</span>
+        <span class="editable-field font-semibold" style="color: var(--accent-1);" data-sync="bmc-slogan">“Why go to Tokyo when we can build it here? The future doesn't need a visa.”</span>
+        <span>RHCS Innov · USTHB</span>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleEditBtn = document.getElementById('toggleEditBtn');
+      const editBtnLabel = document.getElementById('editBtnLabel');
+      const editNotice = document.getElementById('editNotice');
+      const printBtn = document.getElementById('printBtn');
+      const paletteBtns = document.querySelectorAll('.palette-btn');
+      const viewBtns = document.querySelectorAll('.view-btn');
+      const editableFields = document.querySelectorAll('.editable-field');
+
+      let isEditing = false;
+
+      function setPalette(palette) {
+        if (!palette) return;
+        root.setAttribute('data-palette', palette);
+        paletteBtns.forEach((b) => {
+          const active = b.getAttribute('data-set-palette') === palette;
+          b.classList.toggle('is-selected', active);
+          b.classList.toggle('text-[#1C1C1A]', !active);
+        });
+      }
+
+      function setView(view) {
+        const isSlide = view === 'slide';
+        document.body.classList.toggle('view-slide', isSlide);
+        viewBtns.forEach((b) => {
+          const active = b.getAttribute('data-set-view') === view;
+          b.classList.toggle('is-selected', active);
+          b.classList.toggle('text-[#1C1C1A]', !active);
+        });
+      }
+
+      paletteBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setPalette(btn.getAttribute('data-set-palette')));
+      });
+
+      viewBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setView(btn.getAttribute('data-set-view')));
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const hash = (window.location.hash || '').toLowerCase();
+      if (params.get('palette')) setPalette(params.get('palette'));
+      if (hash.includes('violet')) setPalette('violet-editorial');
+      if (params.get('view') === 'slide' || hash.includes('slide')) setView('slide');
+      if (params.get('clean') === '1' || hash.includes('clean')) document.body.classList.add('is-clean');
+      if (params.get('diagram') === '1' || hash.includes('diagram')) {
+        document.body.classList.add('is-clean', 'is-diagram');
+      }
+
+      editableFields.forEach((el) => {
+        el.addEventListener('input', () => {
+          const key = el.getAttribute('data-sync');
+          if (!key) return;
+          document.querySelectorAll(`.editable-field[data-sync="${key}"]`).forEach((other) => {
+            if (other !== el) other.textContent = el.textContent;
+          });
+        });
+      });
+
+      toggleEditBtn.addEventListener('click', () => {
+        isEditing = !isEditing;
+        editableFields.forEach((el) => {
+          el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+          el.setAttribute('spellcheck', 'false');
+        });
+        toggleEditBtn.classList.toggle('is-pressed', isEditing);
+        editBtnLabel.textContent = isEditing ? 'Terminer' : 'Mode Édition';
+        editNotice.classList.toggle('hidden', !isEditing);
+      });
+
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { Compass, Eye, Footprints, Layers, ScanLine } from "lucide-react";
+import { Compass, Eye, Footprints, GraduationCap, Layers, ScanLine } from "lucide-react";
 import { UI_STRINGS } from "../madina/i18n";
 import {
   useUrbanStore,
@@ -10,6 +10,7 @@ const PRESETS: { id: CameraPreset; icon: typeof Compass }[] = [
   { id: "perspective", icon: Compass },
   { id: "aerial", icon: Eye },
   { id: "street", icon: Footprints },
+  { id: "usthb", icon: GraduationCap },
 ];
 
 const RENDER_MODES: RenderMode[] = ["solid", "blueprint"];
@@ -31,7 +32,9 @@ export function CameraControlsBar() {
       ? strings.presetPerspective
       : id === "aerial"
         ? strings.presetAerial
-        : strings.presetStreet;
+        : id === "usthb"
+          ? strings.presetUsthb
+          : strings.presetStreet;
 
   return (
     <div className="viewport-dock" aria-label="Contrôles de la scène 3D">

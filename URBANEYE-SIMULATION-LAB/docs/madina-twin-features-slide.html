@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core Features &amp; Innovation — Madina Twin (Elegance Flat 2D Slide)</title>
+
+  <!-- Typography Pairing (Aesthetics Rule: Max 2 Harmonious Sans Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* PURE FLAT 2D ELEGANCE FORMULA (60% White/Neutral · 30% Slate/Ink · 10% Accent) */
+    body {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    #slideCanvas {
+      width: 1920px;
+      height: 1080px;
+      background-color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media screen {
+      body:not(.is-clean) #slideOuter {
+        padding: 24px;
+        display: flex;
+        justify-content: center;
+      }
+      body:not(.is-clean) #slideCanvas {
+        width: 100%;
+        max-width: 1360px;
+        height: auto;
+        min-height: 765px;
+        border: 1.5px solid #E2E8F0;
+        border-radius: 16px;
+      }
+    }
+
+    body.is-clean {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #FFFFFF !important;
+      overflow: hidden !important;
+    }
+    body.is-clean .no-print { display: none !important; }
+    body.is-clean #slideOuter { padding: 0 !important; margin: 0 !important; }
+    body.is-clean #slideCanvas {
+      width: 1920px !important;
+      height: 1080px !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    /* Standalone right-side flat 2D showcase export (#visual) */
+    body.is-visual .no-vis { display: none !important; }
+    body.is-visual #slideOuter {
+      padding: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+    }
+    body.is-visual #slideCanvas {
+      width: 100% !important;
+      height: 100% !important;
+      padding: 20px !important;
+      background: #FFFFFF !important;
+    }
+    body.is-visual #mainGrid {
+      display: block !important;
+      height: 100% !important;
+      margin: 0 !important;
+    }
+    body.is-visual #visualCol {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    body.is-visual #visualCard {
+      height: 100% !important;
+    }
+
+    [contenteditable="true"] {
+      outline: 2px dashed #0284C7;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- TOOLBAR (hidden on PNG export) -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#0284C7]"></span>
+        <span>Slide 4 · Core Features &amp; Innovation (Flat 2D · Elegance Formula)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggleEditBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer">
+          Edit Text
+        </button>
+        <button id="printBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 16:9 SLIDE CANVAS (1920 × 1080) -->
+  <main id="slideOuter">
+    <section id="slideCanvas" class="px-20 py-14 flex flex-col justify-between">
+
+      <!-- CONSISTENT CANVA DECK ACCENT CIRCLES (Strict Flat 2D, tucked cleanly at corners) -->
+      <svg class="no-vis pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1920 1080" fill="none" aria-hidden="true">
+        <circle cx="1878" cy="18" r="98" fill="#2DD4BF" />
+        <circle cx="1912" cy="185" r="24" fill="#0284C7" />
+        <circle cx="1872" cy="1058" r="108" fill="#0369A1" />
+        <circle cx="24" cy="1044" r="42" fill="#6EE7B7" />
+      </svg>
+
+      <!-- HEADER (Editorial Hierarchy & Breathing Space) -->
+      <header class="no-vis relative z-10 flex items-start justify-between">
+        <div>
+          <h1 class="editable-field font-display text-[50px] font-extrabold tracking-tight text-slate-900 leading-none">
+            Core Features &amp; Innovation
+          </h1>
+          <div class="mt-4 h-[5px] w-44 rounded-full" style="background: linear-gradient(90deg, #0284C7 0%, #2DD4BF 100%);"></div>
+        </div>
+
+        <!-- 3 Flat Solid Accent Dots (zero 3D shading) -->
+        <div class="flex items-center gap-3 pt-1 mr-14" aria-hidden="true">
+          <span class="w-4 h-4 rounded-full bg-[#0284C7]"></span>
+          <span class="w-4 h-4 rounded-full bg-[#6D28D9] -mt-2.5"></span>
+          <span class="w-4 h-4 rounded-full bg-[#10B981] mt-2"></span>
+        </div>
+      </header>
+
+      <!-- MAIN GOLDEN-RATIO SPLIT GRID (~42% F-PATTERN FEATURE LIST | ~58% SINGLE FOCAL VISUAL) -->
+      <div id="mainGrid" class="relative z-10 grid grid-cols-12 gap-14 items-center my-auto">
+
+        <!-- LEFT: 4 ESSENTIALIST FEATURE ITEMS (Clean spacing, zero noisy nested borders) -->
+        <div class="no-vis col-span-5 divide-y divide-slate-100">
+
+          <!-- 1. Real-Time Sync -->
+          <article class="pb-7 flex items-start gap-5">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-[#F3E8FF] border border-[#E9D5FF] flex items-center justify-center text-[#6D28D9]">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="6" height="6" rx="1" />
+                <rect x="14" y="14" width="6" height="6" rx="1" />
+                <path d="M14 7h3a2 2 0 0 1 2 2v1" />
+                <path d="M10 17H7a2 2 0 0 1-2-2v-1" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="editable-field font-display text-[23px] font-bold text-slate-900 leading-snug">
+                Real-Time Field-to-Hub Sync
+              </h2>
+              <p class="editable-field mt-1 text-[16px] leading-relaxed text-slate-500">
+                Geo-tagged citizen pins synced in <strong class="text-slate-700 font-semibold">&lt;15s</strong> from mobile.
+              </p>
+            </div>
+          </article>
+
+          <!-- 2. Computer Vision Detection -->
+          <article class="py-7 flex items-start gap-5">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-[#E0F2FE] border border-[#BAE6FD] flex items-center justify-center text-[#0284C7]">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 8V6a2 2 0 0 1 2-2h2" />
+                <path d="M4 16v2a2 2 0 0 0 2 2h2" />
+                <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+                <path d="M16 20h2a2 2 0 0 0 2-2v-2" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="editable-field font-display text-[23px] font-bold text-slate-900 leading-snug">
+                Computer Vision Detection
+              </h2>
+              <p class="editable-field mt-1 text-[16px] leading-relaxed text-slate-500">
+                Auto-classifies potholes &amp; leaks + Law 18-07 privacy blur.
+              </p>
+            </div>
+          </article>
+
+          <!-- 3. Predictive Failure Heatmaps -->
+          <article class="py-7 flex items-start gap-5">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-[#FFE4E6] border border-[#FECDD3] flex items-center justify-center text-[#E11D48]">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="editable-field font-display text-[23px] font-bold text-slate-900 leading-snug">
+                Predictive Failure Heatmaps
+              </h2>
+              <p class="editable-field mt-1 text-[16px] leading-relaxed text-slate-500">
+                Impact Score forecasts recurring road &amp; utility hotspots.
+              </p>
+            </div>
+          </article>
+
+          <!-- 4. Closed-Loop Citizen Proof -->
+          <article class="pt-7 flex items-start gap-5">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-[#D1FAE5] border border-[#A7F3D0] flex items-center justify-center text-[#059669]">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="8.5 12.5 11 15 16 9.5" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="editable-field font-display text-[23px] font-bold text-slate-900 leading-snug">
+                Closed-Loop Citizen Proof
+              </h2>
+              <p class="editable-field mt-1 text-[16px] leading-relaxed text-slate-500">
+                APC repair verification with before-after photo confirmation.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- RIGHT: CLEAN FOCAL POINT — REAL MOBILE APP + REAL BAB EZZOUAR 2D MAP (FLAT 2D, ZERO 3D) -->
+        <div id="visualCol" class="col-span-7">
+          <div id="visualCard" class="rounded-[24px] bg-[#F8FAFC] border-[1.5px] border-slate-200 p-7 flex items-center justify-between gap-5">
+
+            <!-- 1. REAL APP MOBILE CAPTURE -->
+            <div class="w-[272px] shrink-0 flex flex-col items-center gap-3">
+              <div class="rounded-[34px] overflow-hidden border border-slate-200 bg-white">
+                <img src="real-app-mobile.png" alt="Madina Twin Real Citizen Mobile App" class="w-full h-auto block" />
+              </div>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-[12px] font-semibold text-slate-700">
+                <span class="w-2 h-2 rounded-full bg-[#6D28D9]"></span>
+                Citizen Capture (&lt;15s)
+              </span>
+            </div>
+
+            <!-- Flat 2D Guidance Sync Connector -->
+            <div class="shrink-0 flex flex-col items-center gap-1.5" aria-hidden="true">
+              <div class="px-2.5 py-1 rounded-full bg-[#0284C7] text-white text-[11px] font-bold tracking-wide">
+                GPS + AI
+              </div>
+              <svg width="56" height="16" viewBox="0 0 56 16" fill="none">
+                <line x1="2" y1="8" x2="46" y2="8" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round" />
+                <polygon points="54,8 43,2 43,14" fill="#0284C7" />
+              </svg>
+            </div>
+
+            <!-- 2. REAL 2D BAB EZZOUAR OPENSTREETMAP + CLOSED-LOOP PROOF BAR -->
+            <div class="flex-1 min-w-0 flex flex-col gap-4">
+              <div class="rounded-[18px] overflow-hidden border border-slate-200 bg-white">
+                <img src="real-app-map.png" alt="Madina Twin Real Bab Ezzouar 2D Map & AI Geofence" class="w-full h-auto block" />
+              </div>
+
+              <!-- Concise Flat Before-After Verification Strip -->
+              <div class="rounded-[16px] bg-white border border-slate-200 px-4 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-full bg-[#FFE4E6] text-[#E11D48] text-[11.5px] font-bold">
+                    Heatmap Alert
+                  </span>
+                  <span class="text-slate-400 text-xs font-bold">→</span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#D1FAE5] text-[#059669] text-[11.5px] font-bold">
+                    APC Verified Proof ✓
+                  </span>
+                </div>
+                <span class="text-[11.5px] font-semibold text-slate-500 whitespace-nowrap">
+                  Law 18-07 Blur
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom breathing spacer -->
+      <div class="no-vis h-4"></div>
+
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const hash = (window.location.hash || '').toLowerCase();
+      if (hash.includes('slide') || hash.includes('clean')) document.body.classList.add('is-clean');
+      if (hash.includes('visual')) document.body.classList.add('is-clean', 'is-visual');
+
+      const toggleEditBtn = document.getElementById('toggleEditBtn');
+      const editables = document.querySelectorAll('.editable-field');
+      let editing = false;
+      if (toggleEditBtn) {
+        toggleEditBtn.addEventListener('click', () => {
+          editing = !editing;
+          editables.forEach((n) => {
+            n.setAttribute('contenteditable', editing ? 'true' : 'false');
+            n.setAttribute('spellcheck', 'false');
+          });
+          toggleEditBtn.textContent = editing ? 'Done' : 'Edit Text';
+        });
+      }
+
+      const printBtn = document.getElementById('printBtn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+      }
+    })();
+  </script>
+</body>
+</html>

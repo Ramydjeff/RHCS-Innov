@@ -37,6 +37,7 @@ export const UI_STRINGS: Record<
     presetPerspective: string;
     presetAerial: string;
     presetStreet: string;
+    presetUsthb: string;
     renderLabel: string;
     renderSolid: string;
     renderBlueprint: string;
@@ -98,6 +99,7 @@ export const UI_STRINGS: Record<
     presetPerspective: "Perspective",
     presetAerial: "Aérienne",
     presetStreet: "Piétonne",
+    presetUsthb: "USTHB 3D",
     renderLabel: "RENDU",
     renderSolid: "Solide",
     renderBlueprint: "Blueprint",
@@ -158,6 +160,7 @@ export const UI_STRINGS: Record<
     presetPerspective: "Perspective",
     presetAerial: "Aerial",
     presetStreet: "Street",
+    presetUsthb: "USTHB 3D",
     renderLabel: "RENDER",
     renderSolid: "Solid",
     renderBlueprint: "Blueprint",
@@ -218,6 +221,7 @@ export const UI_STRINGS: Record<
     presetPerspective: "منظور",
     presetAerial: "علوي",
     presetStreet: "شارع",
+    presetUsthb: "جامعة USTHB",
     renderLabel: "العرض",
     renderSolid: "صلب",
     renderBlueprint: "مخطط",

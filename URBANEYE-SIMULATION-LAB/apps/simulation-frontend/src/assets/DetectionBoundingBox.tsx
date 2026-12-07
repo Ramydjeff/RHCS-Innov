@@ -43,9 +43,8 @@ export function DetectionBoundingBox({
         />
       </mesh>
       <Html
-        position={[0, bh + 1.8, 0]}
+        position={[0, bh + 1.4, 0]}
         center
-        distanceFactor={125}
         zIndexRange={[10, 0]}
       >
         <div className={`cv-tag ${isSelected ? "cv-tag-selected" : ""}`}>

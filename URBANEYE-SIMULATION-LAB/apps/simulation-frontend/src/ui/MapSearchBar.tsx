@@ -23,7 +23,12 @@ export function MapSearchBar() {
       selectProblem(item.id, true);
     } else {
       selectAsset(item.id);
-      focusCameraOn(item.position, [44, 34, 44]);
+      const matched = assets.find((a) => a.asset_id === item.id);
+      const maxSpan = matched
+        ? Math.max(matched.dimensions[0], matched.dimensions[2])
+        : 44;
+      const dist = Math.min(180, Math.max(44, Math.round(maxSpan * 0.95)));
+      focusCameraOn(item.position, [dist, Math.round(dist * 0.72), dist]);
     }
     setQuery(item.title);
     setOpen(false);

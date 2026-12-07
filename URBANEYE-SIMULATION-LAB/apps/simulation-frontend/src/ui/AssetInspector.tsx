@@ -538,7 +538,11 @@ export function AssetInspector({ asset }: AssetInspectorProps) {
           <button
             type="button"
             className="btn-charcoal-sm"
-            onClick={() => focusCameraOn(asset.position, [42, 32, 42])}
+            onClick={() => {
+              const span = Math.max(asset.dimensions[0], asset.dimensions[2]);
+              const d = Math.min(180, Math.max(42, Math.round(span * 0.95)));
+              focusCameraOn(asset.position, [d, Math.round(d * 0.72), d]);
+            }}
           >
             <Crosshair size={13} />
             <span>Centrer caméra</span>

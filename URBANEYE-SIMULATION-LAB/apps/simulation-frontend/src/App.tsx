@@ -1,5 +1,15 @@
 import { useEffect, useRef } from "react";
-import { AlertTriangle, CheckCircle2, Map, Play, RotateCcw, X } from "lucide-react";
+import {
+  AlertTriangle,
+  Boxes,
+  Brain,
+  CheckCircle2,
+  Map,
+  Play,
+  RotateCcw,
+  Smartphone,
+  X,
+} from "lucide-react";
 import { AssetManager } from "./core/AssetManager";
 import { CameraControlsBar } from "./controls/CameraControlsBar";
 import { BAB_EZZOUAR_PERIMETER } from "./geospatial/GeoReference";
@@ -17,6 +27,22 @@ import { FieldUpdatePanel } from "./ui/FieldUpdatePanel";
 import { MadinaTwinPanel } from "./ui/MadinaTwinPanel";
 import { MapSearchBar } from "./ui/MapSearchBar";
 import { MapsDirectWidget } from "./ui/MapsDirectWidget";
+import {
+  ActiveMiniProjectMapCard,
+  TopMiniProjectsSwitcher,
+} from "./ui/MiniProjectMapBar";
+import { VisionUrbainHub } from "./ui/VisionUrbainHub";
+import { AiWorkspaceModal } from "./ui/AiWorkspaceModal";
+import {
+  MobileAppPrototypeDock,
+  MobileAppPrototypeModal,
+} from "./ui/MobileAppPrototype";
+import {
+  initPlatformMobileSync,
+  isPendingVerification,
+  useMobilePrototypeStore,
+} from "./madina/mobilePrototypeStore";
+import { VISION_URBAIN_MINI_PROJECTS } from "./madina/visionUrbainScenes";
 import "./App.css";
 
 function App() {
@@ -38,12 +64,29 @@ function App() {
   const startDemo = useUrbanStore((state) => state.startDemo);
   const mapsDirectOpen = useUrbanStore((state) => state.mapsDirectOpen);
   const setMapsDirectOpen = useUrbanStore((state) => state.setMapsDirectOpen);
+  const visionUrbainOpen = useUrbanStore((state) => state.visionUrbainOpen);
+  const setVisionUrbainOpen = useUrbanStore((state) => state.setVisionUrbainOpen);
+  const aiPageOpen = useUrbanStore((state) => state.aiPageOpen);
+  const setAiPageOpen = useUrbanStore((state) => state.setAiPageOpen);
+  const setAiFocusedReportId = useUrbanStore(
+    (state) => state.setAiFocusedReportId
+  );
+  const mobileAppOpen = useUrbanStore((state) => state.mobileAppOpen);
+  const setMobileAppOpen = useUrbanStore((state) => state.setMobileAppOpen);
+  const activeMiniProjectId = useUrbanStore((state) => state.activeMiniProjectId);
+  const selectMiniProject = useUrbanStore((state) => state.selectMiniProject);
   const gpsVerificationStatus = useUrbanStore(
     (state) => state.gpsVerificationStatus
   );
   const clearGpsStatus = useUrbanStore((state) => state.clearGpsStatus);
   const activeUserRole = useUrbanStore((state) => state.activeUserRole);
   const setActiveUserRole = useUrbanStore((state) => state.setActiveUserRole);
+  const mobileReports = useMobilePrototypeStore((state) => state.reports);
+  const mobilePendingCount = mobileReports.filter(isPendingVerification).length;
+
+  useEffect(() => {
+    initPlatformMobileSync();
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = uiLang;
@@ -60,6 +103,13 @@ function App() {
 
   const selectedAsset = AssetManager.getById(assets, selectedAssetId);
   const openProblemsCount = problems.filter((p) => !p.resolved).length;
+  const aiPendingReports = citizenReports.filter(
+    (r) =>
+      r.status === "En vérification" ||
+      r.status === "Reçu" ||
+      r.aiVerificationNote?.includes("استلام الذكاء")
+  );
+  const latestAiPendingReport = aiPendingReports[0];
   const isTerrainSubTab =
     activeTab === "layers" || activeTab === "updates" || activeTab === "registry";
 
@@ -99,7 +149,15 @@ function App() {
                   className={`nav-pill-btn ${sceneCompareMode === mode ? "active" : ""}`}
                   onClick={() => setSceneCompareMode(mode)}
                 >
-                  {mode === "reality" ? t.reality : mode === "split" ? t.split : t.optimized}
+                  {mode === "reality"
+                    ? activeMiniProjectId
+                      ? "Sans l'idée"
+                      : t.reality
+                    : mode === "split"
+                      ? t.split
+                      : activeMiniProjectId
+                        ? "Avec Madina Twin"
+                        : t.optimized}
                 </button>
               ))}
             </div>
@@ -122,11 +180,47 @@ function App() {
 
             <button
               type="button"
+              className={`cta-pill ${visionUrbainOpen || activeMiniProjectId ? "cta-demo" : "cta-vision-btn"}`}
+              onClick={() => setVisionUrbainOpen(!visionUrbainOpen)}
+            >
+              <Boxes size={13} />
+              <span>VisionUrbain</span>
+              <span className="vision-count-badge">{VISION_URBAIN_MINI_PROJECTS.length}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`cta-pill ${aiPageOpen ? "cta-demo" : "cta-ai-btn"}`}
+              onClick={() => setAiPageOpen(!aiPageOpen)}
+              title="Voir et visualiser les demandes déjà envoyées et reçues par l'IA"
+            >
+              <Brain size={13} />
+              <span>Page IA</span>
+              {aiPendingReports.length > 0 && (
+                <span className="vision-count-badge">{aiPendingReports.length}</span>
+              )}
+            </button>
+
+            <button
+              type="button"
               className={`cta-pill ${mapsDirectOpen ? "cta-demo" : "cta-maps-btn"}`}
               onClick={() => setMapsDirectOpen(!mapsDirectOpen)}
             >
               <Map size={13} />
-              <span>Maps Direct</span>
+              <span>Maps</span>
+            </button>
+
+            <button
+              type="button"
+              className={`cta-pill ${mobileAppOpen ? "cta-demo" : "cta-mobile-btn"}`}
+              onClick={() => setMobileAppOpen(!mobileAppOpen)}
+              title="Ouvrir l'application mobile citoyenne & espace employé connectée à la carte 3D"
+            >
+              <Smartphone size={13} />
+              <span>App Mobile</span>
+              {mobilePendingCount > 0 && (
+                <span className="mobile-count-badge">{mobilePendingCount}</span>
+              )}
             </button>
 
             <div className="lang-pills" role="group" aria-label="Langue">
@@ -145,16 +239,21 @@ function App() {
             <button
               type="button"
               className="cta-pill cta-demo"
+              title="Lancer la visite guidée"
               onClick={() => startDemo()}
             >
               <Play size={12} />
-              <span>Visite guidée</span>
+              <span>Démo</span>
             </button>
 
             <button
               type="button"
               className="cta-pill"
               onClick={() => {
+                selectMiniProject(null);
+                setVisionUrbainOpen(false);
+                setAiPageOpen(false);
+                setMobileAppOpen(false);
                 selectAsset(null);
                 selectProblem(null);
                 clearGpsStatus();
@@ -189,11 +288,36 @@ function App() {
                 {openProblemsCount} PROBLÈMES VÉRIFIÉS · CARTE SANS TRAFIC
               </span>
             </div>
+
+            {latestAiPendingReport && (
+              <button
+                type="button"
+                className="stage-status-chip"
+                style={{
+                  cursor: "pointer",
+                  border: "1px solid rgba(52, 211, 153, 0.55)",
+                  background: "rgba(6, 78, 59, 0.84)",
+                  color: "#d1fae5",
+                }}
+                onClick={() => {
+                  setAiFocusedReportId(latestAiPendingReport.id);
+                  setAiPageOpen(true);
+                }}
+                title="Voir cette demande reçue dans Page IA"
+              >
+                <Brain size={12} />
+                <span>Reçue IA : {latestAiPendingReport.id}</span>
+              </button>
+            )}
           </div>
+
+          <TopMiniProjectsSwitcher />
 
           <div className="city-canvas-wrap" ref={canvasWrapRef} dir="ltr">
             <CityScene onSelectId={(id) => selectAsset(id)} />
             <CompareOverlay containerRef={canvasWrapRef} />
+            <ActiveMiniProjectMapCard />
+            <MobileAppPrototypeDock />
 
             {/* AI Geofence Alert Toast on 3D Stage */}
             {gpsVerificationStatus && (
@@ -356,6 +480,10 @@ function App() {
           </section>
         </aside>
       </section>
+
+      <VisionUrbainHub />
+      <AiWorkspaceModal />
+      <MobileAppPrototypeModal />
     </main>
   );
 }

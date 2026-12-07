@@ -42,14 +42,27 @@ export default function TerritorialBoundaryLayer() {
     []
   );
 
-  // Wider Commune Bab Ezzouar 3D bounding loop enclosing all landmarks
+  // Wider Commune Bab Ezzouar 3D bounding loop enclosing all landmarks & USTHB
   const communeLoop = useMemo<[number, number, number][]>(
     () => [
-      [-1080, 0.25, -680],
+      [-1500, 0.25, -680],
       [1180, 0.25, -680],
-      [1180, 0.25, 980],
-      [-1080, 0.25, 980],
-      [-1080, 0.25, -680],
+      [1180, 0.25, 1340],
+      [-1500, 0.25, 1340],
+      [-1500, 0.25, -680],
+    ],
+    []
+  );
+
+  // Georeferenced USTHB 105-ha Campus Perimeter (WGS84 Bab Ezzouar)
+  const usthbLoop = useMemo<[number, number, number][]>(
+    () => [
+      [-335, 0.28, 250],
+      [-335, 0.28, 1130],
+      [-1425, 0.28, 1270],
+      [-1055, 0.28, 515],
+      [-470, 0.28, 250],
+      [-335, 0.28, 250],
     ],
     []
   );
@@ -81,6 +94,16 @@ export default function TerritorialBoundaryLayer() {
         dashed
         dashSize={18}
         gapSize={10}
+      />
+
+      {/* Georeferenced USTHB Campus perimeter */}
+      <Line
+        points={usthbLoop}
+        color="#38bdf8"
+        lineWidth={1.8}
+        dashed
+        dashSize={14}
+        gapSize={8}
       />
 
       {/* Inner administrative quartier zone demarcation */}

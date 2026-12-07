@@ -495,6 +495,26 @@ export function MapsDirectWidget({
         <button
           type="button"
           className="maps-quick-chip valid"
+          onClick={() =>
+            triggerGps(36.713204, 3.179281, "Campus USTHB (Bab Ezzouar)")
+          }
+        >
+          <MapPin size={11} />
+          <span>USTHB Campus</span>
+        </button>
+        <button
+          type="button"
+          className="maps-quick-chip valid"
+          onClick={() =>
+            triggerGps(36.71436, 3.17862, "Auditorium & Grand Lac USTHB")
+          }
+        >
+          <MapPin size={11} />
+          <span>Auditorium USTHB</span>
+        </button>
+        <button
+          type="button"
+          className="maps-quick-chip valid"
           onClick={() => triggerGps(36.72, 3.1882, "Cité 8 Mai 1945 (Centre)")}
         >
           <MapPin size={11} />

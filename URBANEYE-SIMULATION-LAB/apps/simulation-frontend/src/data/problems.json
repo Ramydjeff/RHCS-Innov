@@ -81,8 +81,8 @@
     "sourceType": "Photo terrain géolocalisée + Vérification AI",
     "evidencePhotos": [
       {
-        "url": "/evidence/prob-001.svg",
-        "caption": "PHOTO-BEZ-01 · Constat géolocalisé (Avenue du 8 Mai 1945 (ROAD-001))"
+        "url": "/evidence/real_pothole_terrain.jpg",
+        "caption": "PHOTO-BEZ-01 · Nid-de-poule géolocalisé (Avenue du 8 Mai 1945)"
       }
     ],
     "aiReport": {
@@ -466,8 +466,8 @@
     "sourceType": "Photo terrain géolocalisée + Vérification AI",
     "evidencePhotos": [
       {
-        "url": "/evidence/prob-009.svg",
-        "caption": "PHOTO-BEZ-09 · Constat géolocalisé (Groupe Scolaire 8 Mai (ROAD-004))"
+        "url": "/evidence/real_school_terrain.jpg",
+        "caption": "PHOTO-BEZ-09 · Sortie École sans passage piéton (Groupe Scolaire 8 Mai)"
       }
     ],
     "aiReport": {

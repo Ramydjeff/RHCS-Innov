@@ -5,6 +5,8 @@ import { DetectionBoundingBox } from "../../assets/DetectionBoundingBox";
 import { useUrbanStore } from "../../store/useUrbanStore";
 import {
   DetailedBadBins3D,
+  DetailedCar3D,
+  DetailedPerson3D,
   DetailedRecyclingShelter3D,
   DetailedSchool3D,
   DetailedSpeedbump3D,
@@ -24,6 +26,8 @@ export default function CompareStatesLayer() {
   const showTelemetryTags = useUrbanStore((state) => state.showTelemetryTags);
   const sceneCompareMode = useUrbanStore((state) => state.sceneCompareMode);
   const splitRatio = useUrbanStore((state) => state.splitRatio);
+  const activeMiniProjectId = useUrbanStore((state) => state.activeMiniProjectId);
+  const selectMiniProject = useUrbanStore((state) => state.selectMiniProject);
 
   const leftPlane = useMemo(() => new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), []);
   const rightPlane = useMemo(() => new THREE.Plane(new THREE.Vector3(1, 0, 0), 0), []);
@@ -178,6 +182,7 @@ export default function CompareStatesLayer() {
             }
 
             if (prob.type === "broken_sidewalk") {
+              const showShowcase = activeMiniProjectId === "ex5" && prob.id === "PROB-002";
               return (
                 <group key={`real-${prob.id}`} position={[x, y, z]}>
                   <mesh position={[-1.4, 0.16, 0]} rotation={[0.04, 0.05, -0.08]}>
@@ -196,6 +201,14 @@ export default function CompareStatesLayer() {
                       clippingPlanes={realityClip}
                     />
                   </mesh>
+                  {showShowcase && (
+                    <DetailedPerson3D
+                      position={[-5.4, 0.08, 0]}
+                      shirtHex="#ef4444"
+                      isWheelchair
+                      clippingPlanes={realityClip}
+                    />
+                  )}
                 </group>
               );
             }
@@ -239,6 +252,7 @@ export default function CompareStatesLayer() {
             }
 
             if (prob.type === "missing_school_crosswalk") {
+              const showShowcase = activeMiniProjectId === "ex1" && prob.id === "PROB-009";
               return (
                 <group key={`real-${prob.id}`} position={[x, y, z]}>
                   <DetailedSchool3D position={[0, 0, -14.2]} clippingPlanes={realityClip} />
@@ -250,6 +264,35 @@ export default function CompareStatesLayer() {
                       clippingPlanes={realityClip}
                     />
                   </mesh>
+                  {showShowcase && (
+                    <>
+                      <DetailedCar3D
+                        position={[-6.5, 0.05, 2.8]}
+                        color="#f8fafc"
+                        clippingPlanes={realityClip}
+                      />
+                      <DetailedCar3D
+                        position={[7.2, 0.05, -2.6]}
+                        color="#0284c7"
+                        rotationY={Math.PI}
+                        clippingPlanes={realityClip}
+                      />
+                      <DetailedPerson3D
+                        position={[-1.2, 0.05, -6.5]}
+                        shirtHex="#2563eb"
+                        bagHex="#facc15"
+                        isChild
+                        clippingPlanes={realityClip}
+                      />
+                      <DetailedPerson3D
+                        position={[0.4, 0.05, -6.4]}
+                        shirtHex="#dc2626"
+                        bagHex="#1e293b"
+                        isChild
+                        clippingPlanes={realityClip}
+                      />
+                    </>
+                  )}
                 </group>
               );
             }
@@ -325,6 +368,7 @@ export default function CompareStatesLayer() {
             }
 
             if (prob.type === "broken_sidewalk") {
+              const showShowcase = activeMiniProjectId === "ex5" && prob.id === "PROB-002";
               return (
                 <group key={`opt-${prob.id}`} position={[x, y, z]}>
                   <mesh position={[0, 0.06, 0]}>
@@ -339,6 +383,14 @@ export default function CompareStatesLayer() {
                     <boxGeometry args={[w, 0.03, 0.28]} />
                     <meshStandardMaterial color="#facc15" clippingPlanes={optimizedClip} />
                   </mesh>
+                  {showShowcase && (
+                    <DetailedPerson3D
+                      position={[0.6, 0.16, 0]}
+                      shirtHex="#2563eb"
+                      isWheelchair
+                      clippingPlanes={optimizedClip}
+                    />
+                  )}
                 </group>
               );
             }
@@ -401,6 +453,7 @@ export default function CompareStatesLayer() {
 
             if (prob.type === "missing_school_crosswalk") {
               const stripes = [-4.2, -2.5, -0.8, 0.9, 2.6, 4.3];
+              const showShowcase = activeMiniProjectId === "ex1" && prob.id === "PROB-009";
               return (
                 <group key={`opt-${prob.id}`} position={[x, y, z]}>
                   <DetailedSchool3D position={[0, 0, -14.2]} clippingPlanes={optimizedClip} />
@@ -414,6 +467,29 @@ export default function CompareStatesLayer() {
                       />
                     </mesh>
                   ))}
+                  {showShowcase && (
+                    <>
+                      <DetailedCar3D
+                        position={[-5.4, 0.05, 2.8]}
+                        color="#f8fafc"
+                        clippingPlanes={optimizedClip}
+                      />
+                      <DetailedPerson3D
+                        position={[-0.7, 0.08, -1.6]}
+                        shirtHex="#2563eb"
+                        bagHex="#facc15"
+                        isChild
+                        clippingPlanes={optimizedClip}
+                      />
+                      <DetailedPerson3D
+                        position={[0.7, 0.08, 0.8]}
+                        shirtHex="#16a34a"
+                        bagHex="#910029"
+                        isChild
+                        clippingPlanes={optimizedClip}
+                      />
+                    </>
+                  )}
                   {[-2.8, 2.8].map((bx) => (
                     <group key={bx}>
                       <mesh position={[bx, 0.45, -6.3]}>
@@ -512,6 +588,159 @@ export default function CompareStatesLayer() {
           </group>
         </group>
       )}
+
+      {/* IOT SMART BUILDING & RETAIL SAFETY OVERLAYS (Gaz, Incendie, Eau, Inondation, Supermarché) */}
+      {[
+        {
+          id: "iot1",
+          pos: [-56, 0, -58] as [number, number, number],
+          rotY: 0.78,
+          floorY: 13.0,
+          boxSize: [19.5, 3.2, 19.5] as [number, number, number],
+          label: "IOT-GAZ-FEU · Étage 4 · Appt N° 14",
+          hazardKind: "fire_gas" as const,
+          dispatchOffset: [16, 0, 14] as [number, number, number],
+        },
+        {
+          id: "iot2",
+          pos: [58, 0, -134] as [number, number, number],
+          rotY: 0.574,
+          floorY: 6.3,
+          boxSize: [14.5, 3.1, 22] as [number, number, number],
+          label: "IOT-EAU-INOND · Étage 2 · Appt N° 08",
+          hazardKind: "water_flood" as const,
+          dispatchOffset: [-14, 0, 18] as [number, number, number],
+        },
+        {
+          id: "iot3",
+          pos: [194, 0, 2] as [number, number, number],
+          rotY: 0.574,
+          floorY: 1.8,
+          boxSize: [14.6, 3.4, 20] as [number, number, number],
+          label: "IOT-SUP · RDC · Magasin N° 03",
+          hazardKind: "retail_multi" as const,
+          dispatchOffset: [-15, 0, 16] as [number, number, number],
+        },
+      ].map((iot) => {
+        const isFocused = activeMiniProjectId === iot.id;
+        return (
+          <group key={iot.id} position={iot.pos}>
+            {/* Roof IoT Sensor Beacon (clickable on 3D Map) */}
+            <group
+              position={[0, iot.floorY + 3.2, 0]}
+              onClick={(e) => {
+                e.stopPropagation();
+                selectMiniProject(iot.id);
+              }}
+              onPointerOver={(e) => {
+                e.stopPropagation();
+                document.body.style.cursor = "pointer";
+              }}
+              onPointerOut={() => {
+                document.body.style.cursor = "auto";
+              }}
+            >
+              <mesh>
+                <octahedronGeometry args={[isFocused ? 2.1 : 1.35, 0]} />
+                <meshStandardMaterial
+                  color={isFocused ? "#06b6d4" : "#38bdf8"}
+                  emissive={isFocused ? "#06b6d4" : "#0284c7"}
+                  emissiveIntensity={isFocused ? 1.8 : 0.9}
+                />
+              </mesh>
+            </group>
+
+            {/* Reality ("Sans l'idée"): unlocalized hazard plume / floodwater */}
+            {showReality && isFocused && (
+              <group rotation={[0, iot.rotY, 0]}>
+                <mesh position={[0, iot.floorY, 0]}>
+                  <boxGeometry args={iot.boxSize} />
+                  <meshStandardMaterial
+                    color={iot.hazardKind === "water_flood" ? "#2563eb" : "#ef4444"}
+                    emissive={iot.hazardKind === "water_flood" ? "#1d4ed8" : "#dc2626"}
+                    emissiveIntensity={0.85}
+                    transparent
+                    opacity={0.58}
+                    clippingPlanes={realityClip}
+                  />
+                </mesh>
+                {iot.hazardKind === "water_flood" ? (
+                  <mesh position={[0, 0.22, 8]} rotation={[-Math.PI / 2, 0, 0]}>
+                    <planeGeometry args={[24, 22]} />
+                    <meshStandardMaterial
+                      color="#2563eb"
+                      transparent
+                      opacity={0.62}
+                      clippingPlanes={realityClip}
+                    />
+                  </mesh>
+                ) : (
+                  <mesh position={[0, iot.floorY + 3.6, 6]}>
+                    <dodecahedronGeometry args={[2.8, 0]} />
+                    <meshStandardMaterial
+                      color="#f97316"
+                      emissive="#ef4444"
+                      emissiveIntensity={1.1}
+                      transparent
+                      opacity={0.78}
+                      clippingPlanes={realityClip}
+                    />
+                  </mesh>
+                )}
+              </group>
+            )}
+
+            {/* Optimized ("Avec Madina Twin"): exact floor IoT ring + AI emergency response */}
+            {showOptimized && isFocused && (
+              <group>
+                <group rotation={[0, iot.rotY, 0]}>
+                  <mesh position={[0, iot.floorY, 0]}>
+                    <boxGeometry args={iot.boxSize} />
+                    <meshStandardMaterial
+                      color="#06b6d4"
+                      emissive="#10b981"
+                      emissiveIntensity={0.9}
+                      transparent
+                      opacity={0.48}
+                      clippingPlanes={optimizedClip}
+                    />
+                  </mesh>
+                </group>
+
+                <group position={[0, iot.floorY, 0]}>
+                  <DetectionBoundingBox
+                    width={iot.boxSize[0]}
+                    height={iot.boxSize[1]}
+                    depth={iot.boxSize[2]}
+                    color="#06b6d4"
+                    label={iot.label}
+                    isSelected
+                  />
+                </group>
+
+                {/* Emergency units dispatched by AI (Pompiers + Police) */}
+                <DetailedCar3D
+                  position={[iot.dispatchOffset[0], 0.05, iot.dispatchOffset[2]]}
+                  color="#dc2626"
+                  rotationY={0.6}
+                  clippingPlanes={optimizedClip}
+                />
+                <DetailedCar3D
+                  position={[iot.dispatchOffset[0] + 6, 0.05, iot.dispatchOffset[2] - 4]}
+                  color="#1e3a8a"
+                  rotationY={0.6}
+                  clippingPlanes={optimizedClip}
+                />
+                <DetailedPerson3D
+                  position={[iot.dispatchOffset[0] - 4, 0.05, iot.dispatchOffset[2] + 3]}
+                  shirtHex="#16a34a"
+                  clippingPlanes={optimizedClip}
+                />
+              </group>
+            )}
+          </group>
+        );
+      })}
     </group>
   );
 }

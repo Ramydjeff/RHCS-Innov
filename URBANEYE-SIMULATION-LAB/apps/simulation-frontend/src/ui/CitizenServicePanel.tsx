@@ -3,9 +3,11 @@ import {
   AlertTriangle,
   ArrowRight,
   Bell,
+  Brain,
   CheckCircle2,
   MapPin,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   ThumbsUp,
   Upload,
@@ -20,6 +22,7 @@ import type {
   ProblemType,
 } from "../madina/types";
 import { useUrbanStore } from "../store/useUrbanStore";
+import { MobileAppPrototype } from "./MobileAppPrototype";
 
 const LIFECYCLE_STAGES: CitizenReportStatus[] = [
   "Reçu",
@@ -72,8 +75,14 @@ export function CitizenServicePanel() {
     (state) => state.markAllNotificationsRead
   );
   const goToGpsDirect = useUrbanStore((state) => state.goToGpsDirect);
+  const mode = useUrbanStore((state) => state.citizenSubTab);
+  const setMode = useUrbanStore((state) => state.setCitizenSubTab);
+  const setAiFocusedReportId = useUrbanStore(
+    (state) => state.setAiFocusedReportId
+  );
+  const setAiPageOpen = useUrbanStore((state) => state.setAiPageOpen);
 
-  const [mode, setMode] = useState<"citizen" | "admin" | "notifications">("admin");
+  const [adminFilter, setAdminFilter] = useState<"all" | "pending">("all");
   const [confirmedIds, setConfirmedIds] = useState<Record<string, boolean>>({});
   const [selectedType, setSelectedType] = useState<ProblemType>("pothole");
   const [title, setTitle] = useState("Nid-de-poule signalé devant arrêt Cité 8 Mai");
@@ -158,11 +167,24 @@ export function CitizenServicePanel() {
   };
 
   const unreadCount = notifications.filter((n) => !n.read).length;
+  const pendingAdminReports = citizenReports.filter(
+    (r) => r.status === "En vérification" || r.status === "Reçu"
+  );
+  const visibleAdminReports =
+    adminFilter === "pending" ? pendingAdminReports : citizenReports;
 
   return (
     <div className="tab-pane">
-      {/* Sub-mode switch: Administration · App Citoyenne · Notifications */}
+      {/* Sub-mode switch: App Mobile v2 · Administration · Formulaire · Notifications */}
       <div className="sub-tabs">
+        <button
+          type="button"
+          className={`sub-tab ${mode === "mobile" ? "active" : ""}`}
+          onClick={() => setMode("mobile")}
+        >
+          <Smartphone size={12} style={{ marginInlineEnd: 4, verticalAlign: -2 }} />
+          App Mobile
+        </button>
         <button
           type="button"
           className={`sub-tab ${mode === "admin" ? "active" : ""}`}
@@ -186,7 +208,9 @@ export function CitizenServicePanel() {
         </button>
       </div>
 
-      {mode === "notifications" ? (
+      {mode === "mobile" ? (
+        <MobileAppPrototype embedded />
+      ) : mode === "notifications" ? (
         <div className="plan-list">
           <div className="micro-note notifications-bar">
             <span>
@@ -347,10 +371,28 @@ export function CitizenServicePanel() {
         <div className="plan-list">
           <div className="micro-note">
             <UserCheck size={12} style={{ verticalAlign: -2, marginInlineEnd: 4 }} />
-            <strong>Garde-fou humain :</strong> l'IA propose une catégorie et un score de confiance ; l'agent valide, affecte au service compétent ou rejette avec motif.
+            <strong>Garde-fou humain :</strong> toutes les demandes envoyées depuis
+            l’App Mobile sont reçues ici par l’IA pour validation, affectation 3D ou rejet.
           </div>
 
-          {citizenReports.map((rep) => {
+          <div className="sub-tabs" style={{ marginBottom: 6 }}>
+            <button
+              type="button"
+              className={`sub-tab ${adminFilter === "pending" ? "active" : ""}`}
+              onClick={() => setAdminFilter("pending")}
+            >
+              En attente / Reçus IA ({pendingAdminReports.length})
+            </button>
+            <button
+              type="button"
+              className={`sub-tab ${adminFilter === "all" ? "active" : ""}`}
+              onClick={() => setAdminFilter("all")}
+            >
+              Tous ({citizenReports.length})
+            </button>
+          </div>
+
+          {visibleAdminReports.map((rep) => {
             const stageIdx = LIFECYCLE_STAGES.indexOf(rep.status);
             const selectedSvc =
               serviceChoice[rep.id] ??
@@ -390,7 +432,31 @@ export function CitizenServicePanel() {
                   </span>
                 </div>
 
-                <div className="incident-title">{rep.title}</div>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 8,
+                    alignItems: "center",
+                    marginTop: 4,
+                  }}
+                >
+                  {rep.photoPreviewUrl && (
+                    <img
+                      src={rep.photoPreviewUrl}
+                      alt={rep.title}
+                      style={{
+                        width: 44,
+                        height: 44,
+                        borderRadius: 8,
+                        objectFit: "cover",
+                        flexShrink: 0,
+                      }}
+                    />
+                  )}
+                  <div className="incident-title" style={{ marginTop: 0 }}>
+                    {rep.title}
+                  </div>
+                </div>
 
                 {/* 7-step lifecycle bar */}
                 {!isRejected && (
@@ -481,6 +547,18 @@ export function CitizenServicePanel() {
                 )}
 
                 <div className="inspector-actions">
+                  <button
+                    type="button"
+                    className="btn-charcoal-sm"
+                    onClick={() => {
+                      setAiFocusedReportId(rep.id);
+                      setAiPageOpen(true);
+                    }}
+                    title="Ouvrir cette demande dans Page IA"
+                  >
+                    <Brain size={12} />
+                    <span>Page IA</span>
+                  </button>
                   <button
                     type="button"
                     className="btn-charcoal-sm"

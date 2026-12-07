@@ -31,7 +31,7 @@ describe("Brique 1 · Georeferenced 3D Digital Twin", () => {
     const buildings = assets.filter((a) => a.asset_type === "building");
     const intersections = assets.filter((a) => a.asset_type === "intersection");
 
-    expect(buildings).toHaveLength(51);
+    expect(buildings).toHaveLength(69);
     expect(intersections).toHaveLength(18);
     expect(assets.every((a) => a.uid.startsWith("DZ-1623-"))).toBe(true);
     expect(assets.every((a) => a.geo.lat > 36.7 && a.geo.lng > 3.1)).toBe(true);
@@ -75,6 +75,13 @@ describe("Brique 1 · Georeferenced 3D Digital Twin", () => {
       "Quartier d'Affaires",
       "Centre Commercial",
       "Houari Boumediene",
+      "Auditorium Oscar Niemeyer",
+      "Bibliothèque Universitaire Centrale",
+      "Le Serpent",
+      "Château d'Eau & Tour Signalétique",
+      "Bâtiment Circulaire",
+      "Stade Salah Djebaïli",
+      "Faculté de Chimie",
       "Pont Bab Ezzouar",
       "Poste El Mosalaha",
       "Algérie Télécom",
@@ -83,6 +90,19 @@ describe("Brique 1 · Georeferenced 3D Digital Twin", () => {
     ];
     for (const q of landmarkQueries) {
       expect(searchTwinCatalog(q, assets, verifiedProblems).length).toBeGreaterThan(0);
+    }
+
+    // Verify all georeferenced USTHB 3D campus buildings align with Bab Ezzouar WGS84 coordinates
+    const usthbBuildings = assets.filter(
+      (a) => a.asset_type === "building" && a.zone.includes("Campus Principal USTHB")
+    );
+    expect(usthbBuildings).toHaveLength(19);
+    for (const b of usthbBuildings) {
+      const gpsCheck = verifyBabEzzouarGps(b.geo.lat, b.geo.lng);
+      expect(gpsCheck.valid).toBe(true);
+      expect(gpsCheck.inCommune).toBe(true);
+      const [lx, lz] = latLngToLocal(b.geo.lat, b.geo.lng);
+      expect(Math.hypot(lx - b.position[0], lz - b.position[2])).toBeLessThan(0.5);
     }
   });
 

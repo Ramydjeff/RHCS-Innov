@@ -76,8 +76,9 @@ import {
   FIELD_SURVEY_BATCHES,
   type FieldUpdateRecord,
 } from "../geospatial/fieldUpdates";
+import { VISION_URBAIN_MINI_PROJECTS } from "../madina/visionUrbainScenes";
 
-export type CameraPreset = "perspective" | "aerial" | "street";
+export type CameraPreset = "perspective" | "aerial" | "street" | "usthb";
 export type RenderMode = "solid" | "blueprint";
 export type SidePanelTab =
   | "madina"
@@ -166,6 +167,14 @@ interface UrbanStoreState {
   showEnvAuditLayer: boolean;
   activeUserRole: VisionUrbainRole;
   notifications: SystemNotification[];
+  visionUrbainOpen: boolean;
+  aiPageOpen: boolean;
+  aiFocusedReportId: string | null;
+  mobileAppOpen: boolean;
+  mobileDockLayout: "docked" | "centered";
+  citizenSubTab: "mobile" | "admin" | "citizen" | "notifications";
+  activeMiniProjectId: string | null;
+  iotAlertDispatched: Record<string, boolean>;
   demoActive: boolean;
   demoStep: number;
   demoCameraTarget: {
@@ -266,12 +275,24 @@ interface UrbanStoreState {
     overrideType?: ProblemType
   ) => void;
   rejectCitizenReport: (reportId: string, reason: string) => void;
+  resolveCitizenReport: (reportId: string, resolutionNote?: string) => void;
   startDemo: () => void;
   stopDemo: () => void;
   setDemoStep: (step: number) => void;
   setDemoCameraTarget: (
     cam: { position: [number, number, number]; target: [number, number, number] } | null
   ) => void;
+  setVisionUrbainOpen: (open: boolean) => void;
+  setAiPageOpen: (open: boolean) => void;
+  setAiFocusedReportId: (reportId: string | null) => void;
+  setMobileAppOpen: (open: boolean) => void;
+  setMobileDockLayout: (layout: "docked" | "centered") => void;
+  setCitizenSubTab: (sub: "mobile" | "admin" | "citizen" | "notifications") => void;
+  selectMiniProject: (
+    sceneId: string | null,
+    options?: { mode?: SceneCompareMode; closeDrawer?: boolean }
+  ) => void;
+  triggerIotAiAlert: (sceneId: string) => void;
 }
 
 export const useUrbanStore = create<UrbanStoreState>((set) => ({
@@ -436,6 +457,14 @@ export const useUrbanStore = create<UrbanStoreState>((set) => ({
       kind: "ai",
     },
   ],
+  visionUrbainOpen: false,
+  aiPageOpen: false,
+  aiFocusedReportId: null,
+  mobileAppOpen: false,
+  mobileDockLayout: "docked",
+  citizenSubTab: "mobile",
+  activeMiniProjectId: null,
+  iotAlertDispatched: {},
   demoActive: false,
   demoStep: 0,
   demoCameraTarget: null,
@@ -539,6 +568,13 @@ export const useUrbanStore = create<UrbanStoreState>((set) => ({
 
   setCameraPreset: (cameraPreset) =>
     set((state) => {
+      if (cameraPreset === "usthb") {
+        return {
+          cameraPreset,
+          selectedProblemId: null,
+          demoCameraTarget: null,
+        };
+      }
       const targetProb = state.selectedProblemId
         ? state.problems.find((item) => item.id === state.selectedProblemId)
         : null;
@@ -578,7 +614,13 @@ export const useUrbanStore = create<UrbanStoreState>((set) => ({
 
   setActiveAdminScope: (activeAdminScope) => set({ activeAdminScope }),
 
-  setMapsDirectOpen: (mapsDirectOpen) => set({ mapsDirectOpen }),
+  setMapsDirectOpen: (mapsDirectOpen) =>
+    set((state) => ({
+      mapsDirectOpen,
+      ...(mapsDirectOpen && state.mobileAppOpen && state.mobileDockLayout === "docked"
+        ? { mobileAppOpen: false }
+        : {}),
+    })),
 
   goToGpsDirect: (lat, lng, label) => {
     const result = verifyBabEzzouarGps(lat, lng);
@@ -1419,6 +1461,40 @@ export const useUrbanStore = create<UrbanStoreState>((set) => ({
           : r
       ),
     })),
+  resolveCitizenReport: (reportId, resolutionNote) =>
+    set((state) => {
+      const target = state.citizenReports.find((r) => r.id === reportId);
+      if (!target || target.status === "Rejeté") return state;
+      const timestamp = new Date().toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      const notif: SystemNotification = {
+        id: `NOTIF-${reportId}-Résolu-${Date.now()}`,
+        title: `${reportId} → Résolu`,
+        message: resolutionNote || `Problème résolu : ${target.title}.`,
+        targetId: reportId,
+        timestamp,
+        read: false,
+        kind: "ops",
+      };
+      return {
+        citizenReports: state.citizenReports.map((r) =>
+          r.id === reportId
+            ? {
+                ...r,
+                status: "Résolu",
+                humanValidated: true,
+                humanNote: resolutionNote || r.humanNote,
+              }
+            : r
+        ),
+        problems: state.problems.map((p) =>
+          p.photoId === reportId ? { ...p, resolved: true } : p
+        ),
+        notifications: [notif, ...state.notifications].slice(0, 25),
+      };
+    }),
   startDemo: () =>
     set({
       demoActive: true,
@@ -1441,4 +1517,89 @@ export const useUrbanStore = create<UrbanStoreState>((set) => ({
     }),
   setDemoStep: (demoStep) => set({ demoStep }),
   setDemoCameraTarget: (demoCameraTarget) => set({ demoCameraTarget }),
+  setVisionUrbainOpen: (visionUrbainOpen) => set({ visionUrbainOpen }),
+  setAiPageOpen: (aiPageOpen) =>
+    set((state) => ({
+      aiPageOpen,
+      ...(aiPageOpen ? {} : { aiFocusedReportId: null }),
+      ...(aiPageOpen && state.mobileAppOpen && state.mobileDockLayout === "docked"
+        ? {}
+        : {}),
+    })),
+  setAiFocusedReportId: (aiFocusedReportId) => set({ aiFocusedReportId }),
+  setMobileAppOpen: (mobileAppOpen) =>
+    set((state) => ({
+      mobileAppOpen,
+      ...(mobileAppOpen && state.mapsDirectOpen && state.mobileDockLayout === "docked"
+        ? { mapsDirectOpen: false }
+        : {}),
+    })),
+  setMobileDockLayout: (mobileDockLayout) => set({ mobileDockLayout }),
+  setCitizenSubTab: (citizenSubTab) => set({ citizenSubTab }),
+  selectMiniProject: (sceneId, options) =>
+    set((state) => {
+      if (!sceneId) {
+        return {
+          activeMiniProjectId: null,
+          selectedProblemId: null,
+          selectedAssetId: null,
+          focusedProblemId: null,
+          demoCameraTarget: null,
+          cameraPreset: "perspective",
+        };
+      }
+      const scene = VISION_URBAIN_MINI_PROJECTS.find((item) => item.id === sceneId);
+      if (!scene) return state;
+
+      const targetMode: SceneCompareMode =
+        options?.mode ??
+        (state.sceneCompareMode === "reality" ? "split" : state.sceneCompareMode);
+
+      const isIot = Boolean(scene.iotDetails);
+
+      return {
+        activeMiniProjectId: scene.id,
+        selectedProblemId: isIot ? null : scene.problemId,
+        focusedProblemId: isIot ? null : scene.problemId,
+        selectedAssetId: isIot ? scene.iotDetails!.buildingId : null,
+        selectedAgentId: null,
+        selectedParkingId: null,
+        selectedSignalId: null,
+        selectedDetectionId: null,
+        demoActive: false,
+        layers: { ...state.layers, problems: true, buildings: true },
+        demoCameraTarget: scene.mapCamera,
+        sceneCompareMode: targetMode,
+        splitRatio:
+          targetMode === "split"
+            ? scene.recommendedSplitRatio
+            : targetMode === "reality"
+              ? 1
+              : 0,
+        visionUrbainOpen: options?.closeDrawer ? false : state.visionUrbainOpen,
+      };
+    }),
+  triggerIotAiAlert: (sceneId) =>
+    set((state) => {
+      const scene = VISION_URBAIN_MINI_PROJECTS.find((item) => item.id === sceneId);
+      if (!scene?.iotDetails) return state;
+      const d = scene.iotDetails;
+      const nowLabel = new Date().toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      const notif: SystemNotification = {
+        id: `NOTIF-IOT-${scene.id}-${Date.now()}`,
+        title: `IA Urgence · ${d.buildingName}`,
+        message: `${d.sensorId} (${d.floor} · ${d.unitNumber}) → Pompiers, Police, Responsable & Citoyens alertés.`,
+        targetId: d.buildingId,
+        timestamp: nowLabel,
+        read: false,
+        kind: "ai",
+      };
+      return {
+        iotAlertDispatched: { ...state.iotAlertDispatched, [scene.id]: true },
+        notifications: [notif, ...state.notifications].slice(0, 25),
+      };
+    }),
 }));

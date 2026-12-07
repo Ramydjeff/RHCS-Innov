@@ -1,0 +1,830 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "prompt_metadata": {
+    "prompt_title": "MADINA TWIN & visionUrbain — Master Ideathon Presentation Prompt (Transformed from PRESENTATION_PFE)",
+    "version": "1.0.0",
+    "created_at": "2026-12-06",
+    "target_use": "Complete executable JSON prompt for generating an 18-slide Ideathon pitch presentation (Gamma, Canva, Figma, HTML/RevealJS, Python-pptx, or LLM slide-deck generator)",
+    "language": {
+      "primary": "fr",
+      "bilingual_support": ["fr", "en", "ar", "darija"],
+      "notes": "Main slide copy is in crisp French for jury clarity, preserving official English Ideathon section anchors, the English project slogan, and Arabic/Darija citizen examples from the live prototype."
+    },
+    "event": {
+      "name": "IDEATHON OMC 2026",
+      "theme": "Smart City: Building the City of Tomorrow",
+      "team_name": "RHCS Innov",
+      "affiliation": "USTHB · Bab Ezzouar (Commune 1623, Daïra Dar El Beïda, Wilaya d'Alger 16)",
+      "pilot_zone": "Secteur pilote 600 × 600 m (0,32 km²) · Cité 8 Mai 1945 · CFPA Ben Mahdi Lounès · SEAAL · Campus USTHB · Business City Bab Ezzouar",
+      "slogan": "Why go to Tokyo when we can build it here? The future doesn't need a visa."
+    },
+    "team_rhcs_innov": [
+      {
+        "name": "Ramy",
+        "role": "Team Leader · Computer Vision · IA & Edge AI · Architecture 3D/Tech · Business Model · Vision 3–5 ans"
+      },
+      {
+        "name": "Hamza",
+        "role": "Pitch Deck · Design & Identité Visuelle · Messages Clés · Vision & Rôle de l'IA"
+      },
+      {
+        "name": "Chakib",
+        "role": "Données Réelles & Photos Terrain · Association Problèmes → Solutions · Qualification Données ↔ IA"
+      },
+      {
+        "name": "Oussama",
+        "role": "Parcours App Mobile Citoyenne ↔ Plateforme Gouv/APC · Démo Live & Soutenance · Préparation Q&A Jury"
+      }
+    ]
+  },
+  "generator_instructions": {
+    "role": "Tu es un directeur artistique et stratège startup/Smart-City chargé de transformer le gabarit visuel et narratif de 'PRESENTATION_PFE' (27 slides académiques USTHB sur le Machine Learning) en un Pitch Deck Ideathon percutant de 18 slides pour l'équipe 'RHCS Innov', centré sur 'MADINA TWIN' (l'idée mère : la Map 3D géoréférencée) et 'visionUrbain' (la couche opérationnelle IA : Computer Vision, IoT, Drones, Citoyens & Responsables).",
+    "core_narrative_hierarchy": [
+      "1. D'abord MADINA TWIN (l'Idée Mère) : le Jumeau Numérique 3D géoréférencé (WGS84, 600×600 m, 69 bâtiments incluant USTHB et Business City, 18 axes routiers, 60 FPS, 100% offline) qui remplace les cartes 2D plates.",
+      "2. Ensuite visionUrbain (la Couche d'Intelligence & Opérations) : greffée sur la Map 3D, elle exploite la Computer Vision (smartphones, dashcams, YOLOv8 local conforme Loi 18-07), les capteurs IoT intelligents (bâtiments/commerces, gaz, feu, eau, air, bruit, bacs), et à horizon 1–3 ans les Drones & Robots (architecture RHCSaaS).",
+      "3. Boucle Humaine Citoyen ↔ Responsable : le Citoyen signale en <15s (photo + vocal Darija/FR/AR) ; l'IA filtre, géofence (Bab Ezzouar 1623), floute (Loi 18-07) et score ; le Responsable (APC / Services techniques) valide toujours avant action et suit le cycle en 7 étapes jusqu'à confirmation par les voisins."
+    ],
+    "strict_truth_and_jury_rules": [
+      "Toujours distinguer ce qui est RÉEL & EXÉCUTABLE hors-ligne aujourd'hui (Carte 3D WGS84 60 FPS, 22 problèmes terrain vérifiés, photos réelles CFPA/route/école, Geofence GPS Bab Ezzouar 1623, slider WebGL Avant/Après, EstimationEngine, OptimizationEngine, ImpactScoreEngine, BinPlacementEngine, routage A* 182 agents) de ce qui est SIMULÉ / MOCK (capteurs IoT buildings/streets, 4 entreprises Business City, prévisions financières 3 ans) ou ROADMAP P2 (drones & matériel RHCSaaS à 20 M DZD).",
+      "Ne jamais affirmer 'nous sommes les premiers/seuls en Algérie' sans étude nationale exhaustive.",
+      "Ne jamais dire que l'IA gère la commune sans validation humaine : toujours insister sur le garde-fou humain APC.",
+      "Ne jamais prétendre que les drones ou capteurs IoT sont obligatoires au Jour 1 : démarrage immédiat en SaaS léger sur smartphones existants, puis extension RHCSaaS sur 1 à 3 ans.",
+      "Mentionner la conformité réglementaire algérienne : Loi 18-07 & Loi 25-11 (ANPDP, DPO, floutage visages/plaques), Loi 23-12 & Décret 15-247 (marchés publics à valider par juriste), et réglementation MDN / Centre national pour les drones."
+    ],
+    "required_ideathon_sections_checklist": [
+      "1. Project introduction and problem statement (Slides 03–05)",
+      "2. Proposed solution and objectives (Slide 06)",
+      "3. Features and innovation + Our real data (Slides 07–09)",
+      "4. Target audience and market analysis (Slide 10)",
+      "5. Technology and UI/UX with Citizen & Responsible illustrations (Slides 11–12)",
+      "6. Business Model Canvas (BMC) and revenue sources (Slides 13–14)",
+      "7. Marketing plan (Slide 15)",
+      "8. Expected impact and sustainability (Slide 16)",
+      "9. Future roadmap (Slide 17)",
+      "10. Prototype demonstration (Slide 18)"
+    ]
+  },
+  "transformation_mapping_from_presentation_pfe": {
+    "source_deck": "PRESENTATION_PFE (USTHB Faculty of Computer Science - ISIL, 27 slides, Machine Learning for Breast Cancer Recurrence Prediction)",
+    "target_deck": "MADINA_TWIN & visionUrbain — IDEATHON OMC 2026 (RHCS Innov, 18 slides)",
+    "visual_dna_preserved": [
+      "Fond clair épuré (#F7FAFC / #FFFFFF) avec lisibilité maximale en amphithéâtre / salle jury.",
+      "Cercles géométriques flottants dans les coins et tracés courbes en pointillés reliant les idées (PFE Slides 1, 2, 3, 6, 12).",
+      "Titres gras centrés/alignés avec fine ligne de soulignement dégradée (PFE Slides 1, 3, 7, 14).",
+      "Grands cercles de statistiques KPI à fort impact visuel (PFE Slide 4).",
+      "Illustration personnages vectoriels avec bulles de dialogue pour incarner la problématique humaine (PFE Slide 5 -> Citoyen & Responsable).",
+      "Grille 2×2 de triangles d'alerte pour les causes racines (PFE Slide 6).",
+      "Cartes verticales à 3 et 4 colonnes avec badges numérotés et icônes en tête (PFE Slides 9, 14, 15).",
+      "Pipeline séquentiel numéroté 01→07 relié par chevrons colorés (PFE Slide 12).",
+      "Diagramme de fusion de données par accolade vers un cœur central (PFE Slide 13).",
+      "Graphiques à barres horizontales comparatives + encadré 'Key Finding' + pilule 'Winner' (PFE Slides 21–23).",
+      "Cartes de conclusion/limites en grand conteneur arrondi doux + Slide finale 'Thank You! Questions & Discussion' avec l'équipe (PFE Slides 25–27)."
+    ],
+    "palette_and_identity_upgrade": {
+      "rationale": "On conserve la clarté lumineuse et les dégradés bleu/émeraude de PRESENTATION_PFE pour la fraîcheur Smart City, tout en intégrant le Rubis/Bordeaux signature du logo officiel Madina Twin (#910029 / #F43F5E) et le Charcoal technique (#1F242D) pour les alertes critiques, les boutons d'action et le mode 'Sans l'idée vs Avec Madina Twin'."
+    }
+  },
+  "design_system": {
+    "aspect_ratio": "16:9 (1920x1080 px)",
+    "colors": {
+      "canvas_bg": "#F7FAFC",
+      "card_surface": "#FFFFFF",
+      "card_tint_alice": "#ECF4F7",
+      "primary_brand_burgundy": "#910029",
+      "accent_ruby": "#F43F5E",
+      "accent_cyan_pfe": "#00B4D8",
+      "accent_blue_pfe": "#0077B6",
+      "accent_emerald_optimized": "#15803D",
+      "accent_mint_pfe": "#2EC4B6",
+      "warning_amber": "#B45309",
+      "ink_dark": "#1F242D",
+      "ink_muted": "#4B5563",
+      "border_subtle": "rgba(31, 36, 45, 0.12)"
+    },
+    "typography": {
+      "headings": "Space Grotesk / Plus Jakarta Sans (ExtraBold 800, tracking -0.02em)",
+      "body": "Inter / Plus Jakarta Sans (Regular 400 / SemiBold 600)",
+      "data_kpi_mono": "JetBrains Mono (Bold 700 pour coordonnées WGS84, prix DZD, pourcentages et scores)",
+      "arabic_darija": "Cairo (Bold 700, RTL natif pour extraits vocaux et UI arabe)"
+    },
+    "recurring_decorations_from_pfe": {
+      "corner_circles": "2 à 3 cercles doux semi-transparents aux coins opposés (couleurs cyan #2EC4B6, bleu #0077B6 et touche bordeaux #910029 à 12% opacité).",
+      "dashed_connector_paths": "Lignes pointillées courbes guidant l'œil entre les nœuds conceptuels.",
+      "data_origin_badges": "Pastilles obligatoires sur les chiffres : [RÉEL / VÉRIFIÉ] en vert #15803D, [ESTIMÉ ± INCERTITUDE] en bleu #0284C7, [SIMULÉ / HYPOTHÈSE] en ambre #B45309."
+    },
+    "brand_logo_svg": {
+      "path": "URBANEYE-SIMULATION-LAB/docs/madina-twin-logo.svg",
+      "description": "Ruban 2.5D géométrique en forme de 'A/M' rubis & bordeaux (#E11D48 / #F43F5E / #7F1027) avec œil/cible de détection IA concentrique au centre sur fond #180D10."
+    }
+  },
+  "workspace_real_assets_and_data": {
+    "evidence_photos": [
+      {
+        "id": "PROB-022",
+        "file": "URBANEYE-SIMULATION-LAB/apps/simulation-frontend/public/evidence/poubelle_cfpa_terrain.jpg",
+        "caption": "Débordement de sacs poubelles, cartons et déchets devant la clôture du CFPA Ben Mahdi Lounès (Bab Ezzouar) · GPS 36.71852° N, 3.19018° E · IA 98%"
+      },
+      {
+        "id": "PROB-021",
+        "file": "URBANEYE-SIMULATION-LAB/apps/simulation-frontend/public/evidence/cfpa_facade_dechets.jpg",
+        "caption": "Dépôt sauvage, menuiserie et encombrants le long de la façade CFPA Ben Mahdi Lounès"
+      },
+      {
+        "id": "PROB-021-B",
+        "file": "URBANEYE-SIMULATION-LAB/apps/simulation-frontend/public/evidence/cfpa_transformateur_gravats.jpg",
+        "caption": "Sacs de gravats (25 kg) et débris contre les cabines techniques près du CFPA"
+      },
+      {
+        "id": "PROB-001",
+        "file": "URBANEYE-SIMULATION-LAB/apps/simulation-frontend/public/evidence/real_pothole_terrain.jpg",
+        "caption": "Nid-de-poule profond géolocalisé (5,5 × 4,2 m) · Avenue du 8 Mai 1945 · Gravité 90% · Coût 450 000 DA"
+      },
+      {
+        "id": "PROB-009",
+        "file": "URBANEYE-SIMULATION-LAB/apps/simulation-frontend/public/evidence/real_school_terrain.jpg",
+        "caption": "Sortie Groupe Scolaire 8 Mai sans passage piéton ni zone 30 · Détection YOLOv8-SchoolSafety 94%"
+      }
+    ],
+    "dataset_inventory": {
+      "pilot_area": "600 × 600 m (0,32 km²), centré sur 36.7200° N, 3.1882° E (WGS84 / Local ENU)",
+      "buildings_3d": "69 objets bâtiments modélisés (src/scene/data/buildings.ts) incluant Campus USTHB (Usthb3DCampus.tsx), CFPA Ben Mahdi Lounès, SEAAL, Annexe APC & Bibliothèque, Tours Business City, Mosquée Salman El Farissi, Écoles & Résidences",
+      "road_segments": "18 axes routiers géoréférencés (src/scene/data/roads.ts)",
+      "verified_problems": "22 problèmes urbains géolocalisés (PROB-001 à PROB-022 dans src/data/problems.json)",
+      "cv_detections": "20 détections Computer Vision anonymisées (DET-001 à DET-020 dans src/data/detections.json, anonymized: true)",
+      "visionurbain_mini_scenes": "8 scènes comparatives 3D (5 Voirie/Ville + 3 IoT Bâtiments/Commerces dans src/madina/visionUrbainScenes.ts)",
+      "ai_bin_proposals": "8 points optimaux de collecte calculés par BinPlacementEngine (IA-BIN-01 à IA-BIN-08)",
+      "mobility_agents": "182 agents multimodaux simulés en routage A* (voitures, bus ETUSA, tramway, piétons)",
+      "simulated_iot_sensors": "5 capteurs urbains simulés (SENS-CAM-01, SENS-TRAF-02, SENS-BIN-03, SENS-AIR-04, SENS-NOISE-05) + 3 scénarios IoT bâtiments",
+      "mock_b2b_companies": "4 entreprises Business City simulées (BIZ-001 à BIZ-004, total 1 850 employés)"
+    }
+  },
+  "image_generation_prompts": [
+    {
+      "id": "ILLUS-CITOYEN-RESPONSABLE-PROBLEM",
+      "used_on_slide": 4,
+      "style_reference": "Direct transformation of PRESENTATION_PFE Slide 5 (clean vector cartoon editorial illustration on light background with expressive characters and crisp speech bubbles)",
+      "prompt": "Clean modern flat vector editorial illustration in 16:9 split composition on a pure soft off-white background (#F7FAFC) with subtle cyan and burgundy geometric accent circles in corners. On the right: an Algerian everyday citizen (young resident wearing casual modern jacket, holding a smartphone showing a geotagged photo of a pothole and overflowing trash bags near a school gate), worried expression, looking up toward a crisp speech bubble. On the left: a municipal decision-maker / Responsable APC (wearing smart blazer, holding a flat 2D paper map and outdated paper census ledger, surrounded by tangled red question marks), puzzled expression. Clean bold outlines, harmonious palette of slate charcoal (#1F242D), cyan-teal (#00B4D8), and Madina Twin burgundy (#910029), no watermarks, high-contrast presentation artwork."
+    },
+    {
+      "id": "ILLUS-CITOYEN-RESPONSABLE-LOOP",
+      "used_on_slide": 12,
+      "style_reference": "Clean modern tech UX vector scene matching PRESENTATION_PFE aesthetic + Madina Twin 3D Digital Twin interface",
+      "prompt": "Clean editorial vector illustration on soft ice-blue/white background (#ECF4F7) showing the collaborative digital bridge between Citizen and Municipal Responsible. Left side: smiling Algerian citizen (plus elderly/wheelchair neighbor in background showing inclusive PMR accessibility) snapping a quick photo on a mobile phone with a glowing privacy shield icon (blurred face/license plate badge) and voice wave icon. Center: a floating isometric 3D hologram map of Bab Ezzouar buildings with glowing green/cyan pins and an AI verification badge. Right side: smiling municipal engineer / Responsable APC at a clean modern workstation validating a 7-step progress bar and dispatching a green repair crew. Flat vector style with crisp lines, colors #910029, #15803D, #0077B6, #1F242D."
+    },
+    {
+      "id": "ILLUS-MADINA-TWIN-TO-VISIONURBAIN",
+      "used_on_slide": 6,
+      "style_reference": "Architectural 3D isometric tech diagram",
+      "prompt": "Clean isometric 3D architectural visualization on light background (#F7FAFC) showing two stacked translucent layers of a modern Algerian Smart City district (inspired by Bab Ezzouar towers and USTHB brutalist auditorium). Bottom foundational layer labeled 'MADINA TWIN 3D MAP': crisp white-and-slate 3D buildings, WGS84 grid lines, and streets. Top floating holographic intelligence layer labeled 'visionUrbain': glowing cyan Computer Vision bounding boxes over roads, small green/red IoT sensor pulses inside building floors, and a sleek white inspection drone flying safely above a road corridor with dashed scan beams. High-clarity startup keynote graphic, colors #1F242D, #910029, #00B4D8, #15803D."
+    },
+    {
+      "id": "ILLUS-IOT-DRONE-RHCSAAS",
+      "used_on_slide": 9,
+      "style_reference": "Clean vector technical showcase",
+      "prompt": "Clean technical vector diagram on white background (#FFFFFF) illustrating a multi-story residential and commercial tower sliced in isometric view: glowing IoT gas/fire sensor alert pin on 4th floor apartment and water leak sensor on 2nd floor, sending instant alert rays to small crisp icons of Fire Brigade truck, Police, Building Manager, and Residents' smartphones, while an autonomous inspection drone scans the street pothole and smart recycling shelter outside. Minimalist editorial vector aesthetic, burgundy #910029, emerald #15803D, sky blue #0284C7."
+    }
+  ],
+  "slides": [
+    {
+      "slide_number": 1,
+      "section_rubric": "Cover / Title",
+      "transformed_from_pfe_slide": "PFE Slide 1 (Cover with top logos, centered bold title, colored subtitle, team line, event/year footer, corner bubbles)",
+      "layout": "Centered Hero Cover with Top-Left & Top-Right Badges + Floating Edge Circles",
+      "title": "MADINA TWIN & visionUrbain",
+      "subtitle": "Du Jumeau Numérique 3D Géoréférencé (Idée Mère) à l'Intelligence Urbaine par Computer Vision, IoT & Drones — Pilote Bab Ezzouar",
+      "kicker_badge": "IDEATHON OMC 2026 · Smart City: Building the City of Tomorrow",
+      "slogan": "“Why go to Tokyo when we can build it here? The future doesn't need a visa.”",
+      "team_block": {
+        "team_name": "Équipe RHCS Innov",
+        "members": "Ramy (Leader · 3D/IA/BM) | Hamza (Pitch/Design/IA) | Chakib (Data/Terrain) | Oussama (App/Gouv/Démo)",
+        "institution": "USTHB · Commune de Bab Ezzouar (1623) · Wilaya d'Alger (16)",
+        "date": "Décembre 2026"
+      },
+      "visual_elements": [
+        "Logo officiel Madina Twin (docs/madina-twin-logo.svg) en haut à droite + emblème USTHB/RHCS Innov à gauche",
+        "Cercles décoratifs flottants (cyan #2EC4B6, bleu #0077B6, bordeaux #910029 à faible opacité) sur les bords",
+        "Aperçu miniature isométrique de la carte 3D Bab Ezzouar en filigrane léger"
+      ],
+      "speaker_notes": "Accroche en 20s : Bonjour au jury. Nous sommes RHCS Innov. Avant de dépenser un seul dinar d'argent public dans nos rues, et si la commune et les citoyens pouvaient voir et mesurer l'impact exact de chaque décision en 3D ? Voici MADINA TWIN, notre carte 3D mère, et visionUrbain, son cerveau IA."
+    },
+    {
+      "slide_number": 2,
+      "section_rubric": "Presentation Plan",
+      "transformed_from_pfe_slide": "PFE Slide 2 (Central title with underline + radial icon nodes connected by dotted curved arcs)",
+      "layout": "Radial Hub-and-Spoke Agenda with 6 Icon Nodes & Dotted Connectors",
+      "title": "Plan de Présentation",
+      "subtitle": "De la problématique terrain à la démonstration du prototype hors-ligne",
+      "nodes": [
+        { "num": "01", "label": "Introduction & Problème", "detail": "Chiffres Bab Ezzouar, Citoyen vs Responsable" },
+        { "num": "02", "label": "Solution & Objectifs", "detail": "MADINA TWIN (Map 3D) → visionUrbain (CV, IoT, Drones)" },
+        { "num": "03", "label": "Innovation & Nos Data", "detail": "22 constats réels, pipeline 7 phases, Slider Avant/Après" },
+        { "num": "04", "label": "Marché, Tech & UI/UX", "detail": "B2G 1 541 communes, B2B Business City, B2C FR/AR/EN" },
+        { "num": "05", "label": "BMC, Revenus & Marketing", "detail": "Modèle hybride B2B+B2G, projections 3 ans, Go-To-Market" },
+        { "num": "06", "label": "Impact, Roadmap & Démo", "detail": "Impact Score, SaaS → RHCSaaS, Démo live 3 min" }
+      ],
+      "visual_elements": [
+        "Titre central avec trait pinceau bordeaux/cyan",
+        "6 pastilles circulaires colorées reliées par des arcs pointillés (style PFE Slide 2)"
+      ],
+      "speaker_notes": "Transition rapide (15s) : Voici le parcours en 6 étapes qui prouve la valeur technique, citoyenne et économique de notre solution."
+    },
+    {
+      "slide_number": 3,
+      "section_rubric": "1. Project Introduction & Problem Statement (Context & Data Gap)",
+      "transformed_from_pfe_slide": "PFE Slide 4 (3 Large KPI Stat Circles + Key Context bullets + Source footer)",
+      "layout": "3 Big Stat Circles + Key Context + Real Field Evidence Strip",
+      "title": "Introduction & Contexte Terrain — Bab Ezzouar",
+      "kicker": "01 · INTRODUCTION & PROBLÉMATIQUE",
+      "kpi_circles": [
+        {
+          "value": "96 597 vs 275 630",
+          "label": "Écart Démographique",
+          "sub": "Recensement 2008 vs GeoNames",
+          "badge": "RÉEL · SOURCÉ"
+        },
+        {
+          "value": "1 541 / 69",
+          "label": "Communes & Wilayas",
+          "sub": "Loi 26-06 (4 avril 2026)",
+          "badge": "RÉEL · SOURCÉ"
+        },
+        {
+          "value": "22 Constats",
+          "label": "Vérifiés sur 0,32 km²",
+          "sub": "Pilote 600 × 600 m Bab Ezzouar",
+          "badge": "NOS DATA"
+        }
+      ],
+      "key_context": [
+        "Des décisions communales prises sur des recensements datés et des cartes 2D plates qui ignorent la hauteur réelle des tours de Bab Ezzouar.",
+        "Des travaux de voirie, trottoirs, dos-d'âne ou implantations de bacs décidés sans simulation d'impact ni calcul coût/efficacité préalable.",
+        "Un territoire clé : université USTHB, quartier d'affaires Business City, CFPA Ben Mahdi Lounès, SEAAL, écoles et cités denses."
+      ],
+      "evidence_thumbnails": [
+        "public/evidence/real_pothole_terrain.jpg (PROB-001 · Avenue du 8 Mai 1945)",
+        "public/evidence/poubelle_cfpa_terrain.jpg (PROB-022 · CFPA Ben Mahdi Lounès)",
+        "public/evidence/real_school_terrain.jpg (PROB-009 · Sortie École sans passage zébré)"
+      ],
+      "source_footer": "Sources : Recensement ONS 2008, GeoNames, Loi 26-06 (2026), Relevés terrain équipe RHCS Innov (05/12/2026).",
+      "speaker_notes": "Posez le constat chiffré : à Bab Ezzouar, les décideurs travaillent parfois avec un recensement de 2008 (96 597 hab.) face à une réalité estimée à 275 630 hab. Résultat : des photos terrain comme celles devant le CFPA ou le Groupe Scolaire 8 Mai montrent le décalage quotidien."
+    },
+    {
+      "slide_number": 4,
+      "section_rubric": "1. Problem Statement (Human Perspective: Citoyen vs Responsable)",
+      "transformed_from_pfe_slide": "PFE Slide 5 (Illustrated cartoon characters with speech bubbles)",
+      "layout": "Two-Character Illustrated Dialogue Split (Citoyen ↔ Responsable)",
+      "title": "Problématique : Double Impasse Citoyen & Responsable",
+      "kicker": "01 · PROBLÉMATIQUE HUMAINE",
+      "illustration_ref": "ILLUS-CITOYEN-RESPONSABLE-PROBLEM",
+      "characters": [
+        {
+          "persona": "Le Responsable (APC / Services Techniques)",
+          "position": "Gauche",
+          "speech_bubble": "« Je n'ai aucune carte 3D à jour ni outil de simulation fiable pour savoir quel chantier sauvera le plus de citoyens par dinar investi ! »",
+          "pain_points": [
+            "Cartes 2D statiques : sous-estimation de la densité verticale des immeubles.",
+            "Appels/réclamations dispersés, doublons et zéro priorisation coût/impact.",
+            "Impossible de visualiser l'effet d'une fermeture de rue ou d'un déplacement de bacs avant de payer."
+          ]
+        },
+        {
+          "persona": "Le Citoyen (Habitant / Étudiant / PMR)",
+          "position": "Droite",
+          "speech_bubble": "« Nids-de-poule, trottoirs PMR cassés, bacs devant le CFPA et la Bibliothèque, zéro passage piéton devant l'école... et aucun retour quand on signale ! »",
+          "pain_points": [
+            "Sécurité menacée : sorties d'écoles sans marquage (PROB-009) et dos-d'âne anarchiques (PROB-010).",
+            "Accessibilité bloquée pour fauteuils roulants et poussettes (PROB-002, PROB-014).",
+            "Rupture de confiance : signaler dans le vide sans preuve de résolution."
+          ]
+        }
+      ],
+      "speaker_notes": "Insistez sur l'empathie bilatérale : ni le citoyen ni le responsable municipal ne sont armés aujourd'hui. Le citoyen subit les pannes sans retour ; le responsable veut bien agir mais décide à l'aveugle."
+    },
+    {
+      "slide_number": 5,
+      "section_rubric": "1. Problem Statement (Root Causes)",
+      "transformed_from_pfe_slide": "PFE Slide 6 ('So why is this still unsolved?' with question mark backdrop & 2x2 alert triangles)",
+      "layout": "2×2 Alert Triangle Grid with Question-Mark Background",
+      "title": "Pourquoi ce problème reste-t-il non résolu ?",
+      "kicker": "01 · CAUSES RACINES",
+      "alert_cards": [
+        {
+          "icon": "alert-triangle",
+          "title": "Cartes 2D & Données Datées !",
+          "detail": "Les vues satellites plates ratent l'occupation par étages et vieillissent vite dans des quartiers en mutation."
+        },
+        {
+          "icon": "alert-triangle",
+          "title": "Zéro Simulation Avant Dépense !",
+          "detail": "Aucune prévisualisation 3D du trafic, de la propreté ou du CO₂ avant de signer les bons de travaux."
+        },
+        {
+          "icon": "alert-triangle",
+          "title": "Boucle Citoyenne Brisée & Risque Vie Privée !",
+          "detail": "Pas de canal photo/vocal géofencé simple et conforme à la Loi 18-07 (floutage visages & plaques)."
+        },
+        {
+          "icon": "alert-triangle",
+          "title": "Matériel IoT & Drones Trop Coûteux au Jour 1 !",
+          "detail": "Attendre des millions de dinars de caméras et drones bloque les projets dès le départ."
+        }
+      ],
+      "speaker_notes": "Ce slide répond à l'objection classique : 'Pourquoi personne ne l'a encore déployé ?' Parce qu'on voulait tout équiper en matériel lourd dès le Jour 1, sur des cartes 2D, sans boucle citoyenne conforme à la Loi 18-07."
+    },
+    {
+      "slide_number": 6,
+      "section_rubric": "2. Proposed Solution & Objectives",
+      "transformed_from_pfe_slide": "PFE Slides 7 & 13 (Objective bullets + Fusion / Core Hub visual)",
+      "layout": "Two-Tier Architecture Banner (Idée Mère MADINA TWIN → Couche visionUrbain) + 3 Objectives",
+      "title": "Notre Solution : MADINA TWIN (Map 3D Mère) + visionUrbain",
+      "kicker": "02 · SOLUTION PROPOSÉE & OBJECTIFS",
+      "illustration_ref": "ILLUS-MADINA-TWIN-TO-VISIONURBAIN",
+      "two_layers": {
+        "mother_idea": {
+          "name": "1. MADINA TWIN — L'Idée Mère (Le Territoire 3D)",
+          "tagline": "Le Jumeau Numérique 3D Géoréférencé de la Ville",
+          "points": [
+            "Carte 3D fidèle calée en WGS84 (600 × 600 m à Bab Ezzouar · 60 FPS hors-ligne).",
+            "69 bâtiments (emprise + hauteur/étages), 18 axes routiers, calques activables (Limites Commune/Daïra/Wilaya, Voirie, Éclairage, Propreté, Équipements).",
+            "Comparateur WebGL temps réel sous caméra unique : 'Sans l'idée ↔ Avec Madina Twin'."
+          ]
+        },
+        "operational_layer": {
+          "name": "2. visionUrbain — La Couche Intelligence & Capteurs",
+          "tagline": "Computer Vision + IoT + Drones + Boucle Citoyenne",
+          "points": [
+            "Computer Vision (Jour 1 sans matériel cher) : smartphones & dashcams → détection YOLOv8 + floutage Loi 18-07 + Geofence GPS 1623.",
+            "IoT Bâtiments & Voirie (simulé en prototype, prêt MQTT/LoRaWAN) : alertes gaz/feu/eau à l'étage et au N° d'appartement près.",
+            "Drones & Robotique (Phase P2 / RHCSaaS) : inspection aérienne automatisée hors zones restreintes."
+          ]
+        }
+      },
+      "objectives": [
+        "Obj. 1 — Voir l'impact avant de dépenser : chiffrer mobilité, propreté, CO₂, citoyens aidés et coût (M DZD) avant tout engagement budgétaire.",
+        "Obj. 2 — Démarrer à coût quasi nul (SaaS + smartphones) tout en préparant l'infrastructure complète RHCSaaS (1–3 ans).",
+        "Obj. 3 — Transformer le citoyen en capteur de confiance vérifié par l'IA et validé par l'agent APC."
+      ],
+      "speaker_notes": "C'est le cœur du concept : d'abord MADINA TWIN, la carte 3D mère géoréférencée qui donne un squelette fidèle à la commune. Ensuite visionUrbain vient lui donner des yeux et des nerfs : Computer Vision sur simples téléphones dès aujourd'hui, IoT dans les bâtiments, et drones en phase d'extension."
+    },
+    {
+      "slide_number": 7,
+      "section_rubric": "3. Features & Innovation — Our Real Bab Ezzouar Data",
+      "transformed_from_pfe_slide": "PFE Slides 9, 10 & 13 (3-type data cards + Bar chart count + Data fusion flow)",
+      "layout": "Left Data Inventory Bar Chart + Right 3 Data Pillars & Real Photo Proofs",
+      "title": "Nos Données Réelles & Fusion Multi-Sources (Pilote 1623)",
+      "kicker": "03 · NOS DATA & PREUVES TERRAIN",
+      "chart_data": {
+        "chart_type": "horizontal_bar",
+        "title": "Volume d'actifs & données intégrés dans le prototype (src/data + src/scene)",
+        "bars": [
+          { "label": "Agents Trafic A* (Multimodal)", "value": 182, "status": "Réel (Sim. déterministe)" },
+          { "label": "Bâtiments 3D Modélisés (USTHB, CFPA, Cités)", "value": 69, "status": "Réel (WGS84/ENU)" },
+          { "label": "Problèmes Terrain Géolocalisés (PROB-001..022)", "value": 22, "status": "Réel (Vérifié)" },
+          { "label": "Détections CV Anonymisées (DET-001..020)", "value": 20, "status": "JSON local / CV" },
+          { "label": "Axes Routiers Géoréférencés (ROAD-*)", "value": 18, "status": "Réel (WGS84/ENU)" },
+          { "label": "Mini-Scènes 3D visionUrbain (5 Ville + 3 IoT)", "value": 8, "status": "Réel (Interactive 3D)" },
+          { "label": "Points Poubelles IA Calculés (IA-BIN-01..08)", "value": 8, "status": "Réel (Algorithme spatial)" },
+          { "label": "Capteurs IoT & Tours Business City", "value": 9, "status": "5 IoT + 4 B2B (Simulé/Mock)" }
+        ]
+      },
+      "three_data_pillars": [
+        {
+          "badge": "Type 1 · Réel Terrain",
+          "title": "Photos & Coordonnées GPS",
+          "items": ["CFPA Ben Mahdi Lounès (PROB-021, PROB-022)", "Nid-de-poule 5,5×4,2 m Av. 8 Mai (PROB-001)", "Sortie École sans passage zébré (PROB-009)"]
+        },
+        {
+          "badge": "Type 2 · Jumeau 3D",
+          "title": "Géospatial & Emprises",
+          "items": ["Campus USTHB + Auditorium Niemeyer", "69 bâtiments (empreinte × étages)", "Bornes périmètre Bab Ezzouar 1623"]
+        },
+        {
+          "badge": "Type 3 · IA & Capteurs",
+          "title": "CV, IoT & Mobilité",
+          "items": ["YOLOv8-RoadDamage/Waste/School (81–94%)", "Capteurs Gaz/Feu/Eau/Air/Bruit (Simulés)", "Prêt intégration Drones RaaS Phase P2"]
+        }
+      ],
+      "speaker_notes": "Contrairement à un concept purement théorique, nous avons déjà structuré nos propres données de Bab Ezzouar : 69 bâtiments 3D dont l'USTHB, 22 problèmes vérifiés avec de vraies photos du CFPA, de la voirie et des écoles, et 8 scènes comparatives."
+    },
+    {
+      "slide_number": 8,
+      "section_rubric": "3. Features & Innovation — 7-Phase AI & Operations Pipeline",
+      "transformed_from_pfe_slide": "PFE Slide 12 (7-Phase Pipeline with numbered gradient cards 01..07 connected by chevrons)",
+      "layout": "7-Phase Horizontal/Wrapped Chevron Pipeline (01 → 07)",
+      "title": "Chaîne d'Innovation Complète : De la Rue au Budget",
+      "kicker": "03 · FONCTIONNALITÉS & PIPELINE IA",
+      "pipeline_steps": [
+        { "step": "01", "title": "Capture Multi-Sources", "detail": "Smartphones citoyens (photo + vocal Darija/FR/AR), dashcams, puis IoT & Drones (P2)." },
+        { "step": "02", "title": "Anonymat & Geofence", "detail": "Floutage local visages/plaques (Loi 18-07) + blocage GPS hors Bab Ezzouar (1623)." },
+        { "step": "03", "title": "Détection CV & Anti-Spam", "detail": "YOLOv8 local (0 DA/img) + cohérence photo/vocal + fusion automatique des doublons." },
+        { "step": "04", "title": "Ancrage Map 3D", "detail": "Projection exacte WGS84 sur Madina Twin (60 FPS offline, sans surcharge trafic)." },
+        { "step": "05", "title": "Estimation IA 3D", "detail": "Population = emprise × étages (h/3,4 m ÷ 28 m²/hab) avec bornes min–max [22–36]." },
+        { "step": "06", "title": "Optimiseur & Bacs IA", "detail": "Score = (Gravité × Citoyens × Poids PMR) / Coût + placement optimal de 8 points tri." },
+        { "step": "07", "title": "Slider & Cycle 7 Étapes", "detail": "Comparatif Avant/Après + Impact Score → validation humaine APC → confirmation voisins." }
+      ],
+      "speaker_notes": "Voici l'équivalent du pipeline 7 phases de notre architecture : chaque signalement passe par un filtre de vie privée Loi 18-07 et un géofence IA avant d'être projeté en 3D, priorisé par impact par dinar, puis validé par un agent humain."
+    },
+    {
+      "slide_number": 9,
+      "section_rubric": "3. Features & Innovation — visionUrbain Modules (CV, IoT, Drones, Spatial AI)",
+      "transformed_from_pfe_slide": "PFE Slide 18 (Diagram + 2-column architectural specs)",
+      "layout": "Top Architecture Visual + 4 Innovation Feature Cards",
+      "title": "Innovations Clés de visionUrbain sur Madina Twin",
+      "kicker": "03 · COMPUTER VISION, IOT, DRONES & IA SPATIALE",
+      "illustration_ref": "ILLUS-IOT-DRONE-RHCSAAS",
+      "feature_cards": [
+        {
+          "badge": "INNOVATION 1 · VISION 3D",
+          "title": "Comparateur WebGL & 8 Mini-Projets",
+          "detail": "Curseur central 'Sans l'idée ↔ Avec Madina Twin' sous caméra unique : passage école (ex1), régulation des 'doudanes' anarchiques (ex2), nids-de-poule (ex3), retrait des bacs APC (ex4), trottoir PMR (ex5) + 3 scénarios IoT."
+        },
+        {
+          "badge": "INNOVATION 2 · IOT BÂTIMENTS (SIMULÉ)",
+          "title": "Alerte Sinistre au N° d'Appartement Près",
+          "detail": "Exemples intégrés : Fuite Gaz/Incendie Tour C1 (4ᵉ Étage · Appt 14), Fuite Eau/Inondation Bloc B (2ᵉ Étage · Appt 08), Supermarché RDC (Magasin 03) → coupure vanne IA + dispatch Pompiers (14), Police (17), SEAAL, Responsable & Citoyens."
+        },
+        {
+          "badge": "INNOVATION 3 · IA SPATIALE",
+          "title": "Placement Optimal des Poubelles (BinPlacementEngine)",
+          "detail": "Calcul des 8 points idéaux (IA-BIN-01..08) selon 4 règles : population 3D par îlot, espacement équilibré, retrait des entrées sensibles (écoles, CFPA, APC, mosquée) et accès camion-benne."
+        },
+        {
+          "badge": "INNOVATION 4 · DRONES & EDGE (PHASE P2)",
+          "title": "Extension RHCSaaS Conforme & Progressive",
+          "detail": "Déploiement ultérieur de drones d'inspection toitures/chantiers (RaaS) sous agrément MDN avec exclusion GPS stricte des zones aéroportuaires/sensibles, couplés aux capteurs LoRaWAN (HaaS) et Edge GPU (CaaS)."
+        }
+      ],
+      "speaker_notes": "Soulignez les 4 innovations concrètes visibles dans l'app : le slider 3D sous caméra unique, le dispatch IoT ultra-précis par étage et appartement, l'algorithme spatial de placement des poubelles, et l'intégration maîtrisée des drones en Phase 2."
+    },
+    {
+      "slide_number": 10,
+      "section_rubric": "4. Target Audience & Market Analysis",
+      "transformed_from_pfe_slide": "PFE Slides 9 & 10 (3 Category Cards + Market Sizing Bar Chart)",
+      "layout": "3 Target Segment Cards + Algerian Market Sizing & Benchmark Table",
+      "title": "Audience Cible & Analyse du Marché (B2G · B2B · B2C)",
+      "kicker": "04 · MARCHÉ & SEGMENTS CIBLES",
+      "segments": [
+        {
+          "type": "B2G · Secteur Public",
+          "audience": "APC (Communes), Daïras & Wilayas",
+          "scale": "1 541 communes · 69 wilayas (Loi 26-06)",
+          "need": "Prioriser les budgets voirie/propreté avec preuves Avant/Après et réduire les réclamations.",
+          "entry_zone": "Bab Ezzouar (1623) → Dar El Beïda, Mohammadia, Bordj El Kiffan."
+        },
+        {
+          "type": "B2B · Secteur Privé (Moteur Cash-flow An 1)",
+          "audience": "Business City Bab Ezzouar & Grands Comptes",
+          "scale": "4 archétypes modélisés (1 850 empl.) + secteurs nationaux",
+          "need": "Flux employés, taux de parking (58–91%), suivi chantiers, tri déchets (14–46%) & score ESG/CO₂.",
+          "sectors": "Cosider (BTP), SEAAL, Sonelgaz, flottes transport, Mobilis, Djezzy, banques, hôtels, aéroport."
+        },
+        {
+          "type": "B2C · Citoyens & Étudiants (Gratuit)",
+          "audience": "Habitants, Parents d'élèves, Étudiants USTHB, PMR",
+          "scale": "~275 630 hab. estimés à Bab Ezzouar + ~50k campus",
+          "need": "Signaler en <15 s (photo + vocal Darija) et suivre la résolution sur carte 3D transparente.",
+          "value_created": "Alimente en continu la fraîcheur métrique du jumeau 3D."
+        }
+      ],
+      "market_benchmarks": {
+        "esg_reference": "Solutions ESG PME internationales : 890 € (≤50 sal.) à 1 590 €/an (51–1000 sal.) — notre B2B est calibré pour le pouvoir d'achat DZD.",
+        "macro_dz": "Change officiel Déc. 2026 : 137,5 DA/USD · 150 DA/EUR (parallèle ~277 DA/EUR) · SNMG : 24 000 DA.",
+        "competitive_gap": "Selon notre veille initiale, aucune solution locale ne combine en 1 flux : CV Loi 18-07 + Jumeau 3D WGS84 + Comparateur Split + Routage A* + Boucle Citoyen/APC."
+      },
+      "speaker_notes": "Notre marché est double : le B2G représente 1 541 communes sur 69 wilayas, mais les cycles publics prennent 4 à 9 mois. C'est pourquoi nous ciblons d'abord Business City à Bab Ezzouar en B2B pour générer du cash dès le mois 2."
+    },
+    {
+      "slide_number": 11,
+      "section_rubric": "5. Technology Architecture",
+      "transformed_from_pfe_slide": "PFE Slides 14 & 19 (4 Vertical Gradient Tech Cards + Central AI Brain Hub)",
+      "layout": "4-Column Architecture Stack + Cost/Sovereignty & Transparency Strip",
+      "title": "Architecture Technologique : Offline-First, Souveraine & Modulaire",
+      "kicker": "05 · TECHNOLOGIE & STACK TECHNIQUE",
+      "tech_columns": [
+        {
+          "pillar": "01 · Jumeau 3D & Rendu",
+          "color": "#0077B6",
+          "stack": [
+            "React + TypeScript + Vite + Zustand",
+            "Three.js / @react-three/fiber (Instancing 60 FPS)",
+            "Plans de découpe WebGL (Slider caméra unique)",
+            "Référentiel WGS84 (EPSG:4326) ↔ ENU (m)"
+          ]
+        },
+        {
+          "pillar": "02 · IA & Computer Vision",
+          "color": "#00B4D8",
+          "stack": [
+            "YOLOv8 & OpenCV self-hosted (0 DA / image)",
+            "Floutage local visages/plaques (Loi 18-07)",
+            "CitizenAiVerifier : cohérence Photo + Vocal Darija",
+            "VLM optionnel cas ambigus (2–5 $/mois max)"
+          ]
+        },
+        {
+          "pillar": "03 · Moteurs Déterministes",
+          "color": "#2EC4B6",
+          "stack": [
+            "EstimationEngine (Empreinte × Étages ± min/max)",
+            "OptimizationEngine & BinPlacementEngine",
+            "ImpactScoreEngine & EnvironmentAuditEngine",
+            "Graphe A* multimodal (182 agents · Testé Vitest)"
+          ]
+        },
+        {
+          "pillar": "04 · IoT, Drones & Cloud DZ",
+          "color": "#910029",
+          "stack": [
+            "Prototype 100% Offline (zéro dépendance réseau)",
+            "Passerelle MQTT / LoRaWAN prête (Phase P2)",
+            "Drones RaaS + Edge GPU CaaS (RHCSaaS 1–3 ans)",
+            "Migration Data Center Algérien en DZD (An 3)"
+          ]
+        }
+      ],
+      "tech_cost_proof": "Coût Cloud + API IA An 1 : 0,12 à 0,25 M DA/an (< 3,5% des charges) grâce à l'inférence CV locale — protège la startup contre le taux de change parallèle (~277 DA/€).",
+      "speaker_notes": "Techniquement, tout le cœur 3D, le routage A* et les moteurs de calcul tournent déjà à 60 FPS hors-ligne dans le navigateur et sont testés sous Vitest. Côté IA, YOLOv8 tourne en local à 0 dinar par image."
+    },
+    {
+      "slide_number": 12,
+      "section_rubric": "5. UI/UX Design (Citoyen & Responsable)",
+      "transformed_from_pfe_slide": "PFE Slides 5 & 15 (Dual persona illustration + 3 UX pillar cards)",
+      "layout": "Top Citizen↔Responsible UX Illustration + Dual Interface Breakdown",
+      "title": "UI/UX Centrée Humain : Citoyen (<15 s) ↔ Responsable APC",
+      "kicker": "05 · UI/UX CITOYEN & RESPONSABLE",
+      "illustration_ref": "ILLUS-CITOYEN-RESPONSABLE-LOOP",
+      "ux_sides": [
+        {
+          "persona": "Expérience Citoyen (B2C · Mobile & Web)",
+          "highlights": [
+            "Signalement en < 15 secondes : Photo + Note vocale (Darija / Français / Arabe) + GPS automatique.",
+            "Confiance intégrée : badge 'Floutage Loi 18-07 actif' + blocage poli si hors commune (Geofence).",
+            "Suivi transparent en 4 états : Détecté → Planifié → Réparé → Confirmé par les voisins.",
+            "Accessibilité trilingue FR | AR (bascule RTL automatique) | EN."
+          ]
+        },
+        {
+          "persona": "Expérience Responsable (APC, Chef Service, B2B)",
+          "highlights": [
+            "6 rôles RBAC intégrés : Admin Commune, Chef de Service, Opérateur Terrain, Citoyen, Gest. Bâtiment, Super Admin.",
+            "Garde-fou humain : l'IA suggère (catégorie, confiance %, bacs), l'agent APC valide, affecte (Voirie, Netcom, ERMA, SEAAL, Espaces Verts) ou rejette.",
+            "Cycle opérationnel complet en 7 étapes : Reçu → En vérification → Validé → Affecté → Planifié → En cours → Résolu.",
+            "Vue Page IA + Maps Direct + AssetInspector avec photos preuves réelles."
+          ]
+        }
+      ],
+      "speaker_notes": "L'UX est conçue pour deux publics opposés : moins de 15 secondes et un simple vocal en Darija pour le citoyen ; un cockpit décisionnel à 6 rôles et 7 étapes de traçabilité pour le responsable municipal."
+    },
+    {
+      "slide_number": 13,
+      "section_rubric": "6. Business Model Canvas (BMC)",
+      "transformed_from_pfe_slide": "PFE structured grid adapted into a crisp 9-block BMC matrix",
+      "layout": "Classic 9-Block Business Model Canvas Grid (5 Columns + Bottom Cost/Revenue Bar)",
+      "title": "Business Model Canvas (BMC) — Modèle Hybride B2B + B2G",
+      "kicker": "06 · BUSINESS MODEL CANVAS",
+      "bmc_blocks": {
+        "key_partners": [
+          "APC Bab Ezzouar, Daïra Dar El Beïda & Wilaya d'Alger",
+          "Gestionnaires & tours de Business City",
+          "Flottes locales (taxis, transport, dashcams)",
+          "Hébergeurs Cloud souverains en Algérie + USTHB"
+        ],
+        "key_activities": [
+          "Pipeline CV & anonymisation locale (Loi 18-07)",
+          "Maintien du Jumeau 3D 60 FPS & routage A*",
+          "Calcul Impact Score, priorisation & placement bacs",
+          "Déploiement pilotes B2B/B2G & support"
+        ],
+        "key_resources": [
+          "Moteurs propriétaires 3D/IA (Estimation, Optimiseur, Impact)",
+          "Base terrain vérifiée Bab Ezzouar (69 bât., 22 constats)",
+          "Équipe pluridisciplinaire RHCS Innov (4 membres)",
+          "Conformité Loi 18-07 / 25-11"
+        ],
+        "value_propositions": [
+          "B2G (Communes) : Voir l'impact chiffré Avant/Après avant de dépenser l'argent public.",
+          "B2B (Business City / Grands comptes) : Suivi parking, flux employés, déchets & bilan ESG/CO₂.",
+          "B2C (Citoyens) : Signalement <15 s + preuve transparente de résolution."
+        ],
+        "customer_relationships": [
+          "Démo interactive 3 min offline/web",
+          "Pilotes payants 3 mois avec bilan d'impact",
+          "Rapports mensuels ESG & tableaux de bord APC",
+          "Boucle participative FR / AR / EN"
+        ],
+        "channels": [
+          "Démarchage direct P/APC & Directions Techniques",
+          "Prospection B2B Business City & entreprises BTP/réseaux",
+          "Application citoyenne mobile/web & relais campus USTHB"
+        ],
+        "customer_segments": [
+          "B2G : 1 541 communes / 69 wilayas",
+          "B2B : Tours Business City, Cosider, SEAAL, Sonelgaz, Télécoms, Banques, Flottes",
+          "B2C : Citoyens, étudiants, PMR (gratuit)"
+        ],
+        "cost_structure": [
+          "Masse salariale équipe & dev (> 80% des coûts · référence SNMG 24 000 DA)",
+          "Cloud & API IA (< 6% des coûts · 0,12–0,25 M DA An 1 ; Data Center DZ en DZD An 3)",
+          "Extension matérielle RHCSaaS Phase P2 (~20 M DZD sur 1–3 ans)"
+        ],
+        "revenue_streams": [
+          "Abonnements SaaS B2B : 25k / 60k / 150k DA/mois",
+          "Pilote B2G clé en main : 0,6 M DA (3 mois)",
+          "Licence annuelle B2G Commune : 1,2 M DA/an (+ futures options RHCSaaS)"
+        ]
+      },
+      "speaker_notes": "Notre BMC repose sur une synergie claire : les citoyens fournissent la fraîcheur des données gratuitement, le B2B à Business City finance notre trésorerie rapidement, et le B2G ancre notre déploiement territorial."
+    },
+    {
+      "slide_number": 14,
+      "section_rubric": "6. Revenue Sources & 3-Year Financial Model",
+      "transformed_from_pfe_slide": "PFE Slides 21–22 (4 pricing/metric cards + comparative multi-year bar/line chart)",
+      "layout": "Top 4 Pricing Cards + Bottom Financial Chart (3 Years) & Key Funding KPIs",
+      "title": "Sources de Revenus & Projections Financières (3 Ans)",
+      "kicker": "06 · PRICING & PROJECTIONS FINANCIÈRES [HYPOTHÈSES]",
+      "pricing_tiers": [
+        { "tier": "B2B Essentiel", "price": "25 000 DA / mois", "scope": "Flux horaires bâtiment, occupation parking estimée, alertes mobilité quartier." },
+        { "tier": "B2B Pro (Business City)", "price": "60 000 DA / mois", "scope": "Essentiel + suivi déchets/tri, covoiturage employés, simulation accès transit." },
+        { "tier": "B2B Entreprise & ESG", "price": "150 000 DA / mois", "scope": "Multi-sites, bilan CO₂/ESG auditable, API dédiée, support prioritaire." },
+        { "tier": "B2G Commune (APC)", "price": "0,6 M DA pilote → 1,2 M DA / an", "scope": "Inférieur au coût d'une seule mauvaise décision voirie. Jumeau 3D + CV + App citoyenne." }
+      ],
+      "financial_chart": {
+        "chart_type": "grouped_bar_with_net_line",
+        "disclaimer": "Hypothèses transparentes à valider par entretiens clients et pilotes payants",
+        "scenarios": {
+          "base_reference": {
+            "years": ["Année 1", "Année 2", "Année 3"],
+            "clients": ["8 B2B + 1 Commune", "25 B2B + 4 Communes", "60 B2B + 12 Communes"],
+            "revenues_mdzd": [2.9, 14.3, 39.5],
+            "costs_mdzd": [7.4, 16.9, 32.5],
+            "net_mdzd": [-4.5, -2.7, 6.9],
+            "cumulative_funding_mdzd": "7,2 M DA (~52 000 USD officiel)",
+            "year3_net_margin": "17,5 %"
+          },
+          "prudent": {
+            "revenues_mdzd": [1.8, 8.9, 24.4],
+            "net_mdzd": [-5.0, -4.6, 2.3],
+            "clients_y3": "38 B2B · 6 Communes",
+            "year3_net_margin": "9,4 %"
+          },
+          "ambitious": {
+            "revenues_mdzd": [4.2, 21.0, 56.8],
+            "net_mdzd": [-3.9, 1.2, 15.6],
+            "clients_y3": "95 B2B · 20 Communes",
+            "year3_net_margin": "27,5 %"
+          }
+        }
+      },
+      "speaker_notes": "Règle d'or de tarification : l'abonnement annuel communal (1,2 M DA) coûte moins cher qu'une seule mauvaise réfection de chaussée. Sur notre scénario de base (identifié comme hypothèse à valider), nous atteignons la rentabilité en Année 3 avec +6,9 M DA de résultat net."
+    },
+    {
+      "slide_number": 15,
+      "section_rubric": "7. Marketing & Go-To-Market Plan",
+      "transformed_from_pfe_slide": "PFE Slide 12 (4-phase horizontal progression timeline + dual strategy box)",
+      "layout": "4-Phase Go-To-Market Timeline + B2B Cashflow & Legal Strategy Boxes",
+      "title": "Plan Marketing & Stratégie de Commercialisation",
+      "kicker": "07 · PLAN MARKETING & GO-TO-MARKET",
+      "gtm_phases": [
+        {
+          "phase": "M1–M2 · Cash-Flow B2B (Parachute)",
+          "action": "Démarchage direct des tours de Business City Bab Ezzouar avec démo live parking/ESG → signatures rapides dès le mois 2 (25k–60k DA/mois) pour couvrir le burn pendant les cycles publics."
+        },
+        {
+          "phase": "M1–M3 · Pilote B2G Ciblé (0,6 M DA)",
+          "action": "Démonstration terrain devant le P/APC et Direction Technique de Bab Ezzouar sur 1 corridor réel (CFPA / Bibliothèque / Daïra) via bon de commande / prestation de services."
+        },
+        {
+          "phase": "M4–M6 · Preuve par l'Impact Score",
+          "action": "Présentation du rapport chiffré Avant/Après devant l'assemblée communale pour convertir le pilote en contrat annuel de 1,2 M DA/an."
+        },
+        {
+          "phase": "M7–M36 · Réplication Voisinage & Wilaya",
+          "action": "Effet domino sur Alger Est (Dar El Beïda, Mohammadia, Bordj El Kiffan → 4 communes An 2), puis tableau de bord consolidé Wilaya (12 communes An 3 sur les 69 wilayas)."
+        }
+      ],
+      "growth_levers": [
+        "Adoption B2C Virale : lancement campus USTHB & associations de quartier via le suivi 'Confirmé par les voisins' et l'interface Darija/AR/FR.",
+        "Marketing de Confiance Institutionnelle : mise en avant de la souveraineté des données (hébergement DZ), de la Loi 18-07 / 25-11 (DPO) et de la revue juridique Loi 23-12 / Décret 15-247 avant signature."
+      ],
+      "speaker_notes": "Notre plan marketing évite le piège classique des startups GovTech qui s'asphyxient en attendant les marchés publics : on encaisse d'abord en B2B à deux pas de l'USTHB à Business City, tout en convertissant un pilote communal ultra-ciblé par la preuve chiffrée."
+    },
+    {
+      "slide_number": 16,
+      "section_rubric": "8. Expected Impact & Sustainability",
+      "transformed_from_pfe_slide": "PFE Slide 23 (Comparative Results Bar Charts + Key Finding + Winner Pill)",
+      "layout": "Before/After Impact Score Comparison Bars + 3 Sustainability Pillars",
+      "title": "Impact Attendu & Durabilité (Sociale, Environnementale, Économique)",
+      "kicker": "08 · IMPACT ATTENDU & DURABILITÉ",
+      "impact_comparison_chart": {
+        "note": "Indicateurs calculés par ImpactScoreEngine.ts (étiquetés ESTIMÉS avec bornes min–max pour comparer Réalité vs Optimisé)",
+        "metrics": [
+          { "axis": "Score Global Qualité Urbaine (/100)", "reality": "Plage [18–72] selon gravité", "optimized": "Gain +18 à +34 pts (jusqu'à 94/100)" },
+          { "axis": "Indice de Propreté (/100)", "reality": "100 − 68×s̄ (min 25)", "optimized": "+38 pts (jusqu'à 96/100) + 8 points tri IA" },
+          { "axis": "Temps de Trajet Estimé", "reality": "1,24× base (+freinages/doudanes)", "optimized": "0,92× base (~26% gain fluidité sur PROB-001)" },
+          { "axis": "Émissions CO₂ Estimées", "reality": "1,18× base", "optimized": "0,88× base (baisse congestion + tri ESG)" }
+        ]
+      },
+      "sustainability_pillars": [
+        {
+          "title": "Durabilité Sociale & Inclusion",
+          "points": [
+            "Sécurité des écoliers devant les écoles (PROB-009, PROB-011 : passages zébrés + Zone 30).",
+            "Priorisation mathématique de l'accessibilité PMR (poids 1,50 sur PROB-002 & PROB-014).",
+            "Confiance civique durable grâce à la confirmation par les voisins."
+          ]
+        },
+        {
+          "title": "Durabilité Environnementale",
+          "points": [
+            "Élimination des dépôts sauvages (CFPA PROB-021/022) et abris de tri sélectif dimensionnés selon la population 3D.",
+            "Audit végétation & points chauds (EnvironmentAuditEngine : qualité air PM2.5/NO₂, bruit dB, îlots minéraux)."
+          ]
+        },
+        {
+          "title": "Durabilité Économique & Souveraine",
+          "points": [
+            "CV open-source locale (0 DA/image) + démarrage 0 matériel coûteux.",
+            "Cloud < 6% des charges et hébergement souverain algérien en DZD dès l'An 3.",
+            "Clause de transparence scientifique : séparation stricte Réel / Estimé / Simulé."
+          ]
+        }
+      ],
+      "winner_pill": "★ Impact Clé : Voir & chiffrer le gain citoyen avant de dépenser le dinar public",
+      "speaker_notes": "Notre impact n'est pas un slogan : il est calculé en temps réel sur 5 axes (Score global, propreté, temps de trajet, CO₂, citoyens aidés) avec des bornes d'incertitude honnêtes, et donne un poids maximal (1,50) aux trottoirs PMR et aux sorties d'écoles."
+    },
+    {
+      "slide_number": 17,
+      "section_rubric": "9. Future Roadmap (SaaS Today → RHCSaaS 1–3 Years)",
+      "transformed_from_pfe_slide": "PFE Slide 26 (Limitations & Future Perspective rounded container + roadmap progression)",
+      "layout": "4-Stage Roadmap Timeline + Regulatory Risk Mitigation Matrix",
+      "title": "Feuille de Route : Du SaaS Aujourd'hui vers RHCSaaS (1–3 Ans)",
+      "kicker": "09 · FEUILLE DE ROUTE & EXTENSION RHCSAAS",
+      "roadmap_phases": [
+        {
+          "horizon": "J0 – Semaine 2 · Validation Terrain",
+          "items": [
+            "15 entretiens clients (Business City & APC Bab Ezzouar) pour valider les tarifs.",
+            "Test 1 rue avec flux photo/YOLOv8 réel & revue juridique (Loi 23-12, Décret 15-247, ANPDP/DPO Loi 25-11)."
+          ]
+        },
+        {
+          "horizon": "Mois 1 – Mois 4 · Pilotes Payants (SaaS)",
+          "items": [
+            "Lancement pilote B2G Bab Ezzouar (0,6 M DA) sur corridor CFPA/Bibliothèque.",
+            "Premiers contrats B2B Business City + app mobile citoyenne en production."
+          ]
+        },
+        {
+          "horizon": "Mois 5 – Mois 12 · Extension Multi-Communes",
+          "items": [
+            "Objectif An 1 : 8 entreprises B2B + 1 commune signée ; réplication Alger Est.",
+            "Migration hébergement souverain algérien en DZD + API Open Data municipale."
+          ]
+        },
+        {
+          "horizon": "Horizon 1 – 3 Ans · Infrastructure RHCSaaS (~20 M DZD)",
+          "items": [
+            "RaaS : Drones & robots d'inspection (sous agrément MDN & géofence aéroport).",
+            "HaaS : Capteurs IoT réels LoRaWAN/MQTT (gaz, eau, feu, bacs ultrasons, air).",
+            "CaaS + SaaS : Serveurs Edge GPU locaux pour analyse temps réel multi-wilayas (69 wilayas)."
+          ]
+        }
+      ],
+      "transparency_note": "Transparence jury : aujourd'hui le cœur 3D, le geofencing et les moteurs de décision sont réels ; les capteurs IoT et Business City sont simulés/mock et les drones font partie de la phase P2.",
+      "speaker_notes": "Voici notre feuille de route réaliste : dès demain, 15 entretiens terrain et un pilote logiciel SaaS sans capteurs coûteux. D'ici 1 à 3 ans, avec un budget d'extension d'environ 20 M DZD et les agréments MDN/ANPDP, nous déployons l'écosystème complet RHCSaaS : Robotics, Hardware, Compute et Software as a Service."
+    },
+    {
+      "slide_number": 18,
+      "section_rubric": "10. Prototype Demonstration & Closing Q&A",
+      "transformed_from_pfe_slide": "PFE Slide 27 ('Thank You! Questions & Discussion' + Team + Institution)",
+      "layout": "Live 3-Minute Offline Demo Script (4 Steps) + Team RHCS Innov Closing Banner",
+      "title": "Démonstration du Prototype (100 % Offline · 3 Minutes) & Q&A",
+      "kicker": "10 · DÉMO LIVE & CONCLUSION",
+      "demo_steps_3min": [
+        {
+          "step": "01 · Map 3D MADINA TWIN & Preuve CFPA (0:00–0:45)",
+          "ui_action": "Ouvrir la carte 3D WGS84 Bab Ezzouar (69 bât., 18 rues, USTHB) · cliquer sur PROB-022 (CFPA Ben Mahdi Lounès) pour afficher la photo réelle, le rapport IA 98% et le GPS exact."
+        },
+        {
+          "step": "02 · Geofence GPS IA — Maps Direct (0:45–1:20)",
+          "ui_action": "Tester 'Alger Centre' → blocage IA immédiat ('refusé par AI — non Bab Ezzouar 1623') ; puis cliquer 'CFPA Ben Mahdi' pour recentrer la caméra 3D."
+        },
+        {
+          "step": "03 · visionUrbain 8 Scènes & Slider Avant/Après (1:20–2:15)",
+          "ui_action": "Glisser le curseur central 'Sans l'idée ↔ Avec Madina Twin' sur École / Dos-d'âne / Poubelles / PMR, puis déclencher une alerte IoT Tour C1 (4ᵉ Étage · Appt 14) → dispatch Pompiers/Police/Responsable/Citoyens."
+        },
+        {
+          "step": "04 · Page IA, Impact Score & Boucle Citoyenne (2:15–3:00)",
+          "ui_action": "Tester Page IA (photo + vocal Darija + test rejet spam), montrer l'Impact Score + 8 abris poubelles IA, les 7 étapes APC, Business City B2B et la bascule FR | AR (RTL) | EN."
+        }
+      ],
+      "closing_block": {
+        "headline": "Voir la ville de demain avant de payer pour elle.",
+        "slogan": "“Why go to Tokyo when we can build it here? The future doesn't need a visa.”",
+        "team": "RHCS Innov · Ramy | Hamza | Chakib | Oussama · USTHB / Bab Ezzouar · IDEATHON OMC 2026",
+        "jury_ready_badge": "Prêt pour Questions & Démonstration en direct sur http://localhost:5173/"
+      },
+      "speaker_notes": "Passez immédiatement à la démonstration live en 3 minutes sans connexion internet. Gardez en tête les 5 règles d'or : (1) Projet MADINA TWIN + visionUrbain, (2) Réel vs Simulé assumé, (3) Bornes min-max sur les estimations, (4) Garde-fou humain APC obligatoire, (5) Démarrage SaaS léger puis RHCSaaS."
+    }
+  ]
+}

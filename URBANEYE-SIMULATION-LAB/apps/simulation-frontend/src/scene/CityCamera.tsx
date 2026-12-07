@@ -12,6 +12,7 @@ const CAMERA_PRESETS: Record<
   perspective: { position: [225, 150, 225], target: [0, 6, 0] },
   aerial: { position: [0, 480, 0.01], target: [0, 0, 0] },
   street: { position: [-72, 9, 24], target: [25, 8, -25] },
+  usthb: { position: [-435, 225, 1285], target: [-735, 10, 800] },
 };
 
 export function CityCamera() {

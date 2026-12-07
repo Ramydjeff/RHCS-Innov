@@ -12,6 +12,7 @@ import InfrastructureLayer from "./layers/InfrastructureLayer";
 import RoadLayer from "./layers/RoadLayer";
 import SidewalkLayer from "./layers/SidewalkLayer";
 import TerritorialBoundaryLayer from "./layers/TerritorialBoundaryLayer";
+import UsthbCampusLayer from "./layers/UsthbCampusLayer";
 
 interface CitySceneProps {
   onSelectId: (assetId: string | null) => void;
@@ -49,6 +50,8 @@ export default function CityScene({ onSelectId }: CitySceneProps) {
         />
 
         {layers.buildings && <BuildingLayer onSelectId={onSelectId} />}
+
+        {(layers.buildings || layers.equipment) && <UsthbCampusLayer />}
 
         {layers.equipment && <GreenSpaceLayer onSelectId={onSelectId} />}
 
